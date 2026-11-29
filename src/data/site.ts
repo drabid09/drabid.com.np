@@ -37,7 +37,7 @@ export const site = {
   url: 'https://drabid.com.np',
   title: 'Drabid Subedi · AI education, adoption and security',
   description:
-    'Drabid Subedi teaches people to work with AI and helps institutions trust it. AI education and adoption specialist at NAAMII, AI researcher at CARI, and former cybersecurity and GRC lead at SecurityPal AI. Based in Kathmandu.',
+    'Drabid Subedi teaches people to work with AI and helps institutions trust it. AI education and adoption specialist at NAAMII, AI researcher at CARI, former cybersecurity and GRC lead at SecurityPal AI, and founding member of GRCPN. Based in Kathmandu.',
   location: 'Kathmandu, Nepal',
   email: 'drabid09@gmail.com',
   linkedin: 'https://www.linkedin.com/in/drabid-subedi-77913b1b2',
@@ -55,6 +55,7 @@ export const nav = [
   { label: 'AIESEC', href: '#aiesec' },
   { label: 'Projects', href: '#projects' },
   { label: 'Research', href: '#research' },
+  { label: 'Security', href: '#security' },
   { label: 'Teaching', href: '#teaching' },
   { label: 'Work with me', href: '#work' },
   { label: 'Contact', href: '#contact' },
@@ -294,6 +295,45 @@ export const research = {
   ],
 };
 
+/** Security and GRC: the five years before AI, and the community work alongside it. */
+export const security = {
+  label: 'Cybersecurity and GRC',
+  headline: ['Five years in security.', 'Now I help AI earn trust.'],
+  lede: 'Before AI training, I spent five years in enterprise security assurance at SecurityPal, answering the questions companies ask before they trust a vendor with their data. Governance, risk and compliance is still how I think about AI: what can go wrong, who owns it, and how you prove it is under control.',
+  stats: [
+    { value: '~5', label: 'years in security assurance at SecurityPal AI, 2021 to 2026' },
+    { value: '~50', label: 'people in the cybersecurity and GRC team I led' },
+    { value: '30+', label: 'Fortune 500 clients supported' },
+    { value: '11', label: 'security and privacy frameworks worked with' },
+  ],
+  grcpn: {
+    badge: 'Founding member',
+    name: 'GRCPN',
+    full: 'Governance, Risk and Compliance Professional Network',
+    text: 'A professional network launched in Kathmandu in October 2024 by ten SecurityPal professionals, to strengthen GRC practice in Nepal and beyond. It brings GRC practitioners, researchers and organisations together for knowledge exchange, professional development and collaboration.',
+    links: [
+      { label: 'Launch coverage on Techpana', href: 'https://www.techpana.com/2024/148122/grcpn-launch-of-a-new-network-for-governance-risk-and-compliance' },
+      { label: 'GRCPN on LinkedIn', href: 'https://www.linkedin.com/company/grcpnorg/' },
+    ],
+  },
+  work: [
+    { title: 'Vendor security assessments', text: 'Evaluating third-party security posture and compliance readiness.' },
+    { title: 'Enterprise security questionnaires', text: 'Answering due diligence and security reviews for enterprise customers.' },
+    { title: 'Policy and framework mapping', text: 'Mapping organisational policies to industry standards.' },
+    { title: 'Quality audits', text: 'Checking client deliverables for accuracy, completeness and standards.' },
+    { title: 'RFP and RFI responses', text: 'Accurate, timely security and compliance information for bids.' },
+    { title: 'AI governance', text: 'AI policy and ISO/IEC 42001, now applied to AI adoption.' },
+  ],
+  frameworks: ['ISO 27001', 'ISO 27701', 'ISO/IEC 42001', 'NIST 800-53', 'NIST CSF', 'NIST AI RMF', 'FedRAMP', 'StateRAMP', 'PCI DSS', 'GDPR', 'CCPA', 'HITRUST'],
+  community: [
+    { name: 'OWASP Kathmandu Meetup 0x07', text: 'Speaker at the chapter meetup run with GRCPN at SecurityPal: talks plus a capture-the-flag challenge, 221 participants.', where: '26 Apr 2025' },
+    { name: 'Cybersecurity in Nepal', text: 'Guest lecture on opportunities and career pathways for BIT students.', where: 'KIST College · 18 Jun 2026' },
+    { name: 'Cybersecurity Starts With You', text: 'Everyday habits that keep people safe, from mobile wallets to OTP scams.', where: 'Talk' },
+    { name: "Cybersecurity in Today's World", text: 'Protecting the digital future, and what a career in security looks like.', where: 'Talk' },
+  ],
+  certs: ['CompTIA Security+', 'ISC2 Certified in Cybersecurity', 'ISO/IEC 42001:2023 Lead Auditor', 'MBA, Cybersecurity'],
+};
+
 export const teaching = {
   figure: '531',
   headline: 'learners trained in 12 AI Native cohorts.',
@@ -525,6 +565,13 @@ export const work = {
       format: 'Laptop workshop',
       audience: 'Anyone using ChatGPT or Gemini at work',
       outcome: 'Know what never goes into an AI tool, and how to work safely with what can.',
+    },
+    {
+      name: 'Cybersecurity and GRC sessions',
+      length: 'On request',
+      format: 'In person or online',
+      audience: 'Teams, colleges and anyone handling data',
+      outcome: 'Everyday security habits, how vendor risk and compliance reviews work, and careers in security and GRC.',
     },
     {
       name: 'Talks, panels, judging and hosting',

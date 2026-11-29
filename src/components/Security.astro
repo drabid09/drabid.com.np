@@ -1,0 +1,291 @@
+---
+import { security } from '../data/site';
+import Rail from './Rail.astro';
+---
+
+<section class="section tone-band sec" id="security" aria-labelledby="security-h">
+  <div class="sec__grid-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label" data-reveal>{security.label}</p>
+      <h2 class="h2 sec__h" id="security-h" data-reveal>
+        <span>{security.headline[0]}</span>
+        <span class="soft">{security.headline[1]}</span>
+      </h2>
+      <p class="lede" data-reveal>{security.lede}</p>
+    </div>
+
+    <dl class="sstats" data-stagger>
+      {
+        security.stats.map((s) => (
+          <div class="card sstat" data-reveal="pop">
+            <dd class="sstat__v" data-count>{s.value}</dd>
+            <dt class="sstat__l">{s.label}</dt>
+          </div>
+        ))
+      }
+    </dl>
+
+    <article class="grcpn" data-reveal="pop" aria-labelledby="grcpn-h">
+      <p class="grcpn__badge">{security.grcpn.badge}</p>
+      <h3 class="grcpn__name" id="grcpn-h">{security.grcpn.name}</h3>
+      <p class="grcpn__full">{security.grcpn.full}</p>
+      <p class="grcpn__text">{security.grcpn.text}</p>
+      <p class="grcpn__links">
+        {
+          security.grcpn.links.map((l) => (
+            <a href={l.href} rel="noopener" data-external>
+              {l.label} ↗
+            </a>
+          ))
+        }
+      </p>
+    </article>
+
+    <h3 class="subhead sec__sub" data-reveal>What the work involved</h3>
+    <ul class="swork" data-stagger>
+      {
+        security.work.map((w) => (
+          <li class="card swork__item" data-reveal="pop">
+            <span class="swork__dot" aria-hidden="true"></span>
+            <h4>{w.title}</h4>
+            <p>{w.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h3 class="subhead sec__sub" data-reveal>Frameworks</h3>
+    <ul class="chips" data-stagger aria-label="Frameworks">
+      {security.frameworks.map((f) => <li data-reveal="pop">{f}</li>)}
+    </ul>
+
+    <h3 class="subhead sec__sub" data-reveal>In the security community</h3>
+    <Rail label="Security talks and community" width="min(340px, 82%)">
+      {
+        security.community.map((c) => (
+          <article class="card scomm" data-reveal="right">
+            <h4>{c.name}</h4>
+            <p>{c.text}</p>
+            <p class="scomm__where">{c.where}</p>
+          </article>
+        ))
+      }
+    </Rail>
+
+    <ul class="scerts" data-stagger aria-label="Security credentials">
+      {
+        security.certs.map((c) => (
+          <li data-reveal="pop">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+              ><path d="M8 1.5l5 2v4c0 3.2-2.2 5.6-5 7-2.8-1.4-5-3.8-5-7v-4l5-2z"></path><path d="M5.5 8l1.8 1.8L10.8 6.3"></path></svg
+            >
+            {c}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .sec {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  /* A faint grid that drifts slowly, like a terminal behind the section */
+  .sec__grid-bg {
+    position: absolute;
+    inset: -56px 0 0;
+    z-index: -1;
+    background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 50% at 80% 10%, #000 10%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 50% at 80% 10%, #000 10%, transparent 70%);
+    opacity: 0.7;
+    animation: grid-drift 24s linear infinite;
+  }
+  @keyframes grid-drift {
+    to {
+      transform: translateY(56px);
+    }
+  }
+  .sec__h span {
+    display: block;
+  }
+  .sstats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 20px);
+  }
+  .sstat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 170px;
+  }
+  .sstat__v {
+    font-family: var(--mono);
+    font-size: clamp(2.25rem, 4.6vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--hl);
+  }
+  .sstat__l {
+    margin-top: auto;
+    font-size: var(--t-small);
+    color: var(--fg-2);
+  }
+
+  .grcpn {
+    display: grid;
+    gap: 10px;
+    margin-top: clamp(32px, 5vw, 56px);
+    padding: clamp(28px, 4vw, 52px);
+    border-radius: 28px;
+    background: linear-gradient(135deg, var(--hl), var(--spark));
+    color: #0b0d12;
+  }
+  .grcpn__badge {
+    justify-self: start;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #0b0d12;
+    color: #eceff4;
+    font-size: var(--t-micro);
+    font-weight: 700;
+  }
+  .grcpn__name {
+    margin-top: 6px;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+  }
+  .grcpn__full {
+    font-weight: 700;
+    font-size: var(--t-lede);
+    letter-spacing: -0.02em;
+  }
+  .grcpn__text {
+    max-width: 40em;
+    color: #1d2230;
+  }
+  .grcpn__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+  .grcpn__links a {
+    color: #0b0d12;
+    text-underline-offset: 4px;
+  }
+
+  .sec__sub {
+    margin-top: clamp(44px, 6vw, 72px);
+    margin-bottom: 16px;
+  }
+  .swork {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 18px);
+  }
+  .swork__item {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .swork__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--hl);
+    box-shadow: 0 0 16px var(--hl);
+  }
+  .swork__item h4 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .swork__item p {
+    font-size: var(--t-small);
+    color: var(--fg-2);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .chips li {
+    padding: 8px 14px;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    font-family: var(--mono);
+    font-size: var(--t-small);
+    color: var(--fg-2);
+    transition: border-color 0.25s, color 0.25s;
+  }
+  @media (hover: hover) {
+    .chips li:hover {
+      border-color: var(--hl);
+      color: var(--hl);
+    }
+  }
+
+  .scomm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 200px;
+  }
+  .scomm h4 {
+    font-size: 1.1875rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .scomm p {
+    color: var(--fg-2);
+    font-size: var(--t-small);
+  }
+  .scomm__where {
+    margin-top: auto;
+    font-family: var(--mono);
+    font-size: var(--t-micro) !important;
+    color: var(--hl) !important;
+  }
+
+  .scerts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-top: 28px;
+  }
+  .scerts li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+  .scerts svg {
+    color: var(--hl);
+  }
+
+  @media (max-width: 900px) {
+    .sstats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .swork {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .swork {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
