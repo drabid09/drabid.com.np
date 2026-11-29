@@ -7,24 +7,37 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL('/og.png', site.url).href;
 
 const person = {
-  '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': `${site.url}/#person`,
   name: site.name,
   url: site.url,
+  email: `mailto:${site.email}`,
   image: site.portrait ? new URL(site.portrait.src, site.url).href : ogImage,
   jobTitle: 'AI Education and Adoption Specialist',
   description: site.description,
-  worksFor: { '@type': 'Organization', name: 'NAAMII', url: 'https://www.naamii.org.np' },
+  worksFor: { '@type': 'Organization', name: 'NAAMII', url: 'https://naamii.org' },
+  hasOccupation: [
+    { '@type': 'Occupation', name: 'AI trainer and facilitator' },
+    { '@type': 'Occupation', name: 'AI researcher' },
+  ],
   address: { '@type': 'PostalAddress', addressLocality: 'Kathmandu', addressCountry: 'NP' },
   alumniOf: [
     { '@type': 'CollegeOrUniversity', name: 'Islington College' },
     { '@type': 'CollegeOrUniversity', name: 'Nepal College of Information Technology' },
   ],
+  hasCredential: [
+    { '@type': 'EducationalOccupationalCredential', name: 'CompTIA Security+', credentialCategory: 'certification' },
+    { '@type': 'EducationalOccupationalCredential', name: 'ISO/IEC 42001:2023 Lead Auditor', credentialCategory: 'certificate' },
+    { '@type': 'EducationalOccupationalCredential', name: 'Certified in Cybersecurity (CC), ISC2', credentialCategory: 'certification' },
+    { '@type': 'EducationalOccupationalCredential', name: 'MBA, Cybersecurity', credentialCategory: 'degree' },
+  ],
+  award: ['Best Marketing Team, AIESEC in Patan (two terms, 2021 to 2022)'],
   knowsAbout: [
     'AI literacy',
     'AI adoption',
     'Responsible AI',
     'AI governance',
+    'Context engineering',
     'Cybersecurity',
     'Governance, risk and compliance',
     'ISO/IEC 42001',
@@ -32,6 +45,13 @@ const person = {
   ],
   knowsLanguage: ['en', 'ne'],
   sameAs: [site.linkedin, site.github],
+};
+const structured = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: site.url,
+  name: site.title,
+  mainEntity: person,
 };
 ---
 
@@ -65,7 +85,7 @@ const person = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
 
-    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script type="application/ld+json" set:html={JSON.stringify(structured)} />
 
     <!-- Applies a saved theme before first paint, so the page never flashes the wrong one. -->
     <script is:inline>

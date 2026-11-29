@@ -1,0 +1,83 @@
+---
+import { workedWith } from '../data/site';
+---
+
+<section class="ww tone-page" aria-label={workedWith.label}>
+  <p class="ww__label">{workedWith.label}</p>
+  <div class="ww__viewport">
+    <ul class="ww__track">
+      {workedWith.names.map((n) => <li>{n}</li>)}
+    </ul>
+    <ul class="ww__track" aria-hidden="true">
+      {workedWith.names.map((n) => <li>{n}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .ww {
+    padding-block: clamp(28px, 4vw, 44px);
+    border-block: 1px solid var(--rule);
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .ww__label {
+    margin-bottom: 18px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: var(--t-micro);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-3);
+  }
+  .ww__viewport {
+    display: flex;
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .ww__track {
+    display: flex;
+    flex: none;
+    gap: clamp(32px, 5vw, 64px);
+    padding-right: clamp(32px, 5vw, 64px);
+    animation: ww-scroll 48s linear infinite;
+  }
+  .ww__track li {
+    white-space: nowrap;
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--fg-2);
+    transition: color 0.25s;
+  }
+  .ww__track li:hover {
+    color: var(--hl);
+  }
+  .ww__viewport:hover .ww__track {
+    animation-play-state: paused;
+  }
+  @keyframes ww-scroll {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  /* Reduced motion: no scrolling, names wrap onto lines instead */
+  @media (prefers-reduced-motion: reduce) {
+    .ww__viewport {
+      mask-image: none;
+      -webkit-mask-image: none;
+      justify-content: center;
+    }
+    .ww__track {
+      flex-wrap: wrap;
+      justify-content: center;
+      flex: 1;
+      gap: 12px 32px;
+      padding: 0 var(--gutter);
+      animation: none;
+    }
+    .ww__track[aria-hidden] {
+      display: none;
+    }
+  }
+</style>

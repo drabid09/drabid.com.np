@@ -56,6 +56,7 @@ export const nav = [
   { label: 'Projects', href: '#projects' },
   { label: 'Research', href: '#research' },
   { label: 'Teaching', href: '#teaching' },
+  { label: 'Work with me', href: '#work' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -436,6 +437,77 @@ export const credentials = {
     { name: 'CompTIA Security+', detail: '2026' },
     { name: 'Certified in Cybersecurity (CC)', detail: 'ISC2 · 2023' },
   ],
+};
+
+/** Organisations shown in the moving strip under the hero. Names only, no logos. */
+export const workedWith = {
+  label: 'Worked with and spoken at',
+  names: [
+    'NAAMII',
+    'EU UDAAN',
+    'SecurityPal AI',
+    'AIESEC in Nepal',
+    "St. Xavier's College",
+    'Sunway College',
+    'Islington College',
+    'KIST College',
+    'Westminster College',
+    'USYC 2026',
+    'OWASP Kathmandu',
+    'EU Youth Fest',
+    'SuryaJyoti Life Insurance',
+    'Namuna College',
+  ],
+};
+
+/** What organisers can book. Lengths come from sessions already delivered. */
+export const work = {
+  label: 'Work with me',
+  headline: ['Bring a session', 'to your team.'],
+  lede: 'Every session is hands-on and adapted to your sector. Delivered in English or Nepali, in person in Kathmandu or online.',
+  offers: [
+    {
+      name: 'AI Nativity workshop',
+      length: 'Full day',
+      format: 'In person',
+      audience: 'Professional teams who do not write code',
+      outcome: 'Find the right problem, specify it, hand it to AI workers built in Gemini, and check the result.',
+    },
+    {
+      name: 'Context engineering',
+      length: '90 minutes',
+      format: 'In person or online',
+      audience: 'Colleges and teams starting with AI',
+      outcome: 'Give AI the facts, rules and examples it needs, so the first draft is close to usable.',
+    },
+    {
+      name: 'Guard Your Inputs',
+      length: '3 hours',
+      format: 'Laptop workshop',
+      audience: 'Anyone using ChatGPT or Gemini at work',
+      outcome: 'Know what never goes into an AI tool, and how to work safely with what can.',
+    },
+    {
+      name: 'Talks, panels, judging and hosting',
+      length: 'On request',
+      format: 'In person or online',
+      audience: 'Conferences, colleges and youth programmes',
+      outcome: 'AI and careers, cybersecurity careers, responsible AI. I also judge hackathons and MC events.',
+    },
+  ],
+  steps: ['Email me your audience, date and goal', 'We agree the format and length', 'I adapt the session to your sector'],
+  cta: { label: 'Ask about a session', subject: 'Session enquiry' },
+  press: {
+    title: 'On the record',
+    items: [
+      { label: 'KIST College guest lecture on cybersecurity', source: 'Edusanjal', href: 'https://edusanjal.com/post/kist-college-organize-guest-lecture-on-cybersecurity/' },
+      { label: 'IT Leadership Session with Industry Expert', source: 'Westminster College', href: 'https://www.thewestminstercollege.edu.np/event/it-leadership-session-with-industry-expert' },
+      { label: 'Judge, SXC Sandbox 2.0', source: "St. Xavier's College", href: 'https://sxc-sandbox.vercel.app/' },
+      { label: 'Flash hackathon facilitator', source: 'EU Youth Fest 2026', href: 'https://www.eeas.europa.eu/euyf2026_en' },
+      { label: 'Speaker, Meetup 0x07', source: 'OWASP Kathmandu', href: 'https://github.com/OWASP/www-chapter-kathmandu/blob/main/tab_pastevents.md' },
+      { label: 'Member, CARI research group', source: 'NAAMII', href: 'https://naamii.org/research/research-groups/collective-for-ai-adoption-and-reorganization-of-institutions' },
+    ],
+  },
 };
 
 export const contact = {
