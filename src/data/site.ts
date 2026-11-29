@@ -381,12 +381,17 @@ export const featuredTalk = {
 
 export const beyond = {
   label: 'Off the clock',
-  headline: ['Two wheels,', 'one valley.'],
-  text: 'When I am not in a training room, I am on the road. Home is Kathmandu.',
-  photos: [
-    ph('ride-illustration', 896, 1200, 'Illustration of a rider in a helmet and jacket making a peace sign beside a motorcycle, with a rising sun over blue hills.'),
-    ph('boudhanath', 1440, 1920, 'Boudhanath Stupa at golden hour against a deep blue sky, strung with prayer flags.'),
-  ],
+  headline: ["If I'm not in a training room,", "I'm on a mountain trail."],
+  text: "When I'm not delivering a session or working on how people use AI, you'll find me somewhere in the hills, on foot or on two wheels, stopping to take in the view.",
+  hobbies: ['Trekking', 'Riding', 'Exploring new places', 'Writing', 'Guitar and music', 'Basketball', 'Big-time foodie'],
+  photos: {
+    lake: ph('trek-lake', 1440, 1538, 'Drabid Subedi standing above a turquoise glacial lake, with snow-covered mountains and a deep blue sky.'),
+    mountains: ph('ride-mountains', 1280, 1280, 'A rider on a loaded motorcycle facing a towering snow-capped mountain range.'),
+    sunset: ph('ride-sunset', 900, 1600, 'A rider on a motorcycle on a tree-lined road at sunset, waving to the camera.'),
+    forest: ph('ride-forest', 1280, 1254, 'A rider in touring gear on a motorcycle on an empty forest road.'),
+    ride: ph('ride-illustration', 896, 1200, 'Illustration of a rider in a helmet and jacket making a peace sign beside a motorcycle, with a rising sun over blue hills.'),
+    home: ph('boudhanath', 1440, 1920, 'Boudhanath Stupa at golden hour against a deep blue sky, strung with prayer flags.'),
+  },
 };
 
 export const aiesec = {
