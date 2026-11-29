@@ -1,0 +1,129 @@
+---
+import { testimonials } from '../data/site';
+import Rail from './Rail.astro';
+const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const [lead, ...rest] = testimonials.items;
+---
+
+<section class="section tone-page quotes" id="testimonials" aria-labelledby="quotes-h">
+  <div class="wrap">
+    <p class="label" data-reveal>{testimonials.label}</p>
+    <h2 class="visually-hidden" id="quotes-h">{testimonials.headline[0]}</h2>
+
+    <figure class="lead" data-reveal="pop">
+      <blockquote class="lead__q">
+        <p>{lead.quote}</p>
+      </blockquote>
+      <figcaption class="who">
+        <span class="who__av" aria-hidden="true">{initials(lead.name)}</span>
+        <span>
+          <strong>{lead.name}</strong>
+          <span class="who__role">{lead.role}</span>
+          <span class="who__rel">{lead.relation}</span>
+        </span>
+      </figcaption>
+    </figure>
+
+    <Rail label="More recommendations" width="min(400px, 86%)">
+      {
+        rest.map((t) => (
+          <figure class="card quote" data-reveal="right">
+            <span class="quote__mark" aria-hidden="true">“</span>
+            <blockquote>
+              <p>{t.quote}</p>
+            </blockquote>
+            <figcaption class="who">
+              <span class="who__av" aria-hidden="true">{initials(t.name)}</span>
+              <span>
+                <strong>{t.name}</strong>
+                <span class="who__role">{t.role}</span>
+                <span class="who__rel">{t.relation}</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </Rail>
+
+    <a class="arrow-link quotes__src" data-external href={testimonials.source.href} rel="noopener" data-reveal>{testimonials.source.label} ↗</a>
+  </div>
+</section>
+
+<style>
+  .lead {
+    margin: clamp(16px, 2vw, 24px) 0 clamp(32px, 5vw, 56px);
+  }
+  .lead__q p {
+    font-size: clamp(1.5rem, 3.4vw, 2.75rem);
+    font-weight: 650;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    text-wrap: pretty;
+    max-width: 30em;
+  }
+  .lead__q p::before {
+    content: '“';
+    color: var(--hl);
+  }
+  .lead__q p::after {
+    content: '”';
+    color: var(--hl);
+  }
+  .who {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 24px;
+    font-size: var(--t-small);
+  }
+  .who > span:last-child {
+    display: grid;
+    gap: 1px;
+  }
+  .who__av {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(140deg, var(--hl), var(--spark));
+    color: #0b0d12;
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+  .who__role {
+    color: var(--fg-2);
+  }
+  .who__rel {
+    font-family: var(--mono);
+    font-size: var(--t-micro);
+    color: var(--hl);
+  }
+  .quote {
+    display: flex;
+    flex-direction: column;
+  }
+  .quote__mark {
+    font-size: 4rem;
+    line-height: 0.6;
+    height: 0.5em;
+    color: var(--spark);
+    font-weight: 800;
+  }
+  .quote blockquote p {
+    margin-top: 12px;
+    color: var(--fg);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .quote .who {
+    margin-top: auto;
+    padding-top: 22px;
+  }
+  .quotes__src {
+    display: inline-flex;
+    margin-top: 8px;
+    font-size: var(--t-small);
+  }
+</style>

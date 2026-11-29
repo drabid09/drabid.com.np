@@ -439,6 +439,45 @@ export const credentials = {
   ],
 };
 
+/** Excerpts from LinkedIn recommendations, quoted word for word. "…" marks a cut. */
+export const testimonials = {
+  label: 'What people say',
+  headline: ['In their words.'],
+  source: { label: 'Read the full recommendations on LinkedIn', href: 'https://www.linkedin.com/in/drabid-subedi-77913b1b2/details/recommendations/' },
+  items: [
+    {
+      quote: 'Drabid is a remarkably dynamic professional who consistently brings a solutions-oriented and curious mindset. … His ability to navigate both technical and non-technical challenges makes him highly reliable.',
+      name: 'Ramiz Karna',
+      role: 'Global Operations and People Leadership',
+      relation: "Drabid's manager",
+    },
+    {
+      quote: 'What distinguishes him most is his remarkable ability to take ownership of long-term projects, dive deep into the details, and maintain patience throughout the development process, all while refusing to compromise on standards or quality.',
+      name: 'Alok Khatri',
+      role: 'AI Adoption in Organizations · CARI, NAAMII',
+      relation: 'Worked with Drabid for nearly two years',
+    },
+    {
+      quote: "He was one of the best team leads I've worked with. He was always supportive and provided equal opportunities to every team member, allowing us all to grow.",
+      name: 'Rajeev Thapa',
+      role: 'Governance, Risk and Compliance',
+      relation: "Member of Drabid's team",
+    },
+    {
+      quote: 'It was truly inspiring to see him excel in both marketing and leadership at such a high level. … No matter how tough the situation, he remained calm and focused, always seeking solutions rather than dwelling on problems.',
+      name: 'Cindy Bajracharya',
+      role: 'Co-founder',
+      relation: 'Worked with Drabid in the AIESEC leadership body',
+    },
+    {
+      quote: 'I find Drabid very thoughtful. His critical thinking on subject matter and his ability to relate subject matter to the real life example is very impressive.',
+      name: 'Binaya Ratna Shakya',
+      role: 'Head of Region, Muktinath Bikas Bank · Corporate trainer',
+      relation: "Was Drabid's teacher",
+    },
+  ],
+};
+
 /** Organisations shown in the moving strip under the hero. Names only, no logos. */
 export const workedWith = {
   label: 'Worked with and spoken at',
