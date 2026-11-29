@@ -52,6 +52,7 @@ export const site = {
 export const nav = [
   { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
+  { label: 'AIESEC', href: '#aiesec' },
   { label: 'Projects', href: '#projects' },
   { label: 'Research', href: '#research' },
   { label: 'Teaching', href: '#teaching' },
@@ -159,7 +160,7 @@ export const experience = {
   also: [
     { org: 'GRC Professional Network (GRCPN)', title: 'Founding Member' },
     { org: 'Islington College Kathmandu', title: 'Business Lead, MBA Pulse Team. Organised and MC\'d Islington Strategic Sprint 2026' },
-    { org: 'AIESEC in Nepal', title: 'Team Lead, then Local Committee Vice President', period: '2019 to 2022' },
+    { org: 'AIESEC in Nepal', title: 'General member to LCVP Marketing. Best Marketing Team, twice', period: '2019 to 2022' },
     { org: 'Yarsa Labs', title: 'Quality Analyst', period: '2020' },
   ] as Role[],
 };
@@ -382,6 +383,34 @@ export const beyond = {
     ph('ride-illustration', 896, 1200, 'Illustration of a rider in a helmet and jacket making a peace sign beside a motorcycle, with a rising sun over blue hills.'),
     ph('boudhanath', 1440, 1920, 'Boudhanath Stupa at golden hour against a deep blue sky, strung with prayer flags.'),
   ],
+};
+
+export const aiesec = {
+  label: 'AIESEC in Nepal · 2019 to 2022',
+  headline: ['Three years at AIESEC.', 'Best marketing team, twice.'],
+  lede: "AIESEC is the world's largest youth-led organisation, founded in 1948 and active in more than 100 countries. At AIESEC in Patan I went from general member to running marketing for the whole committee. It is where I learned to lead a team, sell an idea and hold a room.",
+  stats: [
+    { value: '2×', label: 'Best Marketing Team, in both six-month terms as LCVP' },
+    { value: '500K+', label: 'people reached during my LCVP Marketing term' },
+    { value: '300K+', label: 'social reach for a single YES Nepal event' },
+    { value: '30+', label: 'schools and colleges brought on as partners' },
+  ],
+  steps: [
+    { when: 'Feb 2019', role: 'General member', text: 'Brought more than 30 schools and colleges on board as partners, and more than 4 international volunteers to Nepal.' },
+    { when: 'Mar 2020', role: 'Project Manager', text: 'Sales specialist in the Executive Entrepreneur role.' },
+    { when: 'Apr 2020', role: 'Business Team Lead', text: 'Led business development for 10 months and owned events including YES Nepal and Youth Speak Forum.' },
+    { when: 'Feb 2021', role: 'LCVP Marketing', text: 'Built the marketing department of AIESEC in Patan and led Udaan, my marketing team of 4 to 5 people. Best Marketing Team in both terms.' },
+    { when: 'Oct 2021', role: 'Change for Change', text: 'Organised one of the biggest local events of AIESEC in Patan, bringing together people who changed their industries, from film to media.' },
+  ],
+  spotlight: {
+    title: 'YES Nepal, in one event',
+    figures: [
+      { value: '300K+', label: 'social media reach' },
+      { value: '300+', label: 'joined on Zoom' },
+      { value: '1,500+', label: 'watched live' },
+    ],
+  },
+  link: { label: 'AIESEC in Patan executive board on Instagram', href: 'https://www.instagram.com/eb_aiesecinpatann/' },
 };
 
 export const credentials = {

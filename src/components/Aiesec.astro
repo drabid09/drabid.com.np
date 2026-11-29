@@ -1,0 +1,197 @@
+---
+import { aiesec } from '../data/site';
+import Rail from './Rail.astro';
+/* Count-up only works on plain numbers; values with a thousands comma stay as they are. */
+const countable = (v: string) => !v.includes(',');
+---
+
+<section class="section tone-alt aiesec" id="aiesec" aria-labelledby="aiesec-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label" data-reveal>{aiesec.label}</p>
+      <h2 class="h2 aiesec__h" id="aiesec-h" data-reveal>
+        <span>{aiesec.headline[0]}</span>
+        <span class="soft">{aiesec.headline[1]}</span>
+      </h2>
+      <p class="lede" data-reveal>{aiesec.lede}</p>
+    </div>
+
+    <dl class="astats" data-stagger>
+      {
+        aiesec.stats.map((s, i) => (
+          <div class:list={['card', 'astat', { 'astat--award': i === 0 }]} data-reveal="pop">
+            <dd class="astat__v" data-count={countable(s.value) ? '' : undefined}>{s.value}</dd>
+            <dt class="astat__l">{s.label}</dt>
+          </div>
+        ))
+      }
+    </dl>
+
+    <h3 class="subhead asteps__title" data-reveal>From member to vice president</h3>
+    <Rail label="AIESEC timeline" width="min(320px, 80%)">
+      {
+        aiesec.steps.map((st, i) => (
+          <article class="card astep" data-reveal="right">
+            <p class="astep__when">
+              <span class="astep__n">{String(i + 1).padStart(2, '0')}</span>
+              {st.when}
+            </p>
+            <h4 class="astep__role">{st.role}</h4>
+            <p class="astep__text">{st.text}</p>
+          </article>
+        ))
+      }
+    </Rail>
+
+    <div class="spot card" data-reveal="pop">
+      <h3 class="spot__t">{aiesec.spotlight.title}</h3>
+      <dl class="spot__figs" data-stagger>
+        {
+          aiesec.spotlight.figures.map((f) => (
+            <div data-reveal="pop">
+              <dd data-count={countable(f.value) ? '' : undefined}>{f.value}</dd>
+              <dt>{f.label}</dt>
+            </div>
+          ))
+        }
+      </dl>
+      <a class="arrow-link spot__link" data-external href={aiesec.link.href} rel="noopener">{aiesec.link.label} ↗</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .aiesec__h span {
+    display: block;
+  }
+  .astats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 20px);
+  }
+  .astat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 180px;
+  }
+  .astat__v {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--hl);
+    font-variant-numeric: tabular-nums;
+  }
+  .astat--award {
+    background: linear-gradient(140deg, var(--hl), var(--spark));
+    border-color: transparent;
+  }
+  .astat--award .astat__v,
+  .astat--award .astat__l {
+    color: #0b0d12;
+  }
+  .astat__l {
+    margin-top: auto;
+    font-size: var(--t-small);
+    color: var(--fg-2);
+  }
+
+  .asteps__title {
+    margin-top: clamp(48px, 7vw, 88px);
+    margin-bottom: 4px;
+  }
+  .astep {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 240px;
+  }
+  /* A line joining each step to the next */
+  .astep::after {
+    content: '';
+    position: absolute;
+    top: 42px;
+    left: 100%;
+    width: clamp(14px, 2vw, 24px);
+    height: 2px;
+    background: var(--hl);
+    opacity: 0.6;
+  }
+  .astep:last-child::after {
+    display: none;
+  }
+  .astep__when {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: var(--t-micro);
+    color: var(--fg-2);
+  }
+  .astep__n {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--hl);
+    color: var(--hl-ink);
+    font-weight: 700;
+  }
+  .astep__role {
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+  .astep__text {
+    color: var(--fg-2);
+    font-size: var(--t-small);
+    line-height: 1.55;
+  }
+
+  .spot {
+    display: grid;
+    gap: 20px;
+    margin-top: clamp(32px, 5vw, 56px);
+    padding: clamp(24px, 3.4vw, 44px);
+    border-radius: 28px;
+  }
+  .spot__t {
+    font-size: var(--t-h3);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .spot__figs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .spot__figs dd {
+    font-size: clamp(2rem, 4.4vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: var(--spark);
+  }
+  .spot__figs dt {
+    margin-top: 6px;
+    font-size: var(--t-small);
+    color: var(--fg-2);
+  }
+  .spot__link {
+    font-size: var(--t-small);
+  }
+
+  @media (max-width: 900px) {
+    .astats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .spot__figs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
