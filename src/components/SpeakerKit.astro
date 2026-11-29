@@ -1,0 +1,207 @@
+---
+import { kit, site } from '../data/site';
+---
+
+<section class="section tone-page kit" id="kit" aria-labelledby="kit-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label" data-reveal>{kit.label}</p>
+      <h2 class="h2 kit__h" id="kit-h" data-reveal>
+        <span>{kit.headline[0]}</span>
+        <span class="soft">{kit.headline[1]}</span>
+      </h2>
+      <p class="lede" data-reveal>{kit.lede}</p>
+    </div>
+
+    <div class="kit__grid">
+      <div class="kit__bios" data-stagger>
+        {
+          kit.bios.map((b) => (
+            <article class="card bio" data-reveal="pop">
+              <header class="bio__head">
+                <h3 class="bio__name">{b.name}</h3>
+                <span class="bio__words">{b.words}</span>
+              </header>
+              <p class="bio__text">{b.text}</p>
+              <button class="kit__btn" type="button" data-copy={b.text}>
+                <span data-copy-label>Copy {b.name.toLowerCase()}</span>
+              </button>
+            </article>
+          ))
+        }
+      </div>
+
+      <aside class="card shot" data-reveal="right">
+        {
+          site.portrait && (
+            <img
+              class="shot__img"
+              src={site.portrait.src}
+              srcset={site.portrait.srcset}
+              sizes="(max-width: 860px) 60vw, 320px"
+              width={site.portrait.width}
+              height={site.portrait.height}
+              alt={site.portrait.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          )
+        }
+        <a class="kit__btn kit__btn--solid" href={kit.headshot.src} download>{kit.headshot.label}</a>
+        <p class="shot__detail">{kit.headshot.detail}</p>
+        <a class="kit__btn" href={kit.card.src} download>{kit.card.label}</a>
+        <p class="shot__detail">{kit.card.detail}</p>
+      </aside>
+    </div>
+
+    <div class="faq">
+      <h3 class="subhead" data-reveal>Questions organisers ask</h3>
+      <div class="faq__list" data-stagger>
+        {
+          kit.faq.map((f) => (
+            <details class="faq__item" data-reveal>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .kit__h span {
+    display: block;
+  }
+  .kit__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+    gap: clamp(16px, 2vw, 24px);
+    align-items: start;
+  }
+  .kit__bios {
+    display: grid;
+    gap: clamp(16px, 2vw, 24px);
+  }
+  .bio {
+    display: grid;
+    gap: 14px;
+  }
+  .bio__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+  }
+  .bio__name {
+    font-size: var(--t-h3);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .bio__words {
+    font-family: var(--mono);
+    font-size: var(--t-micro);
+    color: var(--fg-2);
+  }
+  .bio__text {
+    color: var(--fg-2);
+    line-height: 1.6;
+    max-width: 68ch;
+  }
+  .kit__btn {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--fg);
+    font: inherit;
+    font-size: var(--t-small);
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, transform 0.2s;
+  }
+  .kit__btn:hover {
+    border-color: var(--hl);
+    transform: translateY(-1px);
+  }
+  .kit__btn[data-copied] {
+    color: var(--hl);
+    border-color: var(--hl);
+  }
+  .kit__btn--solid {
+    background: var(--hl);
+    border-color: var(--hl);
+    color: var(--hl-ink);
+  }
+  .shot {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+  }
+  .shot__img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 18px;
+    margin-bottom: 6px;
+  }
+  .shot__detail {
+    margin-top: -4px;
+    margin-bottom: 6px;
+    font-size: var(--t-micro);
+    color: var(--fg-2);
+  }
+  .faq {
+    margin-top: clamp(48px, 7vw, 88px);
+  }
+  .faq__list {
+    margin-top: 14px;
+    border-top: 1px solid var(--rule);
+  }
+  .faq__item {
+    border-bottom: 1px solid var(--rule);
+  }
+  .faq__item summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 0;
+    font-size: var(--t-lede);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq__item summary::after {
+    content: '+';
+    color: var(--hl);
+    font-weight: 400;
+    transition: transform 0.25s;
+  }
+  .faq__item[open] summary::after {
+    transform: rotate(45deg);
+  }
+  .faq__item p {
+    max-width: 68ch;
+    padding-bottom: 20px;
+    color: var(--fg-2);
+    line-height: 1.6;
+  }
+  @media (max-width: 860px) {
+    .kit__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .shot__img {
+      max-width: 280px;
+    }
+  }
+</style>

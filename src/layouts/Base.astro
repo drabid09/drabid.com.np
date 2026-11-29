@@ -3,6 +3,14 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import { site } from '../data/site';
 
+interface Props {
+  title?: string;
+  /** Keeps a page such as the 404 out of search results. */
+  noindex?: boolean;
+  /** Prefix for nav links on pages other than the home page. */
+  navBase?: string;
+}
+const { title = site.title, noindex = false, navBase = '' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL('/og.png', site.url).href;
 
@@ -61,7 +69,8 @@ const structured = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{site.title}</title>
+    <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="description" content={site.description} />
     <meta name="author" content={site.name} />
     <link rel="canonical" href={canonical} />
@@ -100,7 +109,7 @@ const structured = {
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <Nav />
+    <Nav base={navBase} />
     <div class="progress" aria-hidden="true" data-progress></div>
     <main id="main">
       <slot />
@@ -161,17 +170,17 @@ const structured = {
           window.addEventListener('scroll', onScroll, { passive: true });
         }
 
-        /* Copy email */
-        var copyBtn = document.querySelector('[data-copy]');
-        if (copyBtn) {
+        /* Copy buttons: the email address and the speaker bios */
+        [].forEach.call(document.querySelectorAll('[data-copy]'), function (copyBtn) {
           var copyLabel = copyBtn.querySelector('[data-copy-label]');
+          var idle = copyLabel.textContent;
           copyBtn.addEventListener('click', function () {
             var value = copyBtn.getAttribute('data-copy');
             var done = function (ok) {
-              copyLabel.textContent = ok ? 'Copied' : 'Press and hold the address to copy';
+              copyLabel.textContent = ok ? 'Copied' : 'Select the text to copy it';
               copyBtn.toggleAttribute('data-copied', ok);
               setTimeout(function () {
-                copyLabel.textContent = 'Copy address';
+                copyLabel.textContent = idle;
                 copyBtn.removeAttribute('data-copied');
               }, 2400);
             };
@@ -188,7 +197,7 @@ const structured = {
               done(false);
             }
           });
-        }
+        });
 
         if (!('IntersectionObserver' in window)) return;
 

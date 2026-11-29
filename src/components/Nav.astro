@@ -1,17 +1,19 @@
 ---
 import Icon from './Icon.astro';
 import { nav, site } from '../data/site';
+/** On pages other than the home page, links point back to the home page's sections. */
+const base = Astro.props.base ?? '';
 ---
 
 <header class="nav" data-nav>
   <div class="wrap nav__inner">
-    <a class="nav__brand" href="#top">{site.name}</a>
+    <a class="nav__brand" href={`${base}#top`}>{site.name}</a>
     <nav class="nav__links" id="site-nav" aria-label="Sections">
       <ul>
         {
           nav.map((item) => (
             <li>
-              <a href={item.href}>{item.label}</a>
+              <a href={`${base}${item.href}`}>{item.label}</a>
             </li>
           ))
         }

@@ -596,6 +596,67 @@ export const work = {
   },
 };
 
+/**
+ * Speaker kit: what organisers paste into posters, programmes and introductions.
+ * The bios avoid pronouns on purpose; add them here once confirmed.
+ */
+export const kit = {
+  label: 'Speaker kit',
+  headline: ['Everything an organiser needs,', 'in one place.'],
+  lede: 'Copy a bio for your programme or poster, download a headshot, and find answers to the questions organisers usually ask.',
+  bios: [
+    {
+      name: 'Short bio',
+      words: 'About 50 words',
+      text: 'Drabid Subedi teaches people to work with AI and helps institutions trust it. An AI Education and Adoption Specialist at NAAMII in Kathmandu and an AI researcher in its CARI group, Drabid has trained 531 learners across 12 AI Native cohorts, after five years in cybersecurity and GRC at SecurityPal AI.',
+    },
+    {
+      name: 'Long bio',
+      words: 'About 150 words',
+      text: 'Drabid Subedi teaches people to work with AI and helps institutions trust it. As AI Education and Adoption Specialist at NAAMII, Drabid designs and delivers AI literacy programmes for professionals who do not write code, under the EU-funded UDAAN project, and has trained 531 learners across 12 AI Native cohorts in health, education, fintech, government and hospitality. Drabid is also an AI researcher in NAAMII\'s Collective for AI Adoption and the Reorganization of Institutions (CARI), studying how organisations change after adopting AI. Before this, Drabid spent five years at SecurityPal AI, growing a cybersecurity and GRC delivery team to around 50 people and serving more than 30 Fortune 500 clients. Drabid is secretary and a founding member of the GRC Professional Network (GRCPN), holds an MBA in Cybersecurity with distinction, CompTIA Security+, ISC2 Certified in Cybersecurity, and ISO/IEC 42001 Lead Auditor training, and has spoken at OWASP Kathmandu, KIST College and Westminster College.',
+    },
+  ],
+  headshot: {
+    src: '/downloads/drabid-subedi-headshot.jpg',
+    label: 'Download headshot',
+    detail: 'JPG · 1330 × 2000 px',
+  },
+  card: { src: '/downloads/drabid-subedi.vcf', label: 'Save contact card', detail: 'vCard for phone or email contacts' },
+  /** Only facts already true of past sessions. Fees, travel and recording go here once decided. */
+  faq: [
+    {
+      q: 'Does the audience need to know how to code?',
+      a: 'No. The AI sessions are built for people who do not write code. Participants bring their own work problems, not technical skills.',
+    },
+    {
+      q: 'Which languages can you deliver in?',
+      a: 'English or Nepali, or a mix of the two, whichever the room is most comfortable with.',
+    },
+    {
+      q: 'In person or online?',
+      a: 'Both. In person in Kathmandu, or online. The hands-on workshops work best in person, with a laptop for each participant.',
+    },
+    {
+      q: 'Can you adapt a session to our sector?',
+      a: 'Yes. Sessions have been adapted for health, education, insurance, fintech, government and hospitality teams. The method stays the same and the examples change to your work.',
+    },
+    {
+      q: 'How much notice do you need?',
+      a: 'Email the audience, date and goal as early as you can. A new or sector-adapted session needs more lead time than a talk already delivered.',
+    },
+  ],
+};
+
+/** Shown in the contact section and footer so visitors can tell the page is current. */
+export const now = {
+  updated: '29 November 2026',
+  items: [
+    'Teaching AI Native cohorts across UDAAN partner organisations',
+    'Researching AI adoption in the financial sector with CARI',
+    'Secretary of GRCPN',
+  ],
+};
+
 export const contact = {
   headline: ['Bringing AI into a team,', 'a classroom or an institution?'],
   lede: "I'd like to hear about it.",

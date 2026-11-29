@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title={`Page not found · ${site.name}`} noindex navBase="/">
+  <section class="hero tone-page lost">
+    <div class="wrap">
+      <p class="label">404</p>
+      <h1 class="h2 lost__h">
+        <span>This trail doesn't go anywhere.</span>
+        <span class="soft">The page may have moved, or the link has a typo.</span>
+      </h1>
+      <div class="lost__links">
+        <a class="btn" href="/">Back to the home page</a>
+        <a class="arrow-link" href="/#work">Book a session</a>
+        <a class="arrow-link" href="/#contact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    min-height: 80vh;
+    display: grid;
+    align-items: center;
+  }
+  .lost__h span {
+    display: block;
+  }
+  .lost__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+    margin-top: clamp(32px, 5vw, 56px);
+  }
+</style>

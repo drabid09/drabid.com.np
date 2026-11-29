@@ -43,7 +43,10 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(work.cta.subject
           ))
         }
       </ol>
-      <a class="btn how__cta" href={mail} data-reveal="pop">{work.cta.label}</a>
+      <div class="how__ctas" data-reveal="pop">
+        <a class="btn" href={mail}>{work.cta.label}</a>
+        <a class="arrow-link" href="#kit">Bios, headshot and FAQ for organisers</a>
+      </div>
     </div>
 
     <div class="press">
@@ -143,6 +146,12 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent(work.cta.subject
     background: var(--hl);
     color: var(--hl-ink);
     font-weight: 700;
+  }
+  .how__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
   }
   .how__cta {
     justify-self: start;
