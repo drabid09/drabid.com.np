@@ -37,7 +37,7 @@ export const site = {
   url: 'https://drabid.com.np',
   title: 'Drabid Subedi · AI education, adoption and security',
   description:
-    'Drabid Subedi teaches people to work with AI and helps institutions trust it. AI education and adoption specialist at NAAMII, AI researcher at CARI, former cybersecurity and GRC lead at SecurityPal AI, and founding member of GRCPN. Based in Kathmandu.',
+    'Drabid Subedi teaches people to work with AI and helps institutions trust it. AI education and adoption specialist at NAAMII, AI researcher at CARI, former cybersecurity and GRC lead at SecurityPal AI, and secretary and founding member of GRCPN. Based in Kathmandu.',
   location: 'Kathmandu, Nepal',
   email: 'drabid09@gmail.com',
   linkedin: 'https://www.linkedin.com/in/drabid-subedi-77913b1b2',
@@ -162,7 +162,7 @@ export const experience = {
     },
   ] as Role[],
   also: [
-    { org: 'GRC Professional Network (GRCPN)', title: 'Founding Member' },
+    { org: 'GRC Professional Network (GRCPN)', title: 'Secretary and Founding Member' },
     { org: 'Islington College Kathmandu', title: 'Business Lead, MBA Pulse Team. Organised and MC\'d Islington Strategic Sprint 2026' },
     { org: 'AIESEC in Nepal', title: 'General member to LCVP Marketing. Best Marketing Team, twice', period: '2019 to 2022' },
     { org: 'Yarsa Labs', title: 'Quality Analyst', period: '2020' },
@@ -307,7 +307,7 @@ export const security = {
     { value: '11', label: 'security and privacy frameworks worked with' },
   ],
   grcpn: {
-    badge: 'Founding member',
+    badge: 'Secretary · Founding member',
     name: 'GRCPN',
     full: 'Governance, Risk and Compliance Professional Network',
     text: 'A professional network launched in Kathmandu in October 2024 by ten SecurityPal professionals, to strengthen GRC practice in Nepal and beyond. It brings GRC practitioners, researchers and organisations together for knowledge exchange, professional development and collaboration.',
@@ -488,7 +488,7 @@ export const testimonials = {
     {
       quote: 'Drabid is a remarkably dynamic professional who consistently brings a solutions-oriented and curious mindset. … His ability to navigate both technical and non-technical challenges makes him highly reliable.',
       name: 'Ramiz Karna',
-      role: 'Global Operations and People Leadership',
+      role: 'Customer Operations Manager, SecurityPal AI',
       relation: "Drabid's manager",
     },
     {
@@ -501,7 +501,7 @@ export const testimonials = {
       quote: "He was one of the best team leads I've worked with. He was always supportive and provided equal opportunities to every team member, allowing us all to grow.",
       name: 'Rajeev Thapa',
       role: 'Governance, Risk and Compliance',
-      relation: "Member of Drabid's team",
+      relation: "Was a member of Drabid's team",
     },
     {
       quote: 'It was truly inspiring to see him excel in both marketing and leadership at such a high level. … No matter how tough the situation, he remained calm and focused, always seeking solutions rather than dwelling on problems.',
@@ -513,7 +513,7 @@ export const testimonials = {
       quote: 'I find Drabid very thoughtful. His critical thinking on subject matter and his ability to relate subject matter to the real life example is very impressive.',
       name: 'Binaya Ratna Shakya',
       role: 'Head of Region, Muktinath Bikas Bank · Corporate trainer',
-      relation: "Was Drabid's teacher",
+      relation: "Drabid's Breakthrough Leadership tutor",
     },
   ],
 };
