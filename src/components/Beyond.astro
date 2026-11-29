@@ -1,0 +1,71 @@
+---
+import { beyond } from '../data/site';
+const [ride, home] = beyond.photos;
+---
+
+<section class="section tone-alt beyond" id="beyond" aria-labelledby="beyond-h">
+  <div class="wrap beyond__grid">
+    <div class="beyond__copy">
+      <p class="label" data-reveal>{beyond.label}</p>
+      <h2 class="h2" id="beyond-h" data-reveal>
+        <span>{beyond.headline[0]}</span>
+        <span class="soft">{beyond.headline[1]}</span>
+      </h2>
+      <p class="lede" data-reveal>{beyond.text}</p>
+    </div>
+    <div class="beyond__photos">
+      <figure class="beyond__ride" data-reveal="left">
+        <img src={ride.src} srcset={ride.srcset} sizes="(max-width: 820px) 60vw, 360px" alt={ride.alt} width={ride.width} height={ride.height} loading="lazy" decoding="async" />
+      </figure>
+      <figure class="beyond__home" data-reveal="right">
+        <img src={home.src} srcset={home.srcset} sizes="(max-width: 820px) 60vw, 360px" alt={home.alt} width={home.width} height={home.height} loading="lazy" decoding="async" />
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .beyond__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: center;
+  }
+  .beyond__copy {
+    display: grid;
+    gap: 18px;
+  }
+  .beyond .h2 span {
+    display: block;
+  }
+  .beyond__photos {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+  .beyond__photos img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 24px;
+  }
+  .beyond__ride {
+    transform: rotate(-3deg);
+  }
+  .beyond__home {
+    margin-top: 64px;
+  }
+  .beyond__home img {
+    box-shadow: 0 40px 90px -40px var(--hl);
+  }
+  :global(.reveal-on) .beyond__ride[data-reveal].is-in {
+    transform: rotate(-3deg);
+  }
+  @media (max-width: 820px) {
+    .beyond__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

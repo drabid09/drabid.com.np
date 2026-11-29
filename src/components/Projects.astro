@@ -111,55 +111,13 @@ import { projects } from '../data/site';
   .section-head {
     margin-bottom: clamp(24px, 4vw, 48px);
   }
-  /* Off (phones, short screens, reduced motion): a swipeable row */
-  .pin__track {
-    margin-inline: 0;
-    padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2));
-    scroll-padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2));
-    align-items: stretch;
-  }
   .pin__track > .project {
     flex: 0 0 min(920px, 88vw);
-  }
-  .pin__meter {
-    display: none;
-  }
-  /* On: the section pins while scrolling down moves the cards sideways */
-  :global(.pin--on) .pin__sticky {
-    position: sticky;
-    top: var(--nav-h);
-    height: calc(100vh - var(--nav-h));
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    overflow: hidden;
-  }
-  :global(.pin--on) .pin__track {
-    overflow: visible;
-    scroll-snap-type: none;
-    cursor: default;
-    will-change: transform;
   }
   :global(.pin--on) .pin__track > .project {
     flex-basis: min(980px, 74vw);
     max-height: calc(100vh - var(--nav-h) - 96px);
     overflow-y: auto;
-  }
-  :global(.pin--on) .pin__meter {
-    display: block;
-    width: min(var(--max), calc(100vw - 2 * var(--gutter)));
-    height: 2px;
-    margin: 0 auto;
-    background: var(--rule);
-    border-radius: 2px;
-    overflow: hidden;
-  }
-  .pin__meter span {
-    display: block;
-    height: 100%;
-    background: linear-gradient(90deg, var(--hl), var(--spark));
-    transform-origin: 0 50%;
-    transform: scaleX(var(--pin, 0));
   }
   .project {
     display: flex;

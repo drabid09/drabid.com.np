@@ -14,6 +14,7 @@ import Rail from './Rail.astro';
       {
         experience.now.map((r) => (
           <article class="card now" data-reveal="right">
+            {r.photo && <img class="now__img" src={r.photo.src} srcset={r.photo.srcset} sizes="460px" alt={r.photo.alt} width={r.photo.width} height={r.photo.height} loading="lazy" decoding="async" />}
             <p class="role__now">
               <i aria-hidden="true" />
               Now · {r.period}
@@ -41,6 +42,7 @@ import Rail from './Rail.astro';
           <li class="role card" data-reveal="pop">
             <div class="role__meta">
               <span>{r.period}</span>
+              {r.photo && <img class="role__img" src={r.photo.src} srcset={r.photo.srcset} sizes="(max-width: 720px) 60vw, 280px" alt={r.photo.alt} width={r.photo.width} height={r.photo.height} loading="lazy" decoding="async" />}
             </div>
             <div class="role__body">
               <h4 class="role__org">{r.org}</h4>
@@ -82,6 +84,22 @@ import Rail from './Rail.astro';
     display: flex;
     flex-direction: column;
     gap: 10px;
+  }
+  .now__img {
+    width: calc(100% + 2 * clamp(20px, 2.4vw, 30px));
+    max-width: none;
+    margin: calc(-1 * clamp(20px, 2.4vw, 30px)) calc(-1 * clamp(20px, 2.4vw, 30px)) 8px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 22px 22px 0 0;
+  }
+  .role__img {
+    width: 100%;
+    max-width: 280px;
+    margin-top: 12px;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 18px;
   }
   .now__org {
     margin-top: 6px;
@@ -234,11 +252,16 @@ import Rail from './Rail.astro';
     }
     .role__meta {
       flex-direction: row;
+      flex-wrap: wrap;
       gap: 14px;
       padding-top: 0;
     }
     .also__row {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .role__img {
+      flex-basis: 100%;
+      max-width: 320px;
     }
     .also__period {
       text-align: left;

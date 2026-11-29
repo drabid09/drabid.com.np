@@ -505,6 +505,51 @@ button {
   }
 }
 
+
+/* Pinned horizontal scroll (projects, photo strip). The script in Base.astro turns it on for wide screens. */
+/* Off (phones, short screens, reduced motion): a swipeable row */
+.pin__track {
+  margin-inline: 0;
+  padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2));
+  scroll-padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2));
+  align-items: stretch;
+}
+.pin__meter {
+  display: none;
+}
+/* On: the section pins while scrolling down moves the cards sideways */
+.pin--on .pin__sticky {
+  position: sticky;
+  top: var(--nav-h);
+  height: calc(100vh - var(--nav-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+.pin--on .pin__track {
+  overflow: visible;
+  scroll-snap-type: none;
+  cursor: default;
+  will-change: transform;
+}
+.pin--on .pin__meter {
+  display: block;
+  width: min(var(--max), calc(100vw - 2 * var(--gutter)));
+  height: 2px;
+  margin: 0 auto;
+  background: var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.pin__meter span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--hl), var(--spark));
+  transform-origin: 0 50%;
+  transform: scaleX(var(--pin, 0));
+}
+
 /*
  * Entrance on scroll. Content is visible by default; it only starts hidden once the script is running.
  * data-reveal: rise (default) · "pop" (springs up from smaller) · "left" / "right" (slides in).

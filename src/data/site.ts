@@ -19,6 +19,19 @@ export interface Photo {
   caption?: string;
 }
 
+
+/** Builds a Photo from an optimised pair in /public/images (name-720.webp and name-1440.webp). */
+function ph(name: string, width: number, height: number, alt: string, caption?: string): Photo {
+  return {
+    src: `/images/${name}-1440.webp`,
+    srcset: `/images/${name}-720.webp 720w, /images/${name}-1440.webp ${width}w`,
+    alt,
+    width,
+    height,
+    caption,
+  };
+}
+
 export const site = {
   name: 'Drabid Subedi',
   url: 'https://drabid.com.np',
@@ -33,13 +46,7 @@ export const site = {
    * PHOTO SLOT: hero portrait. Set to null to go back to the type-only hero.
    * Images live in /public/images. Keep them 4:5 (portrait) for this slot.
    */
-  portrait: {
-    src: '/images/drabid-portrait-960.webp',
-    srcset: '/images/drabid-portrait-480.webp 480w, /images/drabid-portrait-960.webp 960w',
-    alt: 'Drabid Subedi smiling at the camera, seated at a desk in a recording studio with a pen in hand.',
-    width: 960,
-    height: 1200,
-  } as Photo | null,
+  portrait: ph('portrait-studio', 1330, 2000, 'Drabid Subedi smiling with arms crossed, in a grey sweater over a white collared shirt.') as Photo | null,
 };
 
 export const nav = [
@@ -73,13 +80,7 @@ export const letter = {
   ],
   signoff: 'Drabid',
   /** PHOTO SLOT: a small photo beside the letter. Set to null to remove it. Keep it 4:5. */
-  photo: {
-    src: '/images/drabid-event-680.webp',
-    srcset: '/images/drabid-event-340.webp 340w, /images/drabid-event-680.webp 680w',
-    alt: 'Drabid Subedi standing outdoors at an event, wearing a grey coat and tie.',
-    width: 680,
-    height: 850,
-  } as Photo | null,
+  photo: ph('meet-greet-islington', 1440, 1920, 'Drabid Subedi standing on stage in front of an MBA Meet and Greet with Industry Professionals backdrop at Islington College.') as Photo | null,
 };
 
 export interface Role {
@@ -93,6 +94,8 @@ export interface Role {
   tags?: string[];
   /** Optional link shown under the role. */
   link?: { label: string; href: string };
+  /** Optional photo shown with the role. */
+  photo?: Photo;
 }
 
 export const experience = {
@@ -102,6 +105,7 @@ export const experience = {
       org: 'NAAMII',
       title: 'AI Education and Adoption Specialist',
       period: 'Jun 2026 to now',
+      photo: ph('naamii-gemini-demo', 1440, 960, 'Drabid Subedi explaining an AI-drafted message plan on a large screen during an AI Native training.'),
       text: 'I design and deliver AI literacy and adoption programmes for people who do not write code, under the EU-funded UDAAN project.',
       facts: [
         'AI Native Instructor for professional cohorts across UDAAN partner organisations in health, education, fintech, government and hospitality',
@@ -132,6 +136,7 @@ export const experience = {
       org: 'Independent',
       title: 'AI Trainer and Facilitator',
       period: 'Ongoing',
+      photo: ph('usyc-room', 1440, 960, 'Drabid Subedi with a microphone addressing a room of USYC 2026 participants at round tables.'),
       text: 'Practical AI sessions for professionals, students, colleges, public health students, insurance professionals and government workers, plus guest lectures on cybersecurity careers.',
     },
   ] as Role[],
@@ -140,6 +145,7 @@ export const experience = {
       org: 'SecurityPal AI',
       title: 'Customer Operations Lead · Cybersecurity Assurance Engineering Lead',
       period: 'Oct 2021 to Jun 2026',
+      photo: ph('securitypal-event', 1333, 2000, 'Drabid Subedi in a grey coat and tie at a SecurityPal event, in front of a Golden Gate Bridge and mountain backdrop.'),
       text: 'Joined as a security research analyst and led customer operations from March 2022. I grew a cybersecurity and GRC delivery team to around 50 people, serving more than 30 Fortune 500 clients.',
       facts: [
         'Primary technical and strategic contact for enterprise customers',
@@ -297,7 +303,7 @@ export const teaching = {
         { name: 'Context Engineering', text: 'Ninety minutes on giving AI the facts, rules and examples it needs, with a fashion-industry block.', where: 'Namuna College of Fashion Technology · 2026' },
         { name: 'Guard Your Inputs', text: 'A three-hour laptop workshop on what not to put into ChatGPT, and why.', where: 'NAAMII · EU UDAAN' },
         { name: 'Building AI-Powered Products', text: 'From using AI to building with it: consumer, creator, product builder.', where: 'Career Kaushal' },
-        { name: 'AI for Resume Development', text: 'AI suggests, you decide. Refining a resume accurately, authentically and safely.', where: 'USYC 2026' },
+        { name: 'AI for Resume Development', text: 'AI suggests, you decide. Refining a resume accurately, authentically and safely.', where: 'USYC 2026', photo: ph('usyc-point', 1440, 960, 'Drabid Subedi presenting with a clicker and microphone at the USYC 2026 career workshop.') },
         { name: 'AI Meets Governance in Nepal', text: 'Where Nepal stands, the capacity gap in public institutions, and pathways forward.', where: 'Research module · 2026' },
       ],
     },
@@ -312,10 +318,10 @@ export const teaching = {
       title: 'Talks and events',
       sessions: [
         { name: 'IT Leadership Session with Industry Expert', text: 'IT trends and career pathways, with AIESEC.', where: 'Westminster College · 31 Mar 2026' },
-        { name: 'Cybersecurity in Nepal', text: 'Opportunities, career pathways and industry insights for BIT students.', where: 'KIST College · 18 Jun 2026' },
+        { name: 'Cybersecurity in Nepal', text: 'Opportunities, career pathways and industry insights for BIT students.', where: 'KIST College · 18 Jun 2026', photo: ph('kist-lecture', 1440, 1080, 'Drabid Subedi speaking to a packed room of KIST College students.') },
         { name: 'Flash Hackathon', text: 'Co-facilitated with Youth Innovation Lab: participants built web apps with AI chat tools.', where: 'EU Youth Fest 2026 · NAAMII' },
         { name: 'OWASP Kathmandu Meetup 0x07', text: 'Speaker at the chapter meetup, hosted at SecurityPal, 221 attendees.', where: 'OWASP Kathmandu · 26 Apr 2025' },
-        { name: 'Islington Strategic Sprint 2026', text: 'Helped organise it with the MBA Pulse Team and MC\'d the opening and closing.', where: 'Islington College · 7 Aug 2026' },
+        { name: 'Islington Strategic Sprint 2026', text: 'Helped organise it with the MBA Pulse Team and MC\'d the opening and closing.', where: 'Islington College · 7 Aug 2026', photo: ph('iss-sponsors', 1440, 963, 'Drabid Subedi with a microphone on stage in front of a sponsors slide at Islington Strategic Sprint.') },
         { name: 'Career Kaushal', text: 'Judge for the programme, alongside running a session on building AI-powered products.', where: 'Career Kaushal' },
       ],
     },
@@ -329,20 +335,53 @@ export const teaching = {
       ],
     },
   ],
-  /**
-   * PHOTO SLOT: photographs of sessions. One photo is shown large; two or more become a row.
-   * Keep them 3:2 (landscape).
-   */
+  /** A sideways-scrolling strip of photos from sessions. Landscape (3:2) photos work best; a portrait one spans both rows. */
   photos: [
+    ph('udaan-st-xaviers', 1440, 960, 'Drabid Subedi, wearing a khada, shaking hands in front of a UDAAN screen funded by the European Union.', 'UDAAN AI Native cohort, St. Xavier\'s College'),
+    ph('responsible-ai-bias', 1440, 923, 'Drabid Subedi presenting a slide titled Bias is not prejudice to professionals at round tables.', 'Responsible AI session: what bias really is'),
+    ph('usyc-laugh', 1440, 960, 'Drabid Subedi laughing with a microphone among USYC 2026 participants.', 'USYC 2026'),
+    ph('naamii-bias-question', 1440, 960, 'Drabid Subedi in front of a slide asking what an AI CV scorer started doing.', 'AI Native training: spotting bias in AI hiring'),
+    ph('iss-23-teams', 1440, 963, 'Drabid Subedi on stage in front of a slide reading 23 teams, one trophy.', 'MC, Islington Strategic Sprint 2026'),
+    ph('talk-full-room', 1440, 1920, 'Drabid Subedi speaking with a microphone on a small stage in an office event space.', 'Speaking to a full room'),
+    ph('responsible-ai-privacy', 1440, 924, 'Drabid Subedi presenting a slide titled Privacy is not secrecy to a full room.', 'Responsible AI session: privacy as appropriate flow'),
+    ph('judge-mic', 1440, 960, 'Drabid Subedi asking a question into a microphone from the judges\' table.', 'On the judging panel'),
+    ph('usyc-table', 1440, 960, 'Drabid Subedi talking with three USYC 2026 participants at their table.', 'Table by table at USYC 2026'),
+    ph('iss-trophies', 1440, 954, 'Drabid Subedi speaking on stage beside a table of trophies.', 'Islington Strategic Sprint 2026'),
+    ph('responsible-ai-open', 1440, 923, 'Drabid Subedi standing between tables with arms open in front of a bias slide.', 'Responsible AI session'),
     {
       src: '/images/speaking-sunway-college-1800.webp',
       srcset: '/images/speaking-sunway-college-900.webp 900w, /images/speaking-sunway-college-1800.webp 1800w',
-      alt: 'Drabid Subedi speaking into a microphone at a lectern, with a slide about ChatGPT projected behind him.',
+      alt: 'Drabid Subedi speaking into a microphone at a lectern, with a slide about ChatGPT projected behind.',
       width: 1800,
       height: 1200,
-      caption: 'Speaking at Sunway College Kathmandu.',
+      caption: 'Sunway College Kathmandu',
     },
-  ] as Photo[],
+    ph('judge-panel', 1440, 960, 'Drabid Subedi speaking into a microphone while seated with other judges.', 'Judging'),
+    ph('iss-mc', 1440, 963, 'Drabid Subedi reading from a card on stage with a microphone.', 'Islington Strategic Sprint 2026'),
+    ph('exhibition-guide', 1440, 809, 'Drabid Subedi pointing at a photo board while guests look on.', 'Walking guests through an exhibition'),
+    ph('securitypal-mic', 1440, 1440, 'Drabid Subedi speaking with a microphone outdoors, wearing a SecurityPal lanyard.', 'SecurityPal'),
+] as Photo[],
+};
+
+export const featuredTalk = {
+  label: 'Featured talk',
+  title: 'Overcoming Fear',
+  text: 'A personal talk on stage about fear, and what it takes to move through it.',
+  poster: ph('overcoming-fear-poster', 1440, 1567, 'Poster for the talk Overcoming Fear by Drabid Subedi, with a photo of the speaker on a dark stage.'),
+  stills: [
+    ph('overcoming-fear-stage', 1440, 960, 'Drabid Subedi speaking on a dark stage with a headset microphone.'),
+    ph('overcoming-fear-quiet', 1440, 960, 'Drabid Subedi pausing on stage, looking down, under a single spotlight.'),
+  ],
+};
+
+export const beyond = {
+  label: 'Off the clock',
+  headline: ['Two wheels,', 'one valley.'],
+  text: 'When I am not in a training room, I am on the road. Home is Kathmandu.',
+  photos: [
+    ph('ride-illustration', 896, 1200, 'Illustration of a rider in a helmet and jacket making a peace sign beside a motorcycle, with a rising sun over blue hills.'),
+    ph('boudhanath', 1440, 1920, 'Boudhanath Stupa at golden hour against a deep blue sky, strung with prayer flags.'),
+  ],
 };
 
 export const credentials = {
