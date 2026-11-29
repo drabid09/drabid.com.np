@@ -18,51 +18,58 @@
   --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 
   /*
-   * Palette: sky #A0D2EB, pale #E5EAF5, lilac #D0BDF4, purple #8458B3, slate #494D5F.
-   * Every colour below is one of those five or a shade of one, adjusted only where text needs more contrast.
+   * Palette "Electric ink": ink #0B0D12, surface #141822, text #ECEFF4,
+   * electric teal #2EE6C5, coral #FF6B5B. Dark is the default; light is opt-in via the switch.
    */
+  --page: #0b0d12;
+  --page-alt: #10141c;
+  --ink: #eceff4;
+  --ink-2: #a9b1c1;
+  --ink-3: #6b7385;
+  --line: #1f2532;
+  --accent: #2ee6c5;
+  --accent-text: #2ee6c5;
+  --accent-ink: #0b0d12;
+  --spark-c: #ff6b5b;
+  --tile: #102a27;
+  --coral: #ff6b5b;
+  --teal: #2ee6c5;
+  --glow: rgba(46, 230, 197, 0.16);
+  --glow-2: rgba(255, 107, 91, 0.12);
+  --card: #121620;
+  --card-line: #232a39;
 
-  /* Page tones: white and pale, slate ink, purple accent */
-  --page: #ffffff;
-  --page-alt: #e5eaf5;
-  --ink: #2b2e3d;
-  --ink-2: #5a5f75;
-  --ink-3: #9a9fb5;
-  --line: #d9deec;
-  --accent: #8458b3; /* large type and buttons */
-  --accent-text: #6d3fa3; /* labels and links: the same purple, deepened for small text */
-  --accent-ink: #ffffff;
-  --spark-c: #8458b3;
-  --tile: #efe8fc; /* lilac wash */
+  /* Sky tone: deep teal */
+  --sky: #0c2522;
+  --sky-ink: #eceff4;
+  --sky-ink-2: #b5ccc7;
+  --sky-ink-3: #6e8f89;
+  --sky-line: #1d4741;
+  --sky-accent: #2ee6c5;
+  --sky-soft: #2ee6c5;
+  --sky-card: #0f2f2b;
 
-  /* Sky tone */
-  --sky: #a0d2eb;
-  --sky-ink: #2b2e3d;
-  --sky-ink-2: #494d5f;
-  --sky-ink-3: #6c93a8;
-  --sky-line: #84bedb;
-  --sky-accent: #4a2a7a;
-  --sky-soft: #6d3fa3;
+  /* Band tone: surface (stays dark in both themes) */
+  --band: #141822;
+  --band-ink: #eceff4;
+  --band-ink-2: #a9b1c1;
+  --band-ink-3: #6b7385;
+  --band-line: #262d3d;
+  --band-accent: #2ee6c5;
+  --band-accent-ink: #0b0d12;
+  --band-soft: #ff6b5b;
+  --band-card: #1a1f2c;
 
-  /* Band tone: slate */
-  --band: #494d5f;
-  --band-ink: #ffffff;
-  --band-ink-2: #d5d9e8;
-  --band-ink-3: #9a9fb5;
-  --band-line: #62677d;
-  --band-accent: #a0d2eb;
-  --band-accent-ink: #2b2e3d;
-  --band-soft: #d0bdf4;
-
-  /* Deep tone: purple */
-  --deep: #7448a6;
-  --deep-ink: #ffffff;
-  --deep-ink-2: #e5eaf5;
-  --deep-ink-3: #c0a8e3;
-  --deep-line: #8d66ba;
-  --deep-accent: #e5eaf5;
-  --deep-soft: #d0bdf4;
-  --deep-spark: #a0d2eb;
+  /* Deep tone: coral close */
+  --deep: #ff6b5b;
+  --deep-ink: #0b0d12;
+  --deep-ink-2: #2a1512;
+  --deep-ink-3: #6b2c25;
+  --deep-line: #e9574a;
+  --deep-accent: #0b0d12;
+  --deep-soft: #0b0d12;
+  --deep-spark: #0b0d12;
+  --deep-hl-ink: #eceff4;
 
   /* Type scale */
   --t-hero: clamp(2.75rem, 7.4vw, 6rem);
@@ -80,67 +87,35 @@
   --nav-h: 52px;
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --page: #1c1e2b;
-    --page-alt: #242737;
-    --ink: #eef0f8;
-    --ink-2: #b4b9cd;
-    --ink-3: #7b8098;
-    --line: #323649;
-    --accent: #d0bdf4;
-    --accent-text: #d0bdf4;
-    --accent-ink: #1c1e2b;
-    --spark-c: #a0d2eb;
-    --tile: #2b2740;
-    --sky: #26374a;
-    --sky-ink: #eef0f8;
-    --sky-ink-2: #b4b9cd;
-    --sky-ink-3: #7d8ea3;
-    --sky-line: #3a4d63;
-    --sky-accent: #a0d2eb;
-    --sky-soft: #a0d2eb;
-    --band: #2c3042;
-    --band-ink: #eef0f8;
-    --band-ink-2: #b4b9cd;
-    --band-ink-3: #7b8098;
-    --band-line: #40455b;
-    --deep: #5f3d8c;
-    --deep-line: #7a5aa6;
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme='dark'] {
-  --page: #1c1e2b;
-  --page-alt: #242737;
-  --ink: #eef0f8;
-  --ink-2: #b4b9cd;
-  --ink-3: #7b8098;
-  --line: #323649;
-  --accent: #d0bdf4;
-  --accent-text: #d0bdf4;
-  --accent-ink: #1c1e2b;
-  --spark-c: #a0d2eb;
-  --tile: #2b2740;
-  --sky: #26374a;
-  --sky-ink: #eef0f8;
-  --sky-ink-2: #b4b9cd;
-  --sky-ink-3: #7d8ea3;
-  --sky-line: #3a4d63;
-  --sky-accent: #a0d2eb;
-  --sky-soft: #a0d2eb;
-  --band: #2c3042;
-  --band-ink: #eef0f8;
-  --band-ink-2: #b4b9cd;
-  --band-ink-3: #7b8098;
-  --band-line: #40455b;
-  --deep: #5f3d8c;
-  --deep-line: #7a5aa6;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --page: #f5f7fa;
+  --page-alt: #eceff4;
+  --ink: #0b0d12;
+  --ink-2: #4a5263;
+  --ink-3: #8a92a3;
+  --line: #dce1ea;
+  --accent: #14c9a9;
+  --accent-text: #077a68;
+  --accent-ink: #0b0d12;
+  --spark-c: #e8503f;
+  --tile: #dbf6f0;
+  --glow: rgba(20, 201, 169, 0.18);
+  --glow-2: rgba(232, 80, 63, 0.1);
+  --card: #ffffff;
+  --card-line: #e2e6ee;
+  --sky: #dbf6f0;
+  --sky-ink: #0b0d12;
+  --sky-ink-2: #36504b;
+  --sky-ink-3: #5f7e78;
+  --sky-line: #b3e3d9;
+  --sky-accent: #077a68;
+  --sky-soft: #077a68;
+  --sky-card: #ffffff;
+  color-scheme: light;
 }
 
 /* Each section picks a tone; components only ever read the local tokens below. */
@@ -156,6 +131,8 @@ body,
   --hl-ink: var(--accent-ink);
   --soft: var(--accent);
   --spark: var(--spark-c);
+  --cardbg: var(--card);
+  --cardline: var(--card-line);
 }
 .tone-alt {
   --bg: var(--page-alt);
@@ -170,6 +147,8 @@ body,
   --hl-ink: var(--accent-ink);
   --soft: var(--sky-soft);
   --spark: var(--sky-accent);
+  --cardbg: var(--sky-card);
+  --cardline: var(--sky-line);
 }
 .tone-band {
   --bg: var(--band);
@@ -181,6 +160,8 @@ body,
   --hl-ink: var(--band-accent-ink);
   --soft: var(--band-soft);
   --spark: var(--band-soft);
+  --cardbg: var(--band-card);
+  --cardline: var(--band-line);
 }
 .tone-deep {
   --bg: var(--deep);
@@ -189,9 +170,11 @@ body,
   --fg-3: var(--deep-ink-3);
   --rule: var(--deep-line);
   --hl: var(--deep-accent);
-  --hl-ink: var(--ink);
+  --hl-ink: var(--deep-hl-ink);
   --soft: var(--deep-soft);
   --spark: var(--deep-spark);
+  --cardbg: rgba(11, 13, 18, 0.06);
+  --cardline: var(--deep-line);
 }
 
 *,
@@ -392,17 +375,178 @@ button {
   border: 0;
 }
 
-/* Entrance: content is visible by default; it only starts hidden once the script that reveals it is running. */
+/* Scroll progress, drawn by the script */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 60;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+  background: linear-gradient(90deg, var(--teal), var(--coral));
+  pointer-events: none;
+}
+
+/* Cards: one surface style shared by every section, coloured by its tone */
+.card {
+  position: relative;
+  background: var(--cardbg);
+  border: 1px solid var(--cardline);
+  border-radius: 22px;
+  padding: clamp(20px, 2.4vw, 30px);
+  transition: transform 0.45s var(--ease), border-color 0.3s, box-shadow 0.45s var(--ease);
+}
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: var(--hl);
+    box-shadow: 0 24px 60px -28px var(--hl);
+  }
+}
+
+/* Rails: horizontal, swipeable on touch, draggable with a mouse, with arrows and dots */
+.rail {
+  min-width: 0;
+}
+.rail__track {
+  display: flex;
+  gap: clamp(14px, 2vw, 24px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  padding: 12px var(--gutter) 28px;
+  margin-inline: calc(-1 * var(--gutter));
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-overflow-scrolling: touch;
+}
+.rail--static .rail__bar {
+  display: none;
+}
+.rail--static .rail__track {
+  cursor: default;
+}
+.rail__track::-webkit-scrollbar {
+  display: none;
+}
+.rail__track.is-drag {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+.rail__track.is-drag * {
+  pointer-events: none;
+}
+.rail__track > * {
+  flex: 0 0 var(--card-w, min(380px, 84%));
+  scroll-snap-align: start;
+}
+.rail__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.rail__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--t-small);
+  color: var(--fg-3);
+}
+.rail__dots {
+  display: flex;
+  gap: 6px;
+}
+.rail__dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: var(--rule);
+  cursor: pointer;
+  transition: width 0.4s var(--ease), background 0.3s;
+}
+.rail__dots button[aria-current='true'] {
+  width: 28px;
+  background: var(--hl);
+}
+.rail__nav {
+  display: flex;
+  gap: 8px;
+}
+.rail__nav button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--spring);
+}
+.rail__nav button:hover:not(:disabled) {
+  background: var(--hl);
+  border-color: var(--hl);
+  color: var(--hl-ink);
+  transform: scale(1.06);
+}
+.rail__nav button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+@media (max-width: 640px) {
+  .rail__nav {
+    display: none;
+  }
+}
+
+/*
+ * Entrance on scroll. Content is visible by default; it only starts hidden once the script is running.
+ * data-reveal: rise (default) · "pop" (springs up from smaller) · "left" / "right" (slides in).
+ * A parent with data-stagger gives its revealing children increasing delays.
+ */
 @media (prefers-reduced-motion: no-preference) {
   .reveal-on [data-reveal] {
     opacity: 0;
-    transform: translate3d(0, 20px, 0);
-    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    filter: blur(8px);
+    transform: translate3d(0, 32px, 0);
+    transition: opacity 0.7s var(--ease), transform 0.9s var(--ease), filter 0.7s var(--ease);
     transition-delay: var(--d, 0ms);
+  }
+  .reveal-on [data-reveal='pop'] {
+    transform: scale(0.8) translate3d(0, 24px, 0);
+    transition: opacity 0.5s var(--ease), transform 0.8s var(--spring), filter 0.5s var(--ease);
+    transition-delay: var(--d, 0ms);
+  }
+  .reveal-on [data-reveal='left'] {
+    transform: translate3d(-72px, 0, 0);
+  }
+  .reveal-on [data-reveal='right'] {
+    transform: translate3d(96px, 0, 0) rotate(1.5deg);
   }
   .reveal-on [data-reveal].is-in {
     opacity: 1;
+    filter: none;
     transform: none;
+  }
+  /* Highlighted words in headings sweep in once the heading is on screen */
+  .reveal-on .h2.is-in .soft,
+  .reveal-on .hero__h .soft {
+    background: linear-gradient(90deg, var(--hl), var(--spark), var(--hl)) 0 0 / 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: sweep 6s linear infinite;
+  }
+}
+@keyframes sweep {
+  to {
+    background-position: -200% 0;
   }
 }
 

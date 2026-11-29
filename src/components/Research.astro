@@ -10,10 +10,10 @@ import { research } from '../data/site';
       <p class="lede" data-reveal>{research.lede}</p>
     </div>
 
-    <ul class="courses">
+    <ul class="courses" data-stagger>
       {
         research.courses.map((c) => (
-          <li class="course" data-reveal>
+          <li class="course card" data-reveal="pop">
             <h3 class="course__word">{c.word}</h3>
             <div class="course__about">
               <p class="course__topic">{c.topic}</p>
@@ -24,23 +24,23 @@ import { research } from '../data/site';
       }
     </ul>
 
-    <dl class="totals" data-reveal>
+    <dl class="totals" data-stagger>
       {
         research.totals.map((t) => (
-          <div>
+          <div data-reveal="pop">
             <dt>{t.label}</dt>
-            <dd>{t.value}</dd>
+            <dd data-count>{t.value}</dd>
           </div>
         ))
       }
     </dl>
 
-    <div class="block" data-reveal>
-      <h3 class="subhead">{research.cycleTitle}</h3>
-      <ol class="cycle">
+    <div class="block">
+      <h3 class="subhead" data-reveal>{research.cycleTitle}</h3>
+      <ol class="cycle" data-stagger>
         {
           research.cycle.map((step, i) => (
-            <li>
+            <li data-reveal="pop">
               <span class="cycle__n">{i + 1}</span>
               <span class="cycle__w">{step}</span>
             </li>
@@ -49,12 +49,12 @@ import { research } from '../data/site';
       </ol>
     </div>
 
-    <div class="block" data-reveal>
-      <h3 class="subhead">{research.principlesTitle}</h3>
-      <ul class="principles">
+    <div class="block">
+      <h3 class="subhead" data-reveal>{research.principlesTitle}</h3>
+      <ul class="principles" data-stagger>
         {
           research.principles.map((p) => (
-            <li>
+            <li class="card" data-reveal="pop">
               <h4>{p.title}</h4>
               <p>{p.text}</p>
             </li>
@@ -63,43 +63,65 @@ import { research } from '../data/site';
       </ul>
     </div>
 
-    <blockquote class="premise" data-reveal>
+    <blockquote class="premise" data-reveal="left">
       <p>{research.premise}</p>
     </blockquote>
 
-    <div class="study" data-reveal>
+    <div class="study card" data-reveal="pop">
       <p class="label">{research.study.label}</p>
       <h3 class="study__q">{research.study.question}</h3>
       <p class="study__text">{research.study.text}</p>
+      {
+        research.study.link && (
+          <a class="arrow-link study__link" data-external href={research.study.link.href} rel="noopener">
+            {research.study.link.label} ↗
+          </a>
+        )
+      }
     </div>
 
-    <div class="block frameworks" data-reveal>
-      <h3 class="subhead">{research.frameworksTitle}</h3>
-      <ul>
-        {research.frameworks.map((f) => <li>{f}</li>)}
+    <div class="block frameworks">
+      <h3 class="subhead" data-reveal>{research.frameworksTitle}</h3>
+      <ul data-stagger>
+        {research.frameworks.map((f) => <li data-reveal="pop">{f}</li>)}
       </ul>
     </div>
   </div>
 </section>
 
 <style>
+  .study__link {
+    display: inline-flex;
+    margin-top: 18px;
+    font-size: var(--t-small);
+  }
   .courses {
-    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 24px);
   }
   .course {
-    display: grid;
-    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-    gap: 8px var(--gutter);
-    align-items: end;
-    padding-block: clamp(20px, 3vw, 36px);
-    border-bottom: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    min-height: clamp(220px, 26vw, 320px);
+    overflow: hidden;
   }
   .course__word {
-    font-size: clamp(4rem, 15.5vw, 12.5rem);
+    font-size: clamp(2.75rem, 6vw, 5rem);
     font-weight: 800;
-    line-height: 0.84;
-    letter-spacing: -0.065em;
-    margin-left: -0.04em;
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+    color: var(--hl);
+  }
+  .course:nth-child(2) .course__word {
+    color: var(--spark);
+  }
+  @media (max-width: 820px) {
+    .courses {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .course__about {
     padding-bottom: clamp(4px, 1vw, 14px);
@@ -152,7 +174,10 @@ import { research } from '../data/site';
   .cycle {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    border-top: 1px solid var(--rule);
+    gap: 10px;
+  }
+  .cycle li {
+    border-top: 2px solid var(--hl);
   }
   .cycle li {
     display: grid;

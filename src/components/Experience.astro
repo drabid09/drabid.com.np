@@ -1,5 +1,6 @@
 ---
 import { experience } from '../data/site';
+import Rail from './Rail.astro';
 ---
 
 <section class="section tone-page" id="experience" aria-labelledby="experience-h">
@@ -9,33 +10,35 @@ import { experience } from '../data/site';
       <h2 class="h2" id="experience-h" data-reveal>{experience.headline}</h2>
     </div>
 
-    <ul class="roles">
+    <Rail label="Current roles" width="min(460px, 86%)">
       {
         experience.now.map((r) => (
-          <li class="role" data-reveal>
-            <div class="role__meta">
-              <span class="role__now">
-                <i aria-hidden="true" />
-                Now
-              </span>
-              <span>{r.period}</span>
-            </div>
-            <div class="role__body">
-              <h3 class="role__org">{r.org}</h3>
-              <p class="role__title">{r.title}</p>
-              {r.text && <p class="role__text">{r.text}</p>}
-              {r.facts && <ul class="role__facts">{r.facts.map((f) => <li>{f}</li>)}</ul>}
-            </div>
-          </li>
+          <article class="card now" data-reveal="right">
+            <p class="role__now">
+              <i aria-hidden="true" />
+              Now · {r.period}
+            </p>
+            <h3 class="now__org">{r.org}</h3>
+            <p class="now__title">{r.title}</p>
+            {r.text && <p class="now__text">{r.text}</p>}
+            {r.facts && <ul class="role__facts">{r.facts.map((f) => <li>{f}</li>)}</ul>}
+            {
+              r.link && (
+                <a class="arrow-link now__link" data-external href={r.link.href} rel="noopener">
+                  {r.link.label} ↗
+                </a>
+              )
+            }
+          </article>
         ))
       }
-    </ul>
+    </Rail>
 
     <h3 class="subhead roles__sub" data-reveal>Before</h3>
     <ul class="roles">
       {
         experience.before.map((r) => (
-          <li class="role" data-reveal>
+          <li class="role card" data-reveal="pop">
             <div class="role__meta">
               <span>{r.period}</span>
             </div>
@@ -60,10 +63,10 @@ import { experience } from '../data/site';
     </ul>
 
     <h3 class="subhead roles__sub" data-reveal>Also</h3>
-    <ul class="also" data-reveal>
+    <ul class="also" data-stagger>
       {
         experience.also.map((r) => (
-          <li class="also__row">
+          <li class="also__row" data-reveal="left">
             <span class="also__org">{r.org}</span>
             <span class="also__title">{r.title}</span>
             <span class="also__period">{r.period ?? ''}</span>
@@ -75,9 +78,45 @@ import { experience } from '../data/site';
 </section>
 
 <style>
-  .roles {
-    border-top: 1px solid var(--rule);
+  .now {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
+  .now__org {
+    margin-top: 6px;
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+  .now__title {
+    font-weight: 600;
+    color: var(--hl);
+    letter-spacing: -0.01em;
+  }
+  .now__text {
+    color: var(--fg-2);
+    text-wrap: pretty;
+  }
+  .now .role__facts {
+    margin-top: 6px;
+    font-size: var(--t-small);
+  }
+  .now__link {
+    margin-top: auto;
+    padding-top: 12px;
+    font-size: var(--t-small);
+  }
+  .roles {
+    border-top: 0;
+  }
+  .role.card {
+    padding: clamp(24px, 3.4vw, 44px);
+    border-bottom: 1px solid var(--cardline);
+    border-radius: 28px;
+  }
+
   .roles__sub {
     margin-top: clamp(56px, 8vw, 104px);
     margin-bottom: 16px;

@@ -5,6 +5,7 @@ const portrait = site.portrait;
 ---
 
 <section class="hero tone-page" id="top">
+  <div class="hero__glow" aria-hidden="true"><span></span><span></span></div>
   <div class:list={['wrap', 'hero__grid', { 'hero__grid--photo': portrait }]}>
     <div class="hero__copy">
       <p class="hero__eyebrow" data-load style="--i:0">{hero.eyebrow}</p>
@@ -48,7 +49,7 @@ const portrait = site.portrait;
         hero.stats.map((s) => (
           <div class="stats__item">
             <dt class="stats__label">{s.label}</dt>
-            <dd class="stats__value">{s.value}</dd>
+            <dd class="stats__value" data-count>{s.value}</dd>
           </div>
         ))
       }
@@ -57,6 +58,50 @@ const portrait = site.portrait;
 </section>
 
 <style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .hero__glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 30% 30%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 30% 30%, #000 20%, transparent 75%);
+    opacity: 0.6;
+  }
+  .hero__glow span {
+    position: absolute;
+    width: 46vmax;
+    height: 46vmax;
+    border-radius: 50%;
+    filter: blur(60px);
+    background: var(--glow);
+    top: -18vmax;
+    left: -10vmax;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  .hero__glow span + span {
+    background: var(--glow-2);
+    top: auto;
+    left: auto;
+    right: -14vmax;
+    bottom: -20vmax;
+    animation-duration: 22s;
+    animation-direction: alternate-reverse;
+  }
+  @keyframes drift {
+    to {
+      transform: translate3d(12vmax, 8vmax, 0) scale(1.15);
+    }
+  }
+  .hero__photo img {
+    box-shadow: 0 30px 80px -30px var(--hl);
+  }
   .hero {
     background: var(--bg);
     padding-top: clamp(56px, 10vw, 136px);

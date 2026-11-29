@@ -1,0 +1,39 @@
+---
+/**
+ * A horizontal, swipeable row of cards. Touch swipes natively; a mouse can drag it;
+ * the arrow buttons and dots are wired up by the script in Base.astro.
+ * Children should be cards. `width` sets each card's width (any CSS length).
+ */
+interface Props {
+  label: string;
+  width?: string;
+}
+const { label, width } = Astro.props;
+---
+
+<div class="rail" data-rail style={width ? `--card-w: ${width}` : undefined}>
+  <div class="rail__track" data-rail-track data-stagger tabindex="0" role="region" aria-label={label}>
+    <slot />
+  </div>
+  <div class="rail__bar">
+    <span class="rail__hint" aria-hidden="true">
+      <svg width="28" height="12" viewBox="0 0 28 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+        ><path d="M1 6h25M21 1l5 5-5 5"></path></svg
+      >
+      Swipe
+    </span>
+    <div class="rail__dots" data-rail-dots></div>
+    <div class="rail__nav">
+      <button type="button" data-rail-prev aria-label="Previous">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          ><path d="M10 3L5 8l5 5"></path></svg
+        >
+      </button>
+      <button type="button" data-rail-next aria-label="Next">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          ><path d="M6 3l5 5-5 5"></path></svg
+        >
+      </button>
+    </div>
+  </div>
+</div>

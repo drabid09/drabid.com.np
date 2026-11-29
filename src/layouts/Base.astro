@@ -60,8 +60,7 @@ const person = {
     <meta name="twitter:description" content={site.description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1c1e2b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0b0d12" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
@@ -81,6 +80,7 @@ const person = {
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <Nav />
+    <div class="progress" aria-hidden="true" data-progress></div>
     <main id="main">
       <slot />
     </main>
@@ -95,7 +95,7 @@ const person = {
         function currentTheme() {
           var t = root.getAttribute('data-theme');
           if (t === 'light' || t === 'dark') return t;
-          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          return 'dark';
         }
         function labelTheme() {
           if (themeBtn) themeBtn.setAttribute('aria-label', 'Switch to ' + (currentTheme() === 'dark' ? 'light' : 'dark') + ' theme');
@@ -194,13 +194,179 @@ const person = {
           if (sec) spy.observe(sec);
         }
 
-        /* Entrance on scroll. Anything already on screen is left alone, so the first view is complete at rest. */
+        /* Scroll progress bar */
+        var bar = document.querySelector('[data-progress]');
+        var ticking = false;
+        function onFrame() {
+          ticking = false;
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          if (bar) bar.style.setProperty('--p', max > 0 ? String(Math.min(1, window.scrollY / max)) : '0');
+          pins.forEach(updatePin);
+        }
+        function requestFrame() {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(onFrame);
+          }
+        }
+
+        /* Rails: dots, arrows, mouse drag */
+        [].forEach.call(document.querySelectorAll('[data-rail]'), function (rail) {
+          var track = rail.querySelector('[data-rail-track]');
+          var dotsBox = rail.querySelector('[data-rail-dots]');
+          var prev = rail.querySelector('[data-rail-prev]');
+          var next = rail.querySelector('[data-rail-next]');
+          var items = [].slice.call(track.children);
+          var dots = items.map(function (item, i) {
+            var d = document.createElement('button');
+            d.type = 'button';
+            d.setAttribute('aria-label', 'Go to item ' + (i + 1) + ' of ' + items.length);
+            d.addEventListener('click', function () {
+              go(i);
+            });
+            dotsBox.appendChild(d);
+            return d;
+          });
+          function step() {
+            return items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : track.clientWidth;
+          }
+          function current() {
+            return Math.round(track.scrollLeft / step());
+          }
+          function go(i) {
+            i = Math.max(0, Math.min(items.length - 1, i));
+            track.scrollTo({ left: items[i].offsetLeft - items[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+          }
+          function sync() {
+            var c = current();
+            var end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+            rail.classList.toggle('rail--static', track.scrollWidth <= track.clientWidth + 4);
+            dots.forEach(function (d, i) {
+              d.setAttribute('aria-current', String(end ? i === items.length - 1 : i === c));
+            });
+            prev.disabled = track.scrollLeft <= 4;
+            next.disabled = end;
+          }
+          prev.addEventListener('click', function () {
+            go(current() - 1);
+          });
+          next.addEventListener('click', function () {
+            go(current() + 1);
+          });
+          track.addEventListener('scroll', sync, { passive: true });
+          track.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              go(current() + 1);
+            }
+            if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              go(current() - 1);
+            }
+          });
+          /* Mouse drag (touch already swipes natively) */
+          var startX = 0,
+            startLeft = 0,
+            dragging = false,
+            moved = false;
+          track.addEventListener('pointerdown', function (e) {
+            if (e.pointerType !== 'mouse' || e.button !== 0) return;
+            if (e.target.closest && e.target.closest('a, button, summary, details')) return;
+            dragging = true;
+            moved = false;
+            startX = e.clientX;
+            startLeft = track.scrollLeft;
+          });
+          window.addEventListener('pointermove', function (e) {
+            if (!dragging) return;
+            var dx = e.clientX - startX;
+            if (!moved && Math.abs(dx) > 4) {
+              moved = true;
+              track.classList.add('is-drag');
+            }
+            if (moved) track.scrollLeft = startLeft - dx;
+          });
+          window.addEventListener('pointerup', function () {
+            if (!dragging) return;
+            dragging = false;
+            if (moved) {
+              track.classList.remove('is-drag');
+              go(current());
+            }
+          });
+          sync();
+          window.addEventListener('resize', sync);
+        });
+
+        /* Pinned horizontal scroll: scrolling down moves the cards left to right. Wide screens only. */
+        var pins = [].slice.call(document.querySelectorAll('[data-pin]'));
+        function canPin() {
+          return !reduce && window.innerWidth >= 960 && window.innerHeight >= 640;
+        }
+        function layoutPin(pin) {
+          var track = pin.querySelector('[data-pin-track]');
+          var sticky = pin.querySelector('[data-pin-sticky]');
+          if (!canPin()) {
+            pin.classList.remove('pin--on');
+            pin.style.height = '';
+            track.style.transform = '';
+            return;
+          }
+          pin.classList.add('pin--on');
+          pin._dist = Math.max(0, track.scrollWidth - sticky.clientWidth);
+          pin.style.height = sticky.offsetHeight + pin._dist + 'px';
+        }
+        function updatePin(pin) {
+          if (!pin.classList.contains('pin--on')) return;
+          var track = pin.querySelector('[data-pin-track]');
+          var sticky = pin.querySelector('[data-pin-sticky]');
+          var r = pin.getBoundingClientRect();
+          var travel = pin.offsetHeight - sticky.offsetHeight;
+          var top = parseFloat(getComputedStyle(sticky).top) || 0;
+          var t = travel > 0 ? Math.min(1, Math.max(0, (top - r.top) / travel)) : 0;
+          track.style.transform = 'translate3d(' + -t * pin._dist + 'px,0,0)';
+          pin.style.setProperty('--pin', String(t));
+        }
+        function layoutAll() {
+          pins.forEach(layoutPin);
+          requestFrame();
+        }
+        layoutAll();
+        window.addEventListener('resize', layoutAll);
+        window.addEventListener('load', layoutAll);
+        window.addEventListener('scroll', requestFrame, { passive: true });
+
+        /* Numbers count up the first time they appear */
+        function countUp(el) {
+          var raw = el.textContent;
+          var m = raw.match(/^(\D*)(\d+)(.*)$/);
+          if (!m || reduce) return;
+          var target = parseInt(m[2], 10),
+            t0 = null,
+            dur = 1400;
+          function tick(ts) {
+            if (!t0) t0 = ts;
+            var k = Math.min(1, (ts - t0) / dur);
+            var e = 1 - Math.pow(1 - k, 3);
+            el.textContent = m[1] + Math.round(target * e) + m[3];
+            if (k < 1) requestAnimationFrame(tick);
+            else el.textContent = raw;
+          }
+          requestAnimationFrame(tick);
+        }
+
+        /* Entrance on scroll */
+        [].forEach.call(document.querySelectorAll('[data-stagger]'), function (parent) {
+          var kids = [].filter.call(parent.children, function (c) {
+            return c.hasAttribute('data-reveal');
+          });
+          kids.forEach(function (c, i) {
+            c.style.setProperty('--d', Math.min(i, 8) * 90 + 'ms');
+          });
+        });
+        var counters = [].slice.call(document.querySelectorAll('[data-count]'));
         if (reduce) return;
         var els = [].slice.call(document.querySelectorAll('[data-reveal]'));
-        var vh = window.innerHeight;
-        els.forEach(function (el) {
-          if (el.getBoundingClientRect().top < vh) el.classList.add('is-in');
-        });
         root.classList.add('reveal-on');
         var io = new IntersectionObserver(
           function (entries) {
@@ -211,10 +377,24 @@ const person = {
               }
             });
           },
-          { rootMargin: '0px 0px -6% 0px', threshold: 0.01 }
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.01 }
         );
         els.forEach(function (el) {
-          if (!el.classList.contains('is-in')) io.observe(el);
+          io.observe(el);
+        });
+        var cio = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) {
+                countUp(en.target);
+                cio.unobserve(en.target);
+              }
+            });
+          },
+          { threshold: 0.6 }
+        );
+        counters.forEach(function (el) {
+          cio.observe(el);
         });
       })();
     </script>

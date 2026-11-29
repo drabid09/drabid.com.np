@@ -14,24 +14,30 @@ import { projects } from '../data/site';
       <p class="lede" data-reveal>{projects.lede}</p>
     </div>
 
+  </div>
+
+  <div class="pin" data-pin>
+    <div class="pin__sticky" data-pin-sticky>
+      <div class="pin__track rail__track" data-pin-track data-stagger tabindex="0" role="region" aria-label="Projects">
     {
-      projects.items.map((p) => (
-        <article class="project">
+      projects.items.map((p, i) => (
+        <article class="project card" data-reveal="right">
+          <p class="project__count" aria-hidden="true">{String(i + 1).padStart(2, '0')} / {String(projects.items.length).padStart(2, '0')}</p>
           {
             /* PHOTO SLOT: rendered only when the project has an image in src/data/site.ts */
             p.image && (
-              <figure class="project__shot" data-reveal>
+              <figure class="project__shot">
                 <img src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} loading="lazy" decoding="async" />
               </figure>
             )
           }
-          <header class="project__head" data-reveal>
+          <header class="project__head">
             <p class="project__status">{p.status}</p>
             <h3 class="project__name">{p.name}</h3>
             <p class="project__line">{p.line}</p>
           </header>
 
-          <ol class="flow" aria-label="How it works, in order" data-reveal>
+          <ol class="flow" aria-label="How it works, in order">
             {
               p.flow.map((step, i) => (
                 <li>
@@ -42,7 +48,7 @@ import { projects } from '../data/site';
             }
           </ol>
 
-          <div class="project__cols" data-reveal>
+          <div class="project__cols">
             <div>
               <h4>The problem</h4>
               <p>{p.problem}</p>
@@ -57,7 +63,7 @@ import { projects } from '../data/site';
             </div>
           </div>
 
-          <div class="project__foot" data-reveal>
+          <div class="project__foot">
             <details class="more">
               <summary>
                 <span class="more__icon"><Icon name="plus" size={14} /></span>
@@ -89,6 +95,9 @@ import { projects } from '../data/site';
         </article>
       ))
     }
+      </div>
+      <div class="pin__meter" aria-hidden="true"><span></span></div>
+    </div>
   </div>
 </section>
 
@@ -99,19 +108,77 @@ import { projects } from '../data/site';
   .projects__h span {
     display: block;
   }
-  .project {
-    padding-top: clamp(40px, 6vw, 80px);
-    border-top: 1px solid var(--rule);
+  .section-head {
+    margin-bottom: clamp(24px, 4vw, 48px);
   }
-  .project + .project {
-    margin-top: clamp(72px, 10vw, 144px);
+  /* Off (phones, short screens, reduced motion): a swipeable row */
+  .pin__track {
+    margin-inline: 0;
+    padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2));
+    scroll-padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2));
+    align-items: stretch;
+  }
+  .pin__track > .project {
+    flex: 0 0 min(920px, 88vw);
+  }
+  .pin__meter {
+    display: none;
+  }
+  /* On: the section pins while scrolling down moves the cards sideways */
+  :global(.pin--on) .pin__sticky {
+    position: sticky;
+    top: var(--nav-h);
+    height: calc(100vh - var(--nav-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+  }
+  :global(.pin--on) .pin__track {
+    overflow: visible;
+    scroll-snap-type: none;
+    cursor: default;
+    will-change: transform;
+  }
+  :global(.pin--on) .pin__track > .project {
+    flex-basis: min(980px, 74vw);
+    max-height: calc(100vh - var(--nav-h) - 96px);
+    overflow-y: auto;
+  }
+  :global(.pin--on) .pin__meter {
+    display: block;
+    width: min(var(--max), calc(100vw - 2 * var(--gutter)));
+    height: 2px;
+    margin: 0 auto;
+    background: var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .pin__meter span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--hl), var(--spark));
+    transform-origin: 0 50%;
+    transform: scaleX(var(--pin, 0));
+  }
+  .project {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(24px, 3.4vw, 44px);
+    border-radius: 28px;
+  }
+  .project__count {
+    font-family: var(--mono);
+    font-size: var(--t-micro);
+    color: var(--fg-3);
+    margin-bottom: 14px;
   }
   .project__shot {
-    margin-bottom: clamp(32px, 5vw, 64px);
+    margin-bottom: clamp(20px, 3vw, 32px);
   }
   .project__shot img {
     width: 100%;
-    border-radius: 20px;
+    border-radius: 16px;
   }
   .project__status {
     font-size: var(--t-small);
@@ -119,8 +186,8 @@ import { projects } from '../data/site';
     color: var(--hl);
   }
   .project__name {
-    margin-top: 12px;
-    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    margin-top: 8px;
+    font-size: clamp(2rem, 4.6vw, 3.75rem);
     font-weight: 700;
     line-height: 0.98;
     letter-spacing: -0.05em;
@@ -141,8 +208,8 @@ import { projects } from '../data/site';
     display: flex;
     flex-wrap: wrap;
     gap: 10px 14px;
-    margin-top: clamp(28px, 4vw, 48px);
-    padding-block: 18px;
+    margin-top: clamp(20px, 2.6vw, 32px);
+    padding-block: 14px;
     border-block: 1px solid var(--rule);
     font-family: var(--mono);
     font-size: var(--t-small);
@@ -160,8 +227,8 @@ import { projects } from '../data/site';
   .project__cols {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px var(--gutter);
-    margin-top: clamp(28px, 4vw, 48px);
+    gap: 24px clamp(20px, 2.6vw, 36px);
+    margin-top: clamp(20px, 2.6vw, 32px);
   }
   .project__cols h4,
   .more__body h4 {
@@ -172,6 +239,9 @@ import { projects } from '../data/site';
   }
   .project__cols p {
     text-wrap: pretty;
+    font-size: var(--t-small);
+    line-height: 1.55;
+    color: var(--fg-2);
   }
 
   .project__foot {
@@ -180,7 +250,8 @@ import { projects } from '../data/site';
     align-items: flex-start;
     justify-content: space-between;
     gap: 20px var(--gutter);
-    margin-top: clamp(28px, 4vw, 44px);
+    margin-top: auto;
+    padding-top: clamp(20px, 2.6vw, 32px);
   }
   .project__links {
     display: flex;

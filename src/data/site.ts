@@ -56,7 +56,7 @@ export const hero = {
   headline: ['I teach people to work with AI,', 'and institutions to trust it.'],
   lede: 'AI education and adoption specialist at NAAMII, and a researcher on how institutions reorganise around AI. Before that, five years in enterprise security and compliance.',
   stats: [
-    { value: '500+', label: 'people trained in practical AI' },
+    { value: '531', label: 'learners in 12 AI Native cohorts, Jul to Oct 2026' },
     { value: '~50', label: 'security and GRC professionals led at SecurityPal AI' },
     { value: '30+', label: 'Fortune 500 clients supported' },
   ],
@@ -91,6 +91,8 @@ export interface Role {
   facts?: string[];
   /** Names shown inline, e.g. the frameworks a role worked with. */
   tags?: string[];
+  /** Optional link shown under the role. */
+  link?: { label: string; href: string };
 }
 
 export const experience = {
@@ -104,6 +106,7 @@ export const experience = {
       facts: [
         'AI Native Instructor for professional cohorts across UDAAN partner organisations in health, education, fintech, government and hospitality',
         'Sessions adapted to each sector while the curriculum stays intact',
+        'Led AI Native training for the leadership and management teams of SuryaJyoti Life Insurance',
         'Built the registration, cohort and attendance tools the AI School runs on',
       ],
     },
@@ -113,6 +116,7 @@ export const experience = {
       period: 'Sep 2026 to now',
       text: 'I am a member of the Collective for AI Adoption and the Reorganization of Institutions, studying how organisational behaviour changes after AI adoption.',
       facts: ['Contributing across a multi-instrument study of AI adoption in the financial sector', 'Research in progress'],
+      link: { label: 'CARI on the NAAMII website', href: 'https://naamii.org/research/research-groups/collective-for-ai-adoption-and-reorganization-of-institutions' },
     },
     {
       org: 'SecurityPal AI',
@@ -128,7 +132,7 @@ export const experience = {
       org: 'Independent',
       title: 'AI Trainer and Facilitator',
       period: 'Ongoing',
-      text: 'Practical AI sessions for professionals, students, colleges, public health students, insurance professionals and government workers. More than 500 people trained so far.',
+      text: 'Practical AI sessions for professionals, students, colleges, public health students, insurance professionals and government workers, plus guest lectures on cybersecurity careers.',
     },
   ] as Role[],
   before: [
@@ -148,7 +152,7 @@ export const experience = {
   ] as Role[],
   also: [
     { org: 'GRC Professional Network (GRCPN)', title: 'Founding Member' },
-    { org: 'Islington College Kathmandu', title: 'Business Lead, MBA Pulse Team' },
+    { org: 'Islington College Kathmandu', title: 'Business Lead, MBA Pulse Team. Organised and MC\'d Islington Strategic Sprint 2026' },
     { org: 'AIESEC in Nepal', title: 'Team Lead, then Local Committee Vice President', period: '2019 to 2022' },
     { org: 'Yarsa Labs', title: 'Quality Analyst', period: '2020' },
   ] as Role[],
@@ -268,6 +272,7 @@ export const research = {
     label: 'Research at CARI',
     question: 'What changes inside an institution after it adopts AI?',
     text: 'At CARI, the Collective for AI Adoption and the Reorganization of Institutions at NAAMII, I contribute across a multi-instrument study of AI adoption in the financial sector. The work is in progress, and findings will be linked here once they are published.',
+    link: { label: 'CARI on the NAAMII website', href: 'https://naamii.org/research/research-groups/collective-for-ai-adoption-and-reorganization-of-institutions' },
   },
   frameworksTitle: 'Frameworks I work with',
   frameworks: [
@@ -280,9 +285,9 @@ export const research = {
 };
 
 export const teaching = {
-  figure: '500+',
-  headline: 'people trained so far.',
-  lede: 'Professional cohorts across health, education, fintech, government and hospitality, alongside college students and youth programmes. Every session is hands-on, and everyone should leave with something they can do on Monday.',
+  figure: '531',
+  headline: 'learners trained in 12 AI Native cohorts.',
+  lede: 'From July to October 2026, at Sunway College, St. Xavier\'s, Khwopa College of Engineering, MIT College, Manmohan Memorial Institute of Health Sciences, Lord Buddha Education Foundation, NAAMII and with municipality fellows, plus college students and youth programmes. Every session is hands-on, and everyone should leave with something they can do on Monday.',
   note: 'Workshops in English and Nepali, in person in Kathmandu or online. I also host and MC events and talk shows.',
   groups: [
     {
@@ -291,7 +296,7 @@ export const teaching = {
         { name: 'AI Nativity', text: 'A full-day workshop: find the right problem, specify it, hand it to AI workers, and own the result.', where: 'NAAMII · EU UDAAN · 2026' },
         { name: 'Context Engineering', text: 'Ninety minutes on giving AI the facts, rules and examples it needs, with a fashion-industry block.', where: 'Namuna College of Fashion Technology · 2026' },
         { name: 'Guard Your Inputs', text: 'A three-hour laptop workshop on what not to put into ChatGPT, and why.', where: 'NAAMII · EU UDAAN' },
-        { name: 'Building AI-Powered Products', text: 'From using AI to building with it: consumer, creator, product builder.', where: 'Career Kausal' },
+        { name: 'Building AI-Powered Products', text: 'From using AI to building with it: consumer, creator, product builder.', where: 'Career Kaushal' },
         { name: 'AI for Resume Development', text: 'AI suggests, you decide. Refining a resume accurately, authentically and safely.', where: 'USYC 2026' },
         { name: 'AI Meets Governance in Nepal', text: 'Where Nepal stands, the capacity gap in public institutions, and pathways forward.', where: 'Research module · 2026' },
       ],
@@ -301,6 +306,17 @@ export const teaching = {
       sessions: [
         { name: "Cybersecurity in Today's World", text: 'Protecting the digital future, and what a career in security looks like.', where: 'Talk' },
         { name: 'Cybersecurity Starts With You', text: 'From eSewa and Khalti to OTP scams: everyday habits that keep you safe.', where: 'Talk' },
+      ],
+    },
+    {
+      title: 'Talks and events',
+      sessions: [
+        { name: 'IT Leadership Session with Industry Expert', text: 'IT trends and career pathways, with AIESEC.', where: 'Westminster College · 31 Mar 2026' },
+        { name: 'Cybersecurity in Nepal', text: 'Opportunities, career pathways and industry insights for BIT students.', where: 'KIST College · 18 Jun 2026' },
+        { name: 'Flash Hackathon', text: 'Co-facilitated with Youth Innovation Lab: participants built web apps with AI chat tools.', where: 'EU Youth Fest 2026 · NAAMII' },
+        { name: 'OWASP Kathmandu Meetup 0x07', text: 'Speaker at the chapter meetup, hosted at SecurityPal, 221 attendees.', where: 'OWASP Kathmandu · 26 Apr 2025' },
+        { name: 'Islington Strategic Sprint 2026', text: 'Helped organise it with the MBA Pulse Team and MC\'d the opening and closing.', where: 'Islington College · 7 Aug 2026' },
+        { name: 'Career Kaushal', text: 'Judge for the programme, alongside running a session on building AI-powered products.', where: 'Career Kaushal' },
       ],
     },
     {
