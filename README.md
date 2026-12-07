@@ -2,6 +2,16 @@
 
 Personal site of Drabid Subedi, served by GitHub Pages at https://drabid.com.np.
 
+## In plain words
+
+**What it is:** My personal website, https://drabid.com.np.
+
+**What's inside:** A single page. All the words are in one file (`src/data/site.ts`); the rest is the design and the setup that publishes it automatically when I make a change.
+
+**Why it exists:** So anyone who meets me, hires me or invites me to speak can see who I am and what I do in one clear place.
+
+**What I'm aiming for:** A clean personal brand, not a CV list, that presents my work across AI adoption, AI education and research, cybersecurity and governance, and training. Every fact on it is one I have confirmed.
+
 It is a static site built with [Astro](https://astro.build). One page, no database, no tracking, no JavaScript framework in the browser.
 
 ## Change what the site says
