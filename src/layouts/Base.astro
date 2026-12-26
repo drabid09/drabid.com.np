@@ -91,7 +91,7 @@ const structured = {
     <meta name="twitter:description" content={site.description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <meta name="theme-color" content="#f8fafc" />
+    <meta name="theme-color" content="#fbfaf8" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
@@ -165,7 +165,7 @@ const structured = {
           try {
             localStorage.setItem('theme', next);
           } catch (e) {}
-          if (themeMeta) themeMeta.setAttribute('content', next === 'dark' ? '#0a0f1e' : '#f8fafc');
+          if (themeMeta) themeMeta.setAttribute('content', next === 'dark' ? '#0d0c18' : '#fbfaf8');
           if (themeBtn) themeBtn.setAttribute('aria-label', 'Switch to ' + (next === 'dark' ? 'light' : 'dark') + ' theme');
         }
         if (themeBtn) {
@@ -540,16 +540,18 @@ const structured = {
         /* Numbers count up the first time they appear */
         function countUp(el) {
           var raw = el.textContent.trim();
-          var m = raw.match(/^(\D*)(\d+)(.*)$/);
+          var m = raw.match(/^(\D*)(\d[\d,]*)(.*)$/);
           if (!m) return;
-          var target = parseInt(m[2], 10);
+          var grouped = m[2].indexOf(',') > -1;
+          var target = parseInt(m[2].replace(/,/g, ''), 10);
           var t0 = null;
           var dur = 1500;
           function tick(ts) {
             if (!t0) t0 = ts;
             var k = Math.min(1, (ts - t0) / dur);
             var e = 1 - Math.pow(1 - k, 4);
-            el.textContent = m[1] + Math.round(target * e) + m[3];
+            var v = Math.round(target * e);
+            el.textContent = m[1] + (grouped ? v.toLocaleString('en-US') : v) + m[3];
             if (k < 1) requestAnimationFrame(tick);
             else el.textContent = raw;
           }
@@ -611,7 +613,7 @@ const structured = {
     padding: 0;
     border: 0;
     background: transparent;
-    color: #f8fafc;
+    color: #f6f5fb;
     overflow: hidden;
   }
   .lb[open] {
@@ -626,7 +628,7 @@ const structured = {
     }
   }
   .lb::backdrop {
-    background: rgba(6, 10, 22, 0.9);
+    background: rgba(9, 8, 20, 0.9);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
   }
@@ -641,7 +643,7 @@ const structured = {
     font-family: var(--mono);
     font-size: var(--t-micro);
     letter-spacing: 0.1em;
-    color: #cbd5e1;
+    color: #d0cee2;
   }
   .lb__btn {
     display: grid;
@@ -651,7 +653,7 @@ const structured = {
     border: 0;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.12);
-    color: #f8fafc;
+    color: #f6f5fb;
     cursor: pointer;
     transition: background-color 0.2s, transform 0.2s var(--ease);
   }

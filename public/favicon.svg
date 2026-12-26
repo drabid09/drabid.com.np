@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0f172a"/>
-  <path fill="#f8fafc" d="M18 13h13.5c11.300 0 18.500 6.600 18.500 16.500S42.800 46 31.500 46H18zm7.200 6.400v20.200h6c7 0 11.400-3.900 11.400-10.100s-4.400-10.100-11.400-10.100z"/>
-  <rect x="18" y="51" width="6.4" height="4" rx="1" fill="#3b82f6"/>
-  <rect x="24.400" y="51" width="6.400" height="4" rx="1" fill="#f8fafc"/>
-  <rect x="30.800" y="51" width="6.400" height="4" rx="1" fill="#ef4444"/>
-  <rect x="37.200" y="51" width="6.400" height="4" rx="1" fill="#22c55e"/>
-  <rect x="43.600" y="51" width="6.400" height="4" rx="1" fill="#eab308"/>
+  <rect width="64" height="64" rx="14" fill="#17162b"/>
+  <path fill="#fbfaf8" d="M18 13h13.5c11.300 0 18.500 6.600 18.500 16.500S42.800 46 31.500 46H18zm7.200 6.400v20.200h6c7 0 11.400-3.900 11.400-10.100s-4.400-10.100-11.400-10.100z"/>
+  <rect x="18" y="51" width="6.4" height="4" rx="1" fill="#7c7ff2"/>
+  <rect x="24.400" y="51" width="6.400" height="4" rx="1" fill="#fbfaf8"/>
+  <rect x="30.800" y="51" width="6.400" height="4" rx="1" fill="#f0597e"/>
+  <rect x="37.200" y="51" width="6.400" height="4" rx="1" fill="#2fbf98"/>
+  <rect x="43.600" y="51" width="6.400" height="4" rx="1" fill="#f2b13a"/>
 </svg>

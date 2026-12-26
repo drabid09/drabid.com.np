@@ -68,20 +68,27 @@ const { education: edu, research: res, security: sec } = expertise;
         <p class="eyebrow">{res.label}</p>
         <h3 class="display h3">{res.headline}</h3>
         <p class="ex__lede">{res.lede}</p>
+        <div class="ex__block">
+          <p class="meta">{res.areasTitle}</p>
+          <ol class="ex__areas">
+            {res.areas.map((a) => <li>{a}</li>)}
+          </ol>
+        </div>
         <blockquote class="ex__quote display">
           <p>{res.premise}</p>
         </blockquote>
-        <div class="ex__block">
-          <p class="meta">{res.frameworksTitle}</p>
-          <ul class="chips">
-            {res.frameworks.map((f) => <li class="chip">{f}</li>)}
-          </ul>
-        </div>
-        <p class="ex__foot">
+        <p class="ex__status">{res.status}</p>
+        <p class="ex__foot ex__foot--flat">
           <a class="link" href={res.link.href} target="_blank" rel="noopener noreferrer"
             >{res.link.label}<Icon name="up-right" size={14} /></a
           >
         </p>
+        <details class="ex__more">
+          <summary>{res.frameworksTitle}<Icon name="plus" size={14} /></summary>
+          <ul class="chips ex__chips">
+            {res.frameworks.map((f) => <li class="chip">{f}</li>)}
+          </ul>
+        </details>
       </article>
 
       <!-- Cybersecurity and GRC -->
@@ -281,6 +288,45 @@ const { education: edu, research: res, security: sec } = expertise;
     margin-top: auto;
     padding-top: 6px;
     font-size: 0.9375rem;
+  }
+  .ex__foot--flat {
+    margin-top: 0;
+    padding-top: 0;
+  }
+  /* The research group's five focus areas, numbered. */
+  .ex__areas {
+    counter-reset: area;
+    display: grid;
+  }
+  .ex__areas li {
+    counter-increment: area;
+    display: grid;
+    grid-template-columns: 2.1em minmax(0, 1fr);
+    align-items: baseline;
+    padding-block: 8px;
+    border-top: 1px solid var(--line);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .ex__areas li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .ex__areas li::before {
+    content: counter(area, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--hue-t);
+  }
+  .ex__status {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+  .ex__chips {
+    padding-top: 14px;
   }
   .ex__more {
     margin-top: auto;

@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
-import { teaching, featuredTalk, site } from '../data/site';
+import { teaching, featuredTalk, watch, site } from '../data/site';
 import type { Photo as PhotoData } from '../data/site';
 
 const tiles = teaching.photos.slice(0, 4);
@@ -20,9 +20,11 @@ const lb = (p: PhotoData) => ({
   'data-caption': p.caption ?? '',
 });
 
-/** The big figure: each digit rolls into place, in blue, red and green. */
+/** The big figure: each digit rolls into place, in the four colours. Commas and the plus sign stand still. */
 const digitHues = ['blue', 'red', 'green', 'yellow'];
-const digits = teaching.figure.split('');
+let seen = 0;
+const glyphs = teaching.figure.split('').map((ch) => (/\d/.test(ch) ? { ch, digit: true, n: seen++ } : { ch, digit: false, n: seen }));
+const roomCount = teaching.rooms.reduce((n, r) => n + r.names.length, 0);
 ---
 
 <section class="section sp" id="speaking" data-ambient="red" data-hue="red">
@@ -31,11 +33,11 @@ const digits = teaching.figure.split('');
     <div class="sp__head">
       <p class="eyebrow sp__eyebrow" data-reveal>{teaching.label}</p>
       <h2 class="sp__h">
-        <span class="sp__fig display" data-reveal aria-hidden="true">
+        <span class={`sp__fig display${glyphs.length > 4 ? ' sp__fig--long' : ''}`} data-reveal aria-hidden="true">
           {
-            digits.map((d, i) =>
-              /\d/.test(d) ? (
-                <span class="odo" style={`--d:${d};--n:${i};--c:var(--${digitHues[i % 4]}-t)`}>
+            glyphs.map((g) =>
+              g.digit ? (
+                <span class="odo" style={`--d:${g.ch};--n:${g.n};--c:var(--${digitHues[g.n % 4]}-t)`}>
                   <span class="odo__strip">
                     {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
                       <span>{n}</span>
@@ -43,7 +45,7 @@ const digits = teaching.figure.split('');
                   </span>
                 </span>
               ) : (
-                <span>{d}</span>
+                <span class="odo__mark">{g.ch}</span>
               ),
             )
           }
@@ -55,6 +57,34 @@ const digits = teaching.figure.split('');
         <p class="sp__lede">{teaching.lede}</p>
         <p class="sp__note">{teaching.note}</p>
         <a class="btn" href="#book">{site.bookLabel}<span class="btn__dot"><Icon name="right" /></span></a>
+      </div>
+    </div>
+
+    <div class="rooms">
+      <div class="rooms__head" data-reveal>
+        <h3 class="eyebrow">{teaching.roomsTitle}</h3>
+        <p class="meta">{roomCount} places</p>
+      </div>
+      <div class="rooms__grid swipe">
+        {
+          teaching.rooms.map((r, i) => (
+            <div class={`rooms__group${r.names.length > 6 ? ' rooms__group--wide' : ''}`} data-hue={r.hue} data-reveal style={`--i:${i}`}>
+              <h4 class="rooms__title">{r.title}</h4>
+              <ul>
+                {r.names.map((n) =>
+                  typeof n === 'string' ? (
+                    <li>{n}</li>
+                  ) : (
+                    <li>
+                      {n.name}
+                      <span class="rooms__note">{n.note}</span>
+                    </li>
+                  ),
+                )}
+              </ul>
+            </div>
+          ))
+        }
       </div>
     </div>
 
@@ -70,14 +100,34 @@ const digits = teaching.figure.split('');
           </a>
         ))
       }
-      <a class="tile tile--talk plate" href={featuredTalk.poster.src} {...lb(featuredTalk.poster)} data-reveal="plate" style="--i:4">
-        <Photo photo={featuredTalk.poster} sizes="(max-width: 760px) 100vw, 310px" />
-        <span class="tile__talk">
-          <span class="tile__label">{featuredTalk.label}</span>
-          <span class="tile__title display">{featuredTalk.title}</span>
-          <span class="tile__text">{featuredTalk.text}</span>
-        </span>
-      </a>
+      {
+        featuredTalk.video ? (
+          <a class="tile tile--talk plate" href={featuredTalk.video.href} target="_blank" rel="noopener noreferrer" data-reveal="plate" style="--i:4">
+            <Photo photo={featuredTalk.poster} sizes="(max-width: 760px) 100vw, 310px" />
+            <span class="tile__play" aria-hidden="true">
+              <Icon name="play" size={18} />
+            </span>
+            <span class="tile__talk">
+              <span class="tile__label">{featuredTalk.label}</span>
+              <span class="tile__title display">{featuredTalk.title}</span>
+              <span class="tile__text">{featuredTalk.text}</span>
+              <span class="tile__watch">
+                {featuredTalk.video.label}
+                <Icon name="up-right" size={12} />
+              </span>
+            </span>
+          </a>
+        ) : (
+          <a class="tile tile--talk plate" href={featuredTalk.poster.src} {...lb(featuredTalk.poster)} data-reveal="plate" style="--i:4">
+            <Photo photo={featuredTalk.poster} sizes="(max-width: 760px) 100vw, 310px" />
+            <span class="tile__talk">
+              <span class="tile__label">{featuredTalk.label}</span>
+              <span class="tile__title display">{featuredTalk.title}</span>
+              <span class="tile__text">{featuredTalk.text}</span>
+            </span>
+          </a>
+        )
+      }
     </div>
     <p class="sp__all" data-reveal>
       <button class="btn btn--quiet btn--small" type="button" data-lb-open="talks">
@@ -92,6 +142,43 @@ const digits = teaching.figure.split('');
           </a>
         ))
       }
+      {
+        featuredTalk.video && (
+          <a href={featuredTalk.poster.src} {...lb(featuredTalk.poster)}>
+            {featuredTalk.poster.caption ?? featuredTalk.poster.alt}
+          </a>
+        )
+      }
+    </div>
+
+    <div class="watch">
+      <div class="watch__head" data-reveal>
+        <h3 class="eyebrow">{watch.title}</h3>
+        <p class="meta">{watch.items.length} recordings</p>
+      </div>
+      <ul class="watch__list swipe">
+        {
+          watch.items.map((w, i) => (
+            <li data-reveal style={`--i:${i}`}>
+              <a class="watch__item" href={w.href} target="_blank" rel="noopener noreferrer" data-hue={w.hue}>
+                <span class="watch__play" aria-hidden="true">
+                  <Icon name="play" size={16} />
+                </span>
+                <span class="watch__body">
+                  <span class="watch__kind">
+                    {w.kind} · {w.length}
+                  </span>
+                  <span class="watch__title display">{w.title}</span>
+                  <span class="watch__src">
+                    {w.source} · {w.when}
+                  </span>
+                </span>
+                <Icon name="up-right" size={14} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
 
     <div class="ses">
@@ -145,7 +232,7 @@ const digits = teaching.figure.split('');
     display: contents;
     font-weight: 400;
   }
-  /* 531, the size of a poster. */
+  /* The figure, the size of a poster. */
   .sp__fig {
     grid-column: 1;
     grid-row: 2;
@@ -155,11 +242,21 @@ const digits = teaching.figure.split('');
     letter-spacing: -0.045em;
     margin-left: -0.03em;
   }
+  /* A longer figure, such as 1,000+, is set smaller so it still sits beside the headline. */
+  .sp__fig--long {
+    font-size: clamp(5.25rem, 13vw, 11.5rem);
+  }
   .odo {
     display: inline-block;
     height: 0.86em;
     overflow: clip;
     color: var(--c);
+  }
+  .odo__mark {
+    display: inline-block;
+    height: 0.86em;
+    line-height: 0.86;
+    color: var(--ink-4);
   }
   .odo__strip {
     display: block;
@@ -190,6 +287,9 @@ const digits = teaching.figure.split('');
     grid-row: 2;
     max-width: 12ch;
     padding-bottom: 0.1em;
+  }
+  .sp__fig--long ~ .sp__line {
+    max-width: 19ch;
   }
   .sp__intro {
     grid-column: 1 / -1;
@@ -301,8 +401,13 @@ const digits = teaching.figure.split('');
     transition: transform 1.2s var(--ease-out);
   }
   .tile--talk::before {
-    background: linear-gradient(to top, rgba(10, 4, 4, 0.94) 8%, rgba(10, 4, 4, 0.5) 52%, rgba(10, 4, 4, 0.1));
+    background:
+      linear-gradient(to right, rgba(10, 4, 4, 0.9) 0%, rgba(10, 4, 4, 0.62) 46%, rgba(10, 4, 4, 0) 78%),
+      linear-gradient(to top, rgba(10, 4, 4, 0.94) 8%, rgba(10, 4, 4, 0.5) 52%, rgba(10, 4, 4, 0.1));
     opacity: 1;
+  }
+  .tile--talk[target] {
+    cursor: pointer;
   }
   .tile__talk {
     position: absolute;
@@ -316,10 +421,49 @@ const digits = teaching.figure.split('');
     font-size: 0.6875rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #fca5a5;
+    color: #ffa3b8;
   }
   .tile__title {
     font-size: clamp(1.375rem, 2vw, 1.75rem);
+  }
+  /* The talk has a recording: a play button on the poster, and a line saying where it opens. */
+  .tile__play {
+    position: absolute;
+    z-index: 3;
+    right: 12px;
+    bottom: 12px;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: #17162b;
+    box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+    transition: transform 0.5s var(--spring);
+  }
+  .tile__play svg {
+    fill: currentColor;
+    margin-left: 2px;
+  }
+  @media (hover: hover) {
+    .tile--talk:hover .tile__play {
+      transform: scale(1.12);
+    }
+  }
+  .tile--talk:has(.tile__play) .tile__talk {
+    right: 64px;
+  }
+  .tile__watch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
   }
   .tile__text {
     font-size: 0.8125rem;
@@ -328,6 +472,180 @@ const digits = teaching.figure.split('');
   }
   .sp__all {
     margin-top: 16px;
+  }
+
+  /* Where the sessions happened: an index of rooms, by kind. */
+  .rooms {
+    margin-bottom: clamp(32px, 4.4vw, 56px);
+  }
+  .rooms__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .rooms__head .eyebrow {
+    --hue: var(--ink);
+    color: var(--ink);
+  }
+  .rooms__head .meta {
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .rooms__grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr 1.05fr 2.3fr 1.05fr;
+    gap: 0 clamp(18px, 2.4vw, 36px);
+  }
+  .rooms__group {
+    padding-top: 16px;
+  }
+  .rooms__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: var(--t-micro);
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--hue-t);
+  }
+  .rooms__title::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 1.5px;
+    background: var(--hue);
+  }
+  .rooms__group ul {
+    display: grid;
+    gap: 7px;
+    margin-top: 12px;
+  }
+  .rooms__group--wide ul {
+    display: block;
+    columns: 2;
+    column-gap: clamp(18px, 2.4vw, 36px);
+  }
+  .rooms__group--wide li {
+    margin-bottom: 7px;
+    break-inside: avoid;
+  }
+  .rooms__group li {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .rooms__note {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--ink-3);
+  }
+
+  /* Recordings: three cards, each opening the video. */
+  .watch {
+    margin-top: clamp(36px, 4.6vw, 60px);
+  }
+  .watch__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .watch__head .eyebrow {
+    --hue: var(--ink);
+    color: var(--ink);
+  }
+  .watch__head .meta {
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .watch__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(10px, 1.2vw, 16px);
+    margin-top: 16px;
+  }
+  .watch__list > li {
+    display: grid;
+  }
+  .watch__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: start;
+    padding: 18px;
+    border-radius: var(--r-md);
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px var(--line), var(--shadow-1);
+    text-decoration: none;
+    transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
+  }
+  .watch__item > svg {
+    margin-top: 2px;
+    color: var(--ink-4);
+    transition: transform 0.35s var(--ease-out), color 0.2s;
+  }
+  @media (hover: hover) {
+    .watch__item:hover {
+      transform: translate3d(0, -4px, 0);
+      box-shadow: inset 0 0 0 1px var(--hue-edge), var(--shadow-2);
+    }
+    .watch__item:hover > svg {
+      transform: translate(2px, -2px);
+      color: var(--hue-t);
+    }
+    .watch__item:hover .watch__play {
+      transform: scale(1.1);
+    }
+  }
+  .watch__play {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--hue-t);
+    color: var(--on-solid);
+    transition: transform 0.5s var(--spring);
+  }
+  .watch__play svg {
+    fill: currentColor;
+    margin-left: 2px;
+  }
+  .watch__body {
+    display: grid;
+    gap: 4px;
+  }
+  .watch__kind {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--hue-t);
+  }
+  .watch__title {
+    font-size: clamp(1.1875rem, 1.6vw, 1.375rem);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  .watch__src {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--ink-3);
   }
 
   /* Every session delivered, in four columns. */
@@ -415,6 +733,44 @@ const digits = teaching.figure.split('');
     }
   }
 
+  @media (max-width: 1040px) {
+    .rooms__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .rooms__group--wide {
+      grid-column: span 2;
+    }
+  }
+  @media (max-width: 760px) {
+    .rooms__grid > .rooms__group {
+      flex: 0 0 64%;
+      padding: 16px 18px 18px;
+      border-radius: var(--r-md);
+      background: var(--card);
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+    .rooms__grid > .rooms__group--wide {
+      flex-basis: 86%;
+    }
+    /* The long list runs on as one paragraph so its card is no taller than the others. */
+    .rooms__group--wide ul {
+      columns: auto;
+      line-height: 1.5;
+    }
+    .rooms__group--wide li {
+      display: inline;
+      margin: 0;
+      line-height: 1.5;
+    }
+    .rooms__group--wide li:not(:last-child)::after {
+      content: ' · ';
+      font-weight: 400;
+      color: var(--ink-4);
+    }
+    .rooms__grid {
+      margin-top: 14px;
+    }
+  }
   @media (max-width: 900px) {
     .sp__head {
       grid-template-columns: minmax(0, 1fr);
@@ -435,10 +791,23 @@ const digits = teaching.figure.split('');
     }
     .mosaic {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-auto-rows: clamp(130px, 34vw, 240px);
+      grid-auto-rows: minmax(clamp(130px, 34vw, 240px), auto);
+    }
+    /* Photos fill their tile without setting its height, so only the talk tile's own minimum makes a row taller. */
+    .mosaic .tile > img {
+      position: absolute;
+      inset: 0;
+    }
+    /* The fourth photo takes the full row, so no gap is left beside it. */
+    .mosaic > .tile:nth-child(4) {
+      grid-column: span 2;
     }
     .tile--talk {
       grid-column: span 2;
+      min-height: 188px;
+    }
+    .tile--talk:has(.tile__play) .tile__talk {
+      right: 34%;
     }
     .ses__grid {
       grid-template-columns: minmax(0, 1fr);

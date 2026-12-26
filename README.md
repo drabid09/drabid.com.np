@@ -78,14 +78,16 @@ The page, top to bottom: hero, about, experience (with credentials), expertise, 
 
 ### Colour
 
-Five colours, in the order of the prayer flags strung across Kathmandu: blue, white, red, green, yellow. White is the page. The other four each stand for one kind of work, everywhere on the site:
+Warm ivory paper, an indigo-black ink, and four colours with white as the fifth. Each colour stands for one kind of work, everywhere on the site. The token names are the colour families; the shades are in the right-hand column.
 
-| Colour | Stands for |
-|---|---|
-| Blue | AI education |
-| Yellow | Research and study |
-| Green | Security and GRC |
-| Red | The stage: speaking, hosting, events |
+| Token | Shade | Stands for |
+|---|---|---|
+| `blue` | Iris | AI education |
+| `yellow` | Marigold | Research and study |
+| `green` | Jade | Security and GRC |
+| `red` | Ruby | The stage: speaking, hosting, events |
+
+The one gradient on the page (`--dusk`: iris to violet to ruby to amber) is kept for the last words of the headline.
 
 Give any element `data-hue="blue"` (or `red`, `green`, `yellow`) and everything inside reads the local tokens `--hue` (marks and fills), `--hue-t` (text, passes 4.5:1 on the page), `--hue-bg` (wash) and `--hue-edge` (border). A section with `data-ambient` tints the whole page faintly in its colour while it is being read. Light and dark values are both in `global.css`; the switch in the nav stores the visitor's choice in their browser, and light is the default.
 

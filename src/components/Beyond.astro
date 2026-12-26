@@ -83,6 +83,55 @@ import { beyond } from '../data/site';
                   <path d="M31 36l11 9-2 12M31 36l-9 11-10-1" pathLength="1" />
                 </g>
               )}
+              {item.key === 'riding' && (
+                <>
+                  <g class="oc-speed" stroke="var(--blue)">
+                    <path d="M1 21h7M0 27h4" pathLength="1" />
+                  </g>
+                  <g class="oc-ride">
+                    <g class="oc-wheel">
+                      <circle cx="13" cy="45" r="9" pathLength="1" />
+                      <path d="M13 39v12M7 45h12" pathLength="1" />
+                    </g>
+                    <g class="oc-wheel">
+                      <circle cx="51" cy="45" r="9" pathLength="1" />
+                      <path d="M51 39v12M45 45h12" pathLength="1" />
+                    </g>
+                    <path d="M13 45l9-13h23M22 32l9 13H13M44 32L31 45" pathLength="1" />
+                    <path d="M28 32c1-5 5-7 9-7h3l4 7" pathLength="1" />
+                    <path d="M10 29c6-2 12-1 18 3" pathLength="1" />
+                    <path d="M51 45l-7.500-21M39 21.500l7 2" pathLength="1" />
+                    <circle cx="49" cy="29.500" r="2.600" stroke="var(--yellow)" pathLength="1" />
+                    <path d="M34 37.500H18l-3-1.500" stroke="var(--red)" pathLength="1" />
+                  </g>
+                </>
+              )}
+              {item.key === 'photography' && (
+                <>
+                  <path d="M9 21h9l4-6h16l4 6h13a3 3 0 0 1 3 3v24a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V24a3 3 0 0 1 3-3z" pathLength="1" />
+                  <circle class="oc-lens" cx="30" cy="36" r="10" stroke="var(--blue)" pathLength="1" />
+                  <circle class="oc-lens" cx="30" cy="36" r="4" pathLength="1" />
+                  <path d="M46 28h5" pathLength="1" />
+                  <g class="oc-flash" stroke="var(--yellow)">
+                    <path d="M52 12l3-4M57 16l4-2M47 9V4" pathLength="1" />
+                  </g>
+                </>
+              )}
+              {item.key === 'boxing' && (
+                <>
+                  <g transform="rotate(18 32 34)">
+                    <g class="oc-jab">
+                      <path d="M22 43V25c0-9 6-15 14-15s14 6 14 15v5c0 6-2 10-5 13z" pathLength="1" />
+                      <path d="M22 31c-6-1-10 2-10 7s4 7 10 5" pathLength="1" />
+                      <path d="M29 21c4-3 10-3 14 0" pathLength="1" />
+                      <path d="M21 43h25v9a2 2 0 0 1-2 2H23a2 2 0 0 1-2-2zM21 48.500h25" stroke="var(--red)" pathLength="1" />
+                    </g>
+                  </g>
+                  <g class="oc-hit" stroke="var(--yellow)">
+                    <path d="M56 6l4-4M60 14h4M50 3v-4" pathLength="1" />
+                  </g>
+                </>
+              )}
               {item.key === 'basketball' && (
                 <>
                   <g class="oc-ball">
@@ -108,23 +157,23 @@ import { beyond } from '../data/site';
   }
   .oc__in {
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    gap: clamp(24px, 4vw, 64px);
-    align-items: center;
+    gap: clamp(22px, 2.8vw, 36px);
   }
   .oc__text {
-    display: grid;
-    gap: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px 32px;
   }
   .oc__line {
     font-size: clamp(1.375rem, 2.1vw, 1.75rem);
     line-height: 1.15;
     color: var(--ink-2);
-    max-width: 16em;
   }
   .oc__row {
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(10, minmax(0, 1fr));
     gap: 8px;
   }
   .oc__item {
@@ -153,6 +202,10 @@ import { beyond } from '../data/site';
     transform-box: fill-box;
     transform-origin: 50% 100%;
   }
+  .oc__item svg :is(.oc-wheel, .oc-lens, .oc-flash, .oc-hit) {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     /* Each drawing sketches itself in. */
@@ -166,13 +219,13 @@ import { beyond } from '../data/site';
       stroke-dashoffset: 0;
     }
     /* Then moves three times and rests. Pointing at it keeps it moving. */
-    .oc__item.is-in :is(.oc-sun, .oc-string, .oc-bob, .oc-steam, .oc-note, .oc-sway, .oc-ball, .oc-shadow) {
+    .oc__item.is-in :is(.oc-sun, .oc-string, .oc-bob, .oc-steam, .oc-note, .oc-sway, .oc-ball, .oc-shadow, .oc-ride, .oc-wheel, .oc-speed, .oc-lens, .oc-flash, .oc-jab, .oc-hit) {
       animation-duration: 1.6s;
       animation-timing-function: var(--ease);
       animation-iteration-count: 3;
       animation-delay: calc(var(--i, 0) * 110ms + 1.5s);
     }
-    .oc__item:hover :is(.oc-sun, .oc-string, .oc-bob, .oc-steam, .oc-note, .oc-sway, .oc-ball, .oc-shadow) {
+    .oc__item:hover :is(.oc-sun, .oc-string, .oc-bob, .oc-steam, .oc-note, .oc-sway, .oc-ball, .oc-shadow, .oc-ride, .oc-wheel, .oc-speed, .oc-lens, .oc-flash, .oc-jab, .oc-hit) {
       animation-iteration-count: infinite;
       animation-delay: 0s;
     }
@@ -225,6 +278,44 @@ import { beyond } from '../data/site';
       animation-iteration-count: 5;
       transform-origin: 50% 50%;
     }
+    .oc__item.is-in .oc-ride {
+      animation-name: oc-ride;
+      animation-duration: 0.6s;
+      animation-iteration-count: 6;
+    }
+    .oc__item.is-in .oc-wheel {
+      animation-name: oc-wheel;
+      animation-duration: 0.9s;
+      animation-timing-function: linear;
+      animation-iteration-count: 4;
+    }
+    .oc__item.is-in .oc-speed {
+      animation-name: oc-speed;
+      animation-duration: 0.9s;
+      animation-iteration-count: 4;
+    }
+    .oc__item.is-in .oc-lens {
+      animation-name: oc-lens;
+      animation-duration: 1.4s;
+    }
+    .oc__item.is-in .oc-flash {
+      animation-name: oc-flash;
+      animation-duration: 1.4s;
+    }
+    .oc__item.is-in .oc-jab {
+      animation-name: oc-jab;
+      animation-duration: 0.8s;
+      animation-iteration-count: 5;
+    }
+    .oc__item.is-in .oc-hit {
+      animation-name: oc-hit;
+      animation-duration: 0.8s;
+      animation-iteration-count: 5;
+    }
+  }
+  /* Marks that only show while the drawing moves: speed lines, the flash, the hit. */
+  .oc__item :is(.oc-speed, .oc-flash, .oc-hit) {
+    opacity: 0.55;
   }
   @keyframes oc-sun {
     50% {
@@ -287,6 +378,78 @@ import { beyond } from '../data/site';
       transform: translate3d(0, 9px, 0) scale(1.03, 0.95);
     }
   }
+  @keyframes oc-ride {
+    50% {
+      transform: translate3d(0, -0.8px, 0);
+    }
+  }
+  @keyframes oc-wheel {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes oc-speed {
+    0% {
+      opacity: 0;
+      transform: translate3d(5px, 0, 0);
+    }
+    40% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(-5px, 0, 0);
+    }
+  }
+  @keyframes oc-lens {
+    0%,
+    30%,
+    60%,
+    100% {
+      transform: scale(1);
+    }
+    45% {
+      transform: scale(0.86);
+    }
+  }
+  @keyframes oc-flash {
+    0%,
+    38%,
+    70%,
+    100% {
+      opacity: 0.15;
+      transform: scale(0.8);
+    }
+    48% {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+  }
+  @keyframes oc-jab {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    35% {
+      transform: translate3d(0, -6px, 0);
+    }
+    60% {
+      transform: translate3d(0, 1.5px, 0);
+    }
+  }
+  @keyframes oc-hit {
+    0%,
+    25%,
+    70%,
+    100% {
+      opacity: 0.15;
+      transform: scale(0.8);
+    }
+    40% {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+  }
   @keyframes oc-shadow {
     0%,
     100% {
@@ -300,14 +463,27 @@ import { beyond } from '../data/site';
   }
 
   @media (max-width: 900px) {
-    .oc__in {
-      grid-template-columns: minmax(0, 1fr);
+    .oc__row {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      row-gap: 22px;
     }
   }
+  /* On a phone the ten drawings sit in one row to swipe through. */
   @media (max-width: 560px) {
     .oc__row {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      row-gap: 20px;
+      display: flex;
+      gap: 6px;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+    .oc__row::-webkit-scrollbar {
+      display: none;
+    }
+    .oc__item {
+      flex: 0 0 78px;
     }
   }
 </style>

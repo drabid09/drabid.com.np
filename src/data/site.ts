@@ -7,9 +7,9 @@
  */
 
 /**
- * The four colours of the site, with white as the fifth: the order of the prayer flags strung across Kathmandu.
+ * The four colours of the site, with white as the fifth. The names are colour families; the shades are set in global.css.
  * Each colour stands for one kind of work, everywhere on the page:
- * blue = AI education · yellow = research and study · green = security and GRC · red = the stage (speaking, hosting, events).
+ * blue (iris) = AI education · yellow (marigold) = research and study · green (jade) = security and GRC · red (ruby) = the stage (speaking, hosting, events).
  */
 export type Hue = 'blue' | 'red' | 'green' | 'yellow';
 
@@ -75,8 +75,8 @@ export const hero = {
   lede: 'AI education and adoption specialist at NAAMII, and a researcher on how institutions reorganise around AI. Before that, five years in enterprise security and compliance.',
   secondary: { label: 'See my experience', href: '#experience' },
   stats: [
-    { value: '531', label: 'learners trained in AI Native cohorts', hue: 'blue' },
-    { value: '12', label: 'cohorts taught, Jul to Oct 2026', hue: 'red' },
+    { value: '1,000+', label: 'people trained in AI and security sessions', hue: 'blue' },
+    { value: '24', label: 'AI Native cohorts, Jul to Dec 2026', hue: 'red' },
     { value: '~50', label: 'security and GRC professionals led', hue: 'green' },
     { value: '30+', label: 'Fortune 500 clients supported', hue: 'yellow' },
   ] as { value: string; label: string; hue: Hue }[],
@@ -115,22 +115,29 @@ export const hero = {
 
 /** Organisations shown in the moving strip under the hero. Names only, no logos. */
 export const workedWith = {
-  label: 'Worked with and spoken at',
+  label: 'Trained, worked with and spoken at',
   names: [
     'NAAMII',
     'EU UDAAN',
+    'Ministry of Industry, Commerce and Supplies',
+    'Konjyosom Rural Municipality',
     'SecurityPal AI',
-    'AIESEC in Nepal',
+    'SuryaJyoti Life Insurance',
     "St. Xavier's College",
     'Sunway College',
+    'Khwopa College of Engineering',
+    'Manmohan Memorial Institute of Health Sciences',
+    'MIT College',
+    'Lord Buddha Education Foundation',
     'Islington College',
     'KIST College',
     'Westminster College',
+    'Kathmandu University',
+    'Namuna College',
     'USYC 2026',
     'OWASP Kathmandu',
     'EU Youth Fest',
-    'SuryaJyoti Life Insurance',
-    'Namuna College',
+    'AIESEC in Nepal',
   ],
 };
 
@@ -188,9 +195,11 @@ export const experience = {
       period: 'Jun 2026 to now',
       text: 'I design and deliver AI literacy and adoption programmes for people who do not write code, under the EU-funded UDAAN project.',
       facts: [
+        '972 learners in 24 AI Native cohorts between July and December 2026',
+        'Trained officials of the Ministry of Industry, Commerce and Supplies, including its secretaries, and local government representatives of Konjyosom Rural Municipality',
+        'Led AI Native training for the leadership and management teams of SuryaJyoti Life Insurance',
         'AI Native Instructor for professional cohorts across UDAAN partner organisations in health, education, fintech, government and hospitality',
         'Sessions adapted to each sector while the curriculum stays intact',
-        'Led AI Native training for the leadership and management teams of SuryaJyoti Life Insurance',
         'Built the registration, cohort and attendance tools the AI School runs on',
       ],
       photo: ph('naamii-bias-question', 1440, 960, 'Drabid Subedi in front of a slide asking what an AI CV scorer started doing.', 'AI Native training: spotting bias in AI hiring', '70% 40%'),
@@ -202,8 +211,8 @@ export const experience = {
       org: 'CARI at NAAMII',
       title: 'AI Researcher',
       period: 'Sep 2026 to now',
-      text: 'I am a member of the Collective for AI Adoption and the Reorganization of Institutions, studying how organisational behaviour changes after AI adoption.',
-      facts: ['Contributing across a multi-instrument study of AI adoption in the financial sector', 'Research in progress'],
+      text: 'I am a researcher in the Collective for AI Adoption and the Reorganization of Institutions. We study how organisations redesign work once people and AI agents share responsibility for it.',
+      facts: ['Starting with banking and health', 'Research in progress. The findings will come out in our paper'],
       links: [{ label: 'CARI on the NAAMII website', href: 'https://naamii.org/research/research-groups/collective-for-ai-adoption-and-reorganization-of-institutions' }],
     },
     {
@@ -364,7 +373,17 @@ export const expertise = {
     hue: 'yellow' as Hue,
     label: 'Research at CARI',
     headline: 'What changes inside an institution after it adopts AI?',
-    lede: 'At CARI, the Collective for AI Adoption and the Reorganization of Institutions at NAAMII, I contribute across a multi-instrument study of AI adoption in the financial sector. The work is in progress, and findings will be linked here once they are published.',
+    /** Say what the group studies, not how. The method and the findings are released with the paper. */
+    lede: 'CARI is the Collective for AI Adoption and the Reorganization of Institutions, a research group at NAAMII. We study how organisations can redesign work as people and AI agents come to share responsibility for it, so that performance improves and accountability stays clear. We are starting with banking and health.',
+    areasTitle: 'What we are looking at',
+    areas: [
+      'Human and AI capability development',
+      'Capability representation and matching',
+      'Process and organisational optimisation',
+      'Governance and auditability',
+      'Institutional transition during AI adoption',
+    ],
+    status: 'Research in progress. The findings will come out in our paper, and be linked here.',
     premise:
       'The limit on what AI is worth to an organisation is no longer the model. It is workflow, data, governance and whether people know how to use it.',
     frameworksTitle: 'Frameworks I work with',
@@ -402,9 +421,37 @@ export const expertise = {
 
 export const teaching = {
   label: 'Speaking, training and facilitation',
-  figure: '531',
-  headline: 'learners trained in 12 AI Native cohorts.',
-  lede: "From July to October 2026, at Sunway College, St. Xavier's, Khwopa College of Engineering, MIT College, Manmohan Memorial Institute of Health Sciences, Lord Buddha Education Foundation, NAAMII and with municipality fellows, plus college students and youth programmes. Every session is hands-on, and everyone should leave with something they can do on Monday.",
+  figure: '1,000+',
+  headline: 'people trained, most of them in 24 AI Native cohorts.',
+  lede: 'Between July and December 2026, 972 learners came through 24 AI Native cohorts, in person and online: ministry officials and secretaries, insurance leadership, health students, municipality fellows and college cohorts. Every session is hands-on, and everyone should leave with something they can do on Monday.',
+  /** Where sessions have been delivered, by kind of room. Only places already named elsewhere on this page or confirmed by Drabid. */
+  roomsTitle: 'Where I have trained and spoken',
+  rooms: [
+    { title: 'Government', hue: 'blue' as Hue, names: [
+        { name: 'Ministry of Industry, Commerce and Supplies', note: 'Officials and secretaries' },
+        { name: 'Konjyosom Rural Municipality', note: 'Local government representatives' },
+        'Municipality fellows',
+      ],
+    },
+    { title: 'Insurance', hue: 'green' as Hue, names: [{ name: 'SuryaJyoti Life Insurance', note: 'Leadership and management teams' }] },
+    { title: 'Health', hue: 'red' as Hue, names: ['Manmohan Memorial Institute of Health Sciences'] },
+    {
+      title: 'Colleges',
+      hue: 'yellow' as Hue,
+      names: [
+        'Sunway College',
+        "St. Xavier's College",
+        'Khwopa College of Engineering',
+        'MIT College',
+        'Lord Buddha Education Foundation',
+        'Namuna College of Fashion Technology',
+        'KIST College',
+        'Westminster College',
+        'Kathmandu University',
+      ],
+    },
+    { title: 'Community', hue: 'blue' as Hue, names: ['USYC 2026', 'EU Youth Fest 2026', 'NAXA and DPNet Nepal', 'Career Kaushal', 'YES Nepal', 'OWASP Kathmandu'] },
+  ] as { title: string; hue: Hue; names: (string | { name: string; note: string })[] }[],
   note: 'Workshops in English and Nepali, in person in Kathmandu or online. I also host and MC events and talk shows.',
   sessionsTitle: 'Sessions and talks delivered',
   groups: [
@@ -415,7 +462,8 @@ export const teaching = {
         { name: 'AI Nativity', text: 'A full-day workshop: find the right problem, specify it, hand it to AI workers, and own the result.', where: 'NAAMII · EU UDAAN · 2026' },
         { name: 'Context Engineering', text: 'Ninety minutes on giving AI the facts, rules and examples it needs, with a fashion-industry block.', where: 'Namuna College of Fashion Technology · 2026' },
         { name: 'Guard Your Inputs', text: 'A three-hour laptop workshop on what not to put into ChatGPT, and why.', where: 'NAAMII · EU UDAAN' },
-        { name: 'Building AI-Powered Products', text: 'From using AI to building with it: consumer, creator, product builder.', where: 'Career Kaushal' },
+        { name: 'Responsible AI', text: 'Ethics, privacy and accountability, for a two-day workshop on AI-assisted loss and damage assessment.', where: 'NAXA with DPNet Nepal · Aug 2026' },
+        { name: 'Building AI-Powered Products', text: 'From using AI to building with it: consumer, creator, product builder.', where: 'Career Kaushal · 17 Jun 2026' },
         { name: 'AI for Resume Development', text: 'AI suggests, you decide. Refining a resume accurately, authentically and safely.', where: 'USYC 2026' },
         { name: 'AI Meets Governance in Nepal', text: 'Where Nepal stands, the capacity gap in public institutions, and pathways forward.', where: 'Research module · 2026' },
       ],
@@ -432,6 +480,9 @@ export const teaching = {
         { name: 'SXC Sandbox 2.0', text: 'Judge at a national 48-hour hackathon on the theme Walking with the Excluded.', where: "St. Xavier's College · 7–9 Mar 2025" },
         { name: 'CodeYatra 2025', text: 'Judge at the hackathon and career fest.', where: 'Himalaya College of Engineering · Feb 2025' },
         { name: 'MBA Meet & Greet with Industry Professionals', text: 'Hosted the meet and greet that brought industry professionals to MBA students.', where: 'Islington College' },
+        { name: 'The Storyyellers, session 54', text: 'Told a personal story on stage. The recording is on YouTube.', where: 'Moksh, Jhamsikhel · 17 Jul 2024' },
+        { name: 'Be Nerd Podcast', text: 'Guest on the last episode of season two: from quality analyst to marketing to operations lead.', where: 'Be Nerd · Jun 2024' },
+        { name: 'Our Stories, Chapter III', text: "Storyteller at SecurityPal's evening of stories told by its own people.", where: 'SecurityPal AI · 21 Jun 2024' },
         { name: 'YES Nepal', text: 'Speaker at the youth event.', where: 'YES Nepal' },
         { name: 'Kathmandu University', text: 'Invited speaker.', where: 'Kathmandu University' },
         { name: 'Career Kaushal', text: 'Judge for the programme, alongside running a session on building AI-powered products.', where: 'Career Kaushal' },
@@ -490,8 +541,44 @@ export const teaching = {
 export const featuredTalk = {
   label: 'Featured talk',
   title: 'Overcoming Fear',
-  text: 'A personal talk on stage about fear, and what it takes to move through it.',
+  text: 'A personal story about fear and what it takes to move through it, told on stage at The Storyyellers.',
+  /** The recording. Take this line out and the tile opens the poster instead. */
+  video: { href: 'https://www.youtube.com/watch?v=rt6VWgVVdMs', label: 'Watch on YouTube · 19 min' } as { href: string; label: string } | null,
   poster: ph('overcoming-fear-poster', 1440, 1567, 'Poster for the talk Overcoming Fear by Drabid Subedi, with a photo of the speaker on a dark stage.', 'Featured talk: Overcoming Fear', '60% 30%'),
+};
+
+/** Recordings of talks and conversations. Each opens on YouTube. Lengths are as YouTube shows them. */
+export const watch = {
+  title: 'Watch and listen',
+  items: [
+    {
+      title: 'Overcoming Fear',
+      kind: 'Story on stage',
+      length: '19 min',
+      source: 'The Storyyellers, session 54',
+      when: 'Jul 2024',
+      href: 'https://www.youtube.com/watch?v=rt6VWgVVdMs',
+      hue: 'red' as Hue,
+    },
+    {
+      title: 'QA to marketing, marketing to operations lead',
+      kind: 'Podcast',
+      length: '1 h 38 min',
+      source: 'Be Nerd Podcast, season 2, episode 11',
+      when: 'Jun 2024',
+      href: 'https://www.youtube.com/watch?v=F6Z3H5q6H5Y',
+      hue: 'green' as Hue,
+    },
+    {
+      title: 'Building AI-Powered Products: From Idea to Prototype',
+      kind: 'Live session',
+      length: '1 h 12 min',
+      source: 'Career Kaushal',
+      when: 'Jun 2026',
+      href: 'https://www.youtube.com/watch?v=cq9k8RBRXjo',
+      hue: 'blue' as Hue,
+    },
+  ],
 };
 
 /** Excerpts from LinkedIn recommendations, quoted word for word. "…" marks a cut. */
@@ -598,6 +685,11 @@ export const work = {
       { label: 'Flash hackathon facilitator', source: 'EU Youth Fest 2026', href: 'https://www.eeas.europa.eu/euyf2026_en' },
       { label: 'Speaker, Meetup 0x07', source: 'OWASP Kathmandu', href: 'https://github.com/OWASP/www-chapter-kathmandu/blob/main/tab_pastevents.md' },
       { label: 'Member, CARI research group', source: 'NAAMII', href: 'https://naamii.org/research/research-groups/collective-for-ai-adoption-and-reorganization-of-institutions' },
+      { label: 'Instructor, AI-Native Program Cohort I', source: 'NSSR Nepal', href: 'https://nssrnepal.org/events/ai-native-program-cohort-1-khwopa/' },
+      { label: 'Responsible AI session, loss and damage workshop', source: 'NAAMII on LinkedIn', href: 'https://www.linkedin.com/posts/naamiinepal_responsibleai-geoai-lossanddamage-activity-7497531644883677184-IB_g' },
+      { label: 'AI-Native training, Konjyosom Rural Municipality', source: 'NAAMII on LinkedIn', href: 'https://www.linkedin.com/posts/naamiinepal_naamii-aitraining-artificialintelligence-activity-7507650294781222912-S8mC' },
+      { label: 'Storyteller, Our Stories Chapter III', source: 'SecurityPal AI blog', href: 'https://www.securitypalhq.com/blog/embracing-authenticity-a-recap-of-our-stories-chapter-iii' },
+      { label: 'The StoryYellers, session 54', source: 'The Kathmandu Post', href: 'https://kathmandupost.com/art-culture/2024/07/13/events-july-13-to-july-19-2024' },
     ],
   },
 };
@@ -612,13 +704,13 @@ export const kit = {
   bios: [
     {
       name: 'Short bio',
-      words: 'About 50 words',
-      text: 'Drabid Subedi teaches people to work with AI and helps institutions trust it. An AI Education and Adoption Specialist at NAAMII in Kathmandu and an AI researcher in its CARI group, Drabid has trained 531 learners across 12 AI Native cohorts, after five years in cybersecurity and GRC at SecurityPal AI.',
+      words: 'About 55 words',
+      text: 'Drabid Subedi teaches people to work with AI and helps institutions trust it. An AI Education and Adoption Specialist at NAAMII in Kathmandu and an AI researcher in its CARI group, Drabid has trained more than 1,000 people, including 972 learners across 24 AI Native cohorts, after five years in cybersecurity and GRC at SecurityPal AI.',
     },
     {
       name: 'Long bio',
-      words: 'About 150 words',
-      text: "Drabid Subedi teaches people to work with AI and helps institutions trust it. As AI Education and Adoption Specialist at NAAMII, Drabid designs and delivers AI literacy programmes for professionals who do not write code, under the EU-funded UDAAN project, and has trained 531 learners across 12 AI Native cohorts in health, education, fintech, government and hospitality. Drabid is also an AI researcher in NAAMII's Collective for AI Adoption and the Reorganization of Institutions (CARI), studying how organisations change after adopting AI. Before this, Drabid spent five years at SecurityPal AI, growing a cybersecurity and GRC delivery team to around 50 people and serving more than 30 Fortune 500 clients. Drabid is secretary and a founding member of the GRC Professional Network (GRCPN), holds an MBA in Cybersecurity with distinction, CompTIA Security+, ISC2 Certified in Cybersecurity, and ISO/IEC 42001 Lead Auditor training, and has spoken at OWASP Kathmandu, KIST College and Westminster College.",
+      words: 'About 170 words',
+      text: "Drabid Subedi teaches people to work with AI and helps institutions trust it. As AI Education and Adoption Specialist at NAAMII, Drabid designs and delivers AI literacy programmes for professionals who do not write code, under the EU-funded UDAAN project, and has trained more than 1,000 people, including 972 learners across 24 AI Native cohorts in health, education, fintech, government and hospitality, among them officials and secretaries of Nepal's Ministry of Industry, Commerce and Supplies. Drabid is also an AI researcher in NAAMII's Collective for AI Adoption and the Reorganization of Institutions (CARI), studying how organisations change after adopting AI. Before this, Drabid spent five years at SecurityPal AI, growing a cybersecurity and GRC delivery team to around 50 people and serving more than 30 Fortune 500 clients. Drabid is secretary and a founding member of the GRC Professional Network (GRCPN), holds an MBA in Cybersecurity with distinction, CompTIA Security+, ISC2 Certified in Cybersecurity, and ISO/IEC 42001 Lead Auditor training, and has spoken at OWASP Kathmandu, KIST College and Westminster College.",
     },
   ],
   headshot: {
@@ -662,12 +754,15 @@ export const beyond = {
   /** `key` picks the drawing in src/components/Beyond.astro. */
   items: [
     { key: 'mountains', label: 'Mountains' },
+    { key: 'riding', label: 'Riding' },
+    { key: 'photography', label: 'Photography' },
+    { key: 'boxing', label: 'Boxing' },
+    { key: 'basketball', label: 'Basketball' },
     { key: 'guitar', label: 'Guitar' },
-    { key: 'friends', label: 'Friends' },
-    { key: 'food', label: 'Good food' },
     { key: 'singing', label: 'Singing' },
     { key: 'dancing', label: 'Dancing' },
-    { key: 'basketball', label: 'Basketball' },
+    { key: 'friends', label: 'Friends' },
+    { key: 'food', label: 'Good food' },
   ],
 };
 
@@ -677,7 +772,7 @@ export const now = {
   title: 'Right now',
   items: [
     'Teaching AI Native cohorts across UDAAN partner organisations',
-    'Researching AI adoption in the financial sector with CARI',
+    'Researching how institutions reorganise around AI, with CARI',
     'Secretary of GRCPN',
   ],
 };

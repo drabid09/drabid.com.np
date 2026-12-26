@@ -1,7 +1,7 @@
 /*
- * Design: an editorial page on clean white paper. Large serif display type, a quiet sans for reading,
- * and five colours taken from the prayer flags strung across Kathmandu, in their order: blue, white, red, green, yellow.
- * White is the page. The other four each stand for one kind of work (see src/data/site.ts).
+ * Design: an editorial page on warm ivory paper. Large serif display type, a quiet sans for reading,
+ * and four jewel colours with white as the fifth: iris, ruby, jade and marigold.
+ * Ivory is the page. The four colours each stand for one kind of work (see src/data/site.ts).
  * Layout idea: one 1240px column, hairlines instead of boxes, photographs as the only large colour.
  */
 
@@ -31,7 +31,7 @@
 @property --tint {
   syntax: '<color>';
   inherits: true;
-  initial-value: #f8fafc;
+  initial-value: #fbfaf8;
 }
 
 :root {
@@ -39,36 +39,41 @@
   --sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 
-  /* Paper and ink */
-  --page: #f8fafc;
-  --page-2: #f1f5f9;
+  /* Paper and ink: warm ivory, with an ink that leans towards indigo. */
+  --page: #fbfaf8;
+  --page-2: #f4f2ee;
   --card: #ffffff;
-  --ink: #0f172a;
-  --ink-2: #334155;
-  --ink-3: #475569;
-  --ink-4: #64748b;
-  --line: #e2e8f0;
-  --line-2: #cbd5e1;
+  --ink: #17162b;
+  --ink-2: #37364d;
+  --ink-3: #52516a;
+  --ink-4: #6a6982;
+  --line: #e9e6e0;
+  --line-2: #d5d1c9;
 
-  /* The four flag colours. Plain = marks and fills · -t = text (passes 4.5:1 on paper) · -bg = wash · -edge = border */
-  --blue: #2563eb;
-  --blue-t: #1d4ed8;
-  --blue-bg: #eff6ff;
-  --blue-edge: #bfdbfe;
-  --red: #dc2626;
-  --red-t: #b91c1c;
-  --red-bg: #fef2f2;
-  --red-edge: #fecaca;
-  --green: #16a34a;
-  --green-t: #15803d;
-  --green-bg: #f0fdf4;
-  --green-edge: #bbf7d0;
-  --yellow: #eab308;
-  --yellow-t: #a16207;
-  --yellow-bg: #fefce8;
-  --yellow-edge: #fde68a;
+  /*
+   * The four colours. The names are the colour families; the shades are iris, ruby, jade and marigold.
+   * Plain = marks and fills · -t = text (passes 4.5:1 on paper, cards and its own wash) · -bg = wash · -edge = border
+   */
+  --blue: #5357d9;
+  --blue-t: #4346c2;
+  --blue-bg: #f0f0fe;
+  --blue-edge: #cdcefa;
+  --red: #e0406a;
+  --red-t: #bf2450;
+  --red-bg: #fdeef1;
+  --red-edge: #f7c3ce;
+  --green: #1b9a7b;
+  --green-t: #12755d;
+  --green-bg: #e7f6f0;
+  --green-edge: #aedccb;
+  --yellow: #eda01c;
+  --yellow-t: #96580a;
+  --yellow-bg: #fef5dd;
+  --yellow-edge: #f2d48b;
   --white: #ffffff;
   --on-solid: #ffffff;
+  /* The four stops of the one gradient on the page: iris to violet to ruby to amber, like the sky at dusk. */
+  --dusk: linear-gradient(100deg, #4346c2 0%, #8a3fc4 34%, #cf2f66 66%, #d9660f 100%);
 
   /* The colour in use. Any element can switch it with data-hue. */
   --hue: var(--blue);
@@ -77,8 +82,8 @@
   --hue-edge: var(--blue-edge);
   --tint: var(--page);
 
-  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -14px rgba(15, 23, 42, 0.12);
-  --shadow-2: 0 2px 6px rgba(15, 23, 42, 0.05), 0 32px 70px -28px rgba(15, 23, 42, 0.28);
+  --shadow-1: 0 1px 2px rgba(23, 22, 43, 0.04), 0 10px 28px -14px rgba(23, 22, 43, 0.12);
+  --shadow-2: 0 2px 6px rgba(23, 22, 43, 0.05), 0 32px 70px -28px rgba(23, 22, 43, 0.28);
   --glass: rgba(255, 255, 255, 0.72);
 
   /* Type scale */
@@ -106,36 +111,37 @@
 }
 
 :root[data-theme='dark'] {
-  --page: #0a0f1e;
-  --page-2: #0f172a;
-  --card: #121a2d;
-  --ink: #f1f5f9;
-  --ink-2: #cbd5e1;
-  --ink-3: #a9b6c9;
-  --ink-4: #94a3b8;
-  --line: #1e293b;
-  --line-2: #334155;
-  --blue: #3b82f6;
-  --blue-t: #93c5fd;
-  --blue-bg: #101c3a;
-  --blue-edge: #1e3a8a;
-  --red: #ef4444;
-  --red-t: #fca5a5;
-  --red-bg: #2a1217;
-  --red-edge: #7f1d1d;
-  --green: #22c55e;
-  --green-t: #86efac;
-  --green-bg: #0d2318;
-  --green-edge: #14532d;
-  --yellow: #eab308;
-  --yellow-t: #fcd34d;
-  --yellow-bg: #241d0b;
-  --yellow-edge: #713f12;
-  --white: #f8fafc;
-  --on-solid: #0a0f1e;
+  --page: #0d0c18;
+  --page-2: #131223;
+  --card: #181729;
+  --ink: #f3f2f8;
+  --ink-2: #cfcde0;
+  --ink-3: #b0aec6;
+  --ink-4: #9795b0;
+  --line: #24233a;
+  --line-2: #37364f;
+  --blue: #7c7ff2;
+  --blue-t: #b3b5ff;
+  --blue-bg: #17173a;
+  --blue-edge: #30317c;
+  --red: #f0597e;
+  --red-t: #ffa3b8;
+  --red-bg: #2c1220;
+  --red-edge: #7a2140;
+  --green: #2fbf98;
+  --green-t: #84e3c4;
+  --green-bg: #0c2620;
+  --green-edge: #145a48;
+  --yellow: #f2b13a;
+  --yellow-t: #ffd58a;
+  --yellow-bg: #291f0a;
+  --yellow-edge: #6f4c10;
+  --white: #f3f2f8;
+  --on-solid: #0d0c18;
+  --dusk: linear-gradient(100deg, #b3b5ff 0%, #d3a8ff 34%, #ffa3b8 66%, #ffc37a 100%);
   --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -14px rgba(0, 0, 0, 0.6);
   --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.3), 0 32px 70px -28px rgba(0, 0, 0, 0.8);
-  --glass: rgba(10, 15, 30, 0.72);
+  --glass: rgba(13, 12, 24, 0.72);
   color-scheme: dark;
 }
 
@@ -348,7 +354,7 @@ summary::-webkit-details-marker {
   max-width: 18ch;
 }
 
-/* The five-square mark: the flag order, used wherever the site signs its name. */
+/* The five-square mark: the four colours with white between, used wherever the site signs its name. */
 .flags {
   display: inline-flex;
   gap: 3px;
@@ -492,7 +498,7 @@ summary::-webkit-details-marker {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(23, 22, 43, 0.08);
   pointer-events: none;
 }
 
@@ -548,7 +554,7 @@ summary::-webkit-details-marker {
   }
 }
 
-/* Scroll progress: the five flags fill from left to right as the page is read. */
+/* Scroll progress: the five colours fill from left to right as the page is read. */
 .progress {
   position: fixed;
   inset: 0 0 auto 0;

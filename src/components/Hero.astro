@@ -4,7 +4,7 @@ import Flags from './Flags.astro';
 import Photo from './Photo.astro';
 import { hero, site, workedWith } from '../data/site';
 
-/** The five photos take the five flag colours, in order. */
+/** The five photos take the five colours of the mark, in order. */
 const flag = ['blue', 'white', 'red', 'green', 'yellow'];
 const slides = hero.slides.slice(0, 5);
 ---
@@ -198,9 +198,9 @@ const slides = hero.slides.slice(0, 5);
   .hero__h > span {
     display: block;
   }
-  /* The closing words carry the four colours, like a line of flags. */
+  /* The closing words carry the one gradient on the page. */
   .hero__h em {
-    background: linear-gradient(100deg, var(--blue-t) 0%, var(--red-t) 38%, var(--yellow-t) 68%, var(--green-t) 100%);
+    background: var(--dusk);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
