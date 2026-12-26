@@ -10,6 +10,7 @@ const { method, education: edu, research: res, security: sec } = expertise;
     <header class="head">
       <p class="eyebrow" data-reveal>{expertise.label}</p>
       <h2 class="display h2" data-reveal style="--i:1">{expertise.headline}</h2>
+      <p class="lede" data-reveal style="--i:2" set:html={rich(expertise.lede)} />
     </header>
 
     <!-- How Drabid teaches: the catch -->

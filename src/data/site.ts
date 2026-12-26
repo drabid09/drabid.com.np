@@ -87,13 +87,14 @@ export const hero = {
   /** The headline is two lines. `accent` is the closing phrase of line two, set in italic. */
   headline: { first: 'I teach people to work with AI,', second: 'and institutions to', accent: 'trust it.' },
   /** Wrap a phrase as {blue|like this} to colour it. */
-  lede: 'I lead {blue|AI Native}, NAAMII\'s {blue|AI training for people who do not write code}: 972 learners in 24 cohorts since July 2026, from ministry secretaries to college students, in English or Nepali. Before that, five years in {green|cybersecurity and compliance}, serving Fortune 500 clients.',
+  lede: 'I teach {blue|AI to people who do not write code}. Behind that are five years in {green|enterprise security}, most of them leading a team, and a host\'s energy in the room. Since July 2026 I have taught 24 cohorts myself: 972 learners, from joint secretaries at a ministry to college students, in English or Nepali.',
   /** Every side of the work, as small links under the opening lines. */
   sidesLabel: 'Many rooms, one person',
   sides: [
     { label: 'AI trainer', href: '#expertise', hue: 'blue' },
     { label: 'AI researcher', href: '#research', hue: 'yellow' },
     { label: 'Security and GRC', href: '#security', hue: 'green' },
+    { label: 'Team leader', href: '#chapter-securitypal', hue: 'green' },
     { label: 'Speaker', href: '#speaking', hue: 'red' },
     { label: 'Storyteller', href: '#watch', hue: 'red' },
     { label: 'Host and MC', href: '#also', hue: 'red' },
@@ -103,7 +104,7 @@ export const hero = {
   secondary: { label: 'Read my story', href: '#story' },
   stats: [
     { value: '1,000+', label: 'people trained in AI and security sessions', hue: 'blue' },
-    { value: '24', label: 'cohorts of AI Native, the course I lead, Jul to Dec 2026', hue: 'red' },
+    { value: '24', label: 'AI Native cohorts taught, Jul to Dec 2026', hue: 'red' },
     { value: '~50', label: 'security and GRC professionals led', hue: 'green' },
     { value: '30+', label: 'Fortune 500 clients supported', hue: 'yellow' },
   ] as { value: string; label: string; hue: Hue }[],
@@ -233,9 +234,11 @@ export const story = {
       title: 'Then I learned what {green|trust} is made of.',
       text: [
         'Before an enterprise trusts a vendor with its data, it asks questions. For five years, answering them was my work. I joined SecurityPal AI in 2021, became a security research analyst, and from late 2022 led customer operations: a {green|cybersecurity and GRC} team that grew to around 50 people and served more than {green|30 Fortune 500 clients}.',
-        'That meant turning complicated security and compliance work into something people could act on. In 2024, with nine colleagues, I co-founded {green|GRCPN}, a professional network for governance, risk and compliance in Nepal. I am still its secretary.',
+        'It was two jobs in one. For customers, I turned complicated security and compliance work into something they could act on, and made sure their security posture was described exactly as their product really was, so they could {green|sell faster}.',
+        'For the team, I tried to be more than a lead. I was a colleague and a friend: I backed people in their decisions, guided them, and {green|built growth paths} so each of them could grow in their role and as a person. I looked after how they were doing, mentally and physically, and pushed them past what they thought their limits were.',
+        'I wanted to lead, not only manage, and to start with why the work mattered. That came straight from AIESEC. In 2024, with nine colleagues, I co-founded GRCPN, a professional network for governance, risk and compliance in Nepal. I am still its secretary.',
       ],
-      lesson: 'Governance, risk and compliance is still how I think about AI: what can go wrong, who owns it, and how you prove it is under control.',
+      lesson: 'Managing looks after the work. Leading looks after the people doing it.',
       stats: [
         { value: '~50', label: 'security and GRC professionals led' },
         { value: '30+', label: 'Fortune 500 clients supported' },
@@ -267,7 +270,7 @@ export const story = {
       title: 'Then AI arrived faster than people could {blue|learn it}.',
       text: [
         "I knew NAAMII from the other side of the table: I had been an industry voice in a focus group for its 2025 study on AI, education and skills in Nepal. In June 2026 I joined {blue|NAAMII}, the research institute behind Nepal's annual AI school, to teach people to use AI well, and safely.",
-        'I design and teach AI Native, an {blue|AI literacy programme for people who do not write code}, under the EU-funded UDAAN project. Between July and December 2026 it reached {blue|972 learners in 24 cohorts}: ministry secretaries, insurance leaders, local government representatives and college students.',
+        'I design and teach AI Native, an {blue|AI literacy programme for people who do not write code}, under the EU-funded UDAAN project. Between July and December 2026 I taught all 24 cohorts myself: {blue|972 learners}, from joint secretaries at a ministry to insurance leaders, local government representatives and college students.',
       ],
       lesson: 'Nobody in the room needed code. They needed judgement: what to give AI, what to hand over, and how to check what comes back.',
       stats: [
@@ -339,7 +342,8 @@ export const experience = {
       period: 'Jun 2026 to now',
       text: 'I design and deliver AI literacy and adoption programmes for people who do not write code, under the EU-funded UDAAN project.',
       facts: [
-        'Trained officials of the Ministry of Industry, Commerce and Supplies, including secretaries, and local government representatives of Konjyosom Rural Municipality',
+        'Taught all 24 AI Native cohorts between July and December 2026: 972 learners',
+        'Trained officials of the Ministry of Industry, Commerce and Supplies, including joint secretaries, and local government representatives of Konjyosom Rural Municipality',
         'Led AI Native training for the leadership and management teams of SuryaJyoti Life Insurance',
         'AI Native Instructor for professional cohorts across UDAAN partner organisations in health, education, fintech, government and hospitality',
         'Sessions adapted to each sector while the curriculum stays intact',
@@ -390,6 +394,9 @@ export const experience = {
       period: 'Oct 2021 to May 2026',
       text: 'Full-time from October 2021 to May 2026. I worked as a Security Research Analyst from February 2022, then led customer operations from November 2022, growing a cybersecurity and GRC delivery team to around 50 people and serving more than 30 Fortune 500 clients.',
       facts: [
+        'Helped customers grow by making sure their security posture was described exactly as their product really was, so they could sell faster',
+        'Led the team as a colleague and a friend: backed their decisions, guided them and built growth paths for each role',
+        'Looked after the people as well as the work: how they were doing, mentally and physically, and how they could grow',
         'Managed Fortune 500 client accounts and the team serving that portfolio',
         'Designed and kept improving internal and external processes for efficiency, delivery quality and cross-functional work',
         'Supported the SecurityPal New Analyst Program, giving students and young professionals real cybersecurity operations experience',
@@ -489,6 +496,8 @@ export const credentials = {
 export const expertise = {
   label: 'Expertise',
   headline: 'AI training, AI adoption research and cybersecurity.',
+  /** The line under the heading: what is unusual about the combination. No 'only' or 'first'. */
+  lede: 'It is an unusual mix in one person: someone who {blue|teaches AI}, has {green|led a security team of around 50}, and still brings {red|a host\'s energy} to the room.',
   /** How Drabid teaches. Every line here is already true of the AI Native course. */
   method: {
     hue: 'blue' as Hue,
@@ -624,12 +633,12 @@ export const teaching = {
   label: 'AI training, speaking and facilitation',
   figure: '1,000+',
   headline: 'people trained in AI and security sessions.',
-  lede: 'Most of them came through AI Native, the course I lead at NAAMII: 972 learners in 24 cohorts between July and December 2026, in person and online. Ministry officials and secretaries, insurance leadership, health students, municipality fellows and college cohorts. Every session is hands-on, and everyone should leave with something they can do on Monday.',
+  lede: 'Most of them came through AI Native at NAAMII: 972 learners in the 24 cohorts I taught between July and December 2026, in person and online. Ministry officials and joint secretaries, insurance leadership, health students, municipality fellows and college cohorts. Every session is hands-on, and everyone should leave with something they can do on Monday.',
   /** Where sessions have been delivered, by kind of room. Only places already named elsewhere on this page or confirmed by Drabid. */
   roomsTitle: 'Where I have trained and spoken',
   rooms: [
     { title: 'Government', hue: 'blue' as Hue, names: [
-        { name: 'Ministry of Industry, Commerce and Supplies', note: 'Officials and secretaries' },
+        { name: 'Ministry of Industry, Commerce and Supplies', note: 'Officials and joint secretaries' },
         { name: 'Konjyosom Rural Municipality', note: 'Local government representatives' },
         'Municipality fellows',
       ],
@@ -923,7 +932,7 @@ export const work = {
       hue: 'blue' as Hue,
       title: 'Government and public bodies',
       need: '{blue|AI training for government}: officials and local representatives who use AI safely in everyday work, taught without code, in English or Nepali.',
-      proof: 'Trained officials and secretaries of the Ministry of Industry, Commerce and Supplies, and local government representatives of Konjyosom Rural Municipality.',
+      proof: 'Trained officials and joint secretaries of the Ministry of Industry, Commerce and Supplies, and local government representatives of Konjyosom Rural Municipality.',
       subject: 'Session enquiry: government team',
     },
     {
@@ -982,13 +991,13 @@ export const kit = {
   bios: [
     {
       name: 'Short bio',
-      words: 'About 65 words',
-      text: 'Drabid Subedi teaches people to work with AI and helps institutions trust it. An AI Education and Adoption Specialist at NAAMII in Kathmandu and an AI researcher in its CARI group, Drabid has trained more than 1,000 people and leads AI Native, a course that reached 972 learners in 24 cohorts between July and December 2026, after five years in cybersecurity and GRC at SecurityPal AI.',
+      words: 'About 60 words',
+      text: 'Drabid Subedi teaches people to work with AI and helps institutions trust it. An AI Education and Adoption Specialist at NAAMII in Kathmandu and an AI researcher in its CARI group, Drabid has trained more than 1,000 people, including 972 learners across 24 AI Native cohorts between July and December 2026, after five years in cybersecurity and GRC at SecurityPal AI.',
     },
     {
       name: 'Long bio',
-      words: 'About 175 words',
-      text: "Drabid Subedi teaches people to work with AI and helps institutions trust it. As AI Education and Adoption Specialist at NAAMII, Drabid designs and delivers AI literacy programmes for professionals who do not write code, under the EU-funded UDAAN project, and has trained more than 1,000 people. AI Native, the course Drabid designs and leads, reached 972 learners in 24 cohorts between July and December 2026, among them officials and secretaries of Nepal's Ministry of Industry, Commerce and Supplies. Drabid is also an AI researcher in NAAMII's Collective for AI Adoption and the Reorganization of Institutions (CARI), studying how organisations change after adopting AI. Before this, Drabid spent five years at SecurityPal AI, growing a cybersecurity and GRC delivery team to around 50 people and serving more than 30 Fortune 500 clients. Drabid is secretary and a founding member of the GRC Professional Network (GRCPN), holds an MBA in Cybersecurity with distinction, CompTIA Security+, ISC2 Certified in Cybersecurity, and ISO/IEC 42001 Lead Auditor training, and has spoken at OWASP Kathmandu, KIST College and Westminster College.",
+      words: 'About 170 words',
+      text: "Drabid Subedi teaches people to work with AI and helps institutions trust it. As AI Education and Adoption Specialist at NAAMII, Drabid designs and delivers AI literacy programmes for professionals who do not write code, under the EU-funded UDAAN project, and has trained more than 1,000 people. Between July and December 2026 Drabid taught 972 learners across 24 AI Native cohorts, among them officials and joint secretaries of Nepal's Ministry of Industry, Commerce and Supplies. Drabid is also an AI researcher in NAAMII's Collective for AI Adoption and the Reorganization of Institutions (CARI), studying how organisations change after adopting AI. Before this, Drabid spent five years at SecurityPal AI, growing a cybersecurity and GRC delivery team to around 50 people and serving more than 30 Fortune 500 clients. Drabid is secretary and a founding member of the GRC Professional Network (GRCPN), holds an MBA in Cybersecurity with distinction, CompTIA Security+, ISC2 Certified in Cybersecurity, and ISO/IEC 42001 Lead Auditor training, and has spoken at OWASP Kathmandu, KIST College and Westminster College.",
     },
   ],
   headshot: {
@@ -1003,7 +1012,7 @@ export const kit = {
   intro: {
     name: 'MC introduction',
     words: 'About 115 words',
-    text: 'Our next speaker teaches people to work with AI, and helps institutions trust it. Drabid Subedi is an AI Education and Adoption Specialist at NAAMII in Kathmandu, and a researcher in its CARI group. Between July and December 2026, the AI Native course Drabid designs and teaches reached nearly a thousand learners, from ministry secretaries to college students. None of them needed to write code. Before that came five years in cybersecurity and compliance at SecurityPal AI, where Drabid led a team that served more than 30 Fortune 500 clients. Drabid is also a storyteller, a hackathon judge and the secretary of a network for governance, risk and compliance professionals. Please welcome Drabid Subedi.',
+    text: 'Our next speaker teaches people to work with AI, and helps institutions trust it. Drabid Subedi is an AI Education and Adoption Specialist at NAAMII in Kathmandu, and a researcher in its CARI group. Between July and December 2026 Drabid taught nearly a thousand learners in the AI Native course, from joint secretaries at a ministry to college students. None of them needed to write code. Before that came five years in cybersecurity and compliance at SecurityPal AI, where Drabid led a team that served more than 30 Fortune 500 clients. Drabid is also a storyteller, a hackathon judge and the secretary of a network for governance, risk and compliance professionals. Please welcome Drabid Subedi.',
   },
   /** Only facts already true of past sessions. Fees, travel and recording go here once decided. */
   faqTitle: 'Questions organisers ask',
@@ -1041,7 +1050,7 @@ export const faq = {
     },
     {
       q: 'Do you run AI training for government and public-sector teams in Nepal?',
-      a: "Yes. I have trained officials and secretaries of Nepal's Ministry of Industry, Commerce and Supplies, and local government representatives of Konjyosom Rural Municipality. Sessions need no coding and can run in English or Nepali.",
+      a: "Yes. I have trained officials and joint secretaries of Nepal's Ministry of Industry, Commerce and Supplies, and local government representatives of Konjyosom Rural Municipality. Sessions need no coding and can run in English or Nepali.",
     },
     {
       q: 'Can a non-technical person learn AI?',
