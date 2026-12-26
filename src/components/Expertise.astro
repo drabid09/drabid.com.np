@@ -1,17 +1,56 @@
 ---
 import Icon from './Icon.astro';
-import { expertise } from '../data/site';
-const { education: edu, research: res, security: sec } = expertise;
+import { expertise, also } from '../data/site';
+import { rich } from '../lib/rich';
+const { method, education: edu, research: res, security: sec } = expertise;
 ---
 
 <section class="section ex" id="expertise" data-ambient="blue">
-  <span class="anchor" id="research"></span>
-  <span class="anchor" id="security"></span>
   <div class="wrap">
     <header class="head">
       <p class="eyebrow" data-reveal>{expertise.label}</p>
       <h2 class="display h2" data-reveal style="--i:1">{expertise.headline}</h2>
     </header>
+
+    <!-- How Drabid teaches: the catch -->
+    <div class="mt" id="method" data-hue={method.hue}>
+      <div class="mt__say">
+        <p class="eyebrow" data-reveal>{method.label}</p>
+        <p class="mt__statement display" data-reveal style="--i:1" set:html={rich(method.statement)} />
+        <p class="mt__text" data-reveal style="--i:2">{method.text}</p>
+        <p class="mt__rule" data-reveal style="--i:3">
+          <strong class="display">{method.rule}</strong>
+          <span>{method.ruleText}</span>
+        </p>
+      </div>
+      <div class="mt__show">
+        <ul class="mt__sheets" aria-label="Two answers to the same checkpoint">
+          {
+            method.sheets.map((sh, i) => (
+              <li class={`mt__sheet${sh.win ? ' mt__sheet--win' : ''}`} data-reveal style={`--i:${i + 1}`}>
+                <span class="mt__verdict">
+                  <Icon name={sh.win ? 'check' : 'close'} size={12} />
+                  {sh.verdict}
+                </span>
+                <strong class="display">{sh.title}</strong>
+                <p>{sh.text}</p>
+                <span class="mt__lines" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="ex__cycle mt__cycle" data-reveal style="--i:3">
+          <p class="meta">{method.cycleTitle}</p>
+          <ol>
+            {method.cycle.map((step) => <li>{step}</li>)}
+          </ol>
+        </div>
+      </div>
+    </div>
 
     <div class="ex__grid swipe">
       <!-- AI education -->
@@ -43,12 +82,6 @@ const { education: edu, research: res, security: sec } = expertise;
             ))
           }
         </ul>
-        <div class="ex__cycle">
-          <p class="meta">{edu.cycleTitle}</p>
-          <ol>
-            {edu.cycle.map((step) => <li>{step}</li>)}
-          </ol>
-        </div>
         <details class="ex__more">
           <summary>{edu.principlesTitle}<Icon name="plus" size={14} /></summary>
           <ul class="ex__list">
@@ -64,7 +97,7 @@ const { education: edu, research: res, security: sec } = expertise;
       </article>
 
       <!-- AI adoption research -->
-      <article class="ex__card" data-hue={res.hue} data-reveal style="--i:1">
+      <article class="ex__card" id="research" data-hue={res.hue} data-reveal style="--i:1">
         <p class="eyebrow">{res.label}</p>
         <h3 class="display h3">{res.headline}</h3>
         <p class="ex__lede">{res.lede}</p>
@@ -74,9 +107,13 @@ const { education: edu, research: res, security: sec } = expertise;
             {res.areas.map((a) => <li>{a}</li>)}
           </ol>
         </div>
-        <blockquote class="ex__quote display">
-          <p>{res.premise}</p>
-        </blockquote>
+        {
+          res.premise && (
+            <blockquote class="ex__quote display">
+              <p>{res.premise}</p>
+            </blockquote>
+          )
+        }
         <p class="ex__status">{res.status}</p>
         <p class="ex__foot ex__foot--flat">
           <a class="link" href={res.link.href} target="_blank" rel="noopener noreferrer"
@@ -92,7 +129,7 @@ const { education: edu, research: res, security: sec } = expertise;
       </article>
 
       <!-- Cybersecurity and GRC -->
-      <article class="ex__card" data-hue={sec.hue} data-reveal style="--i:2">
+      <article class="ex__card" id="security" data-hue={sec.hue} data-reveal style="--i:2">
         <p class="eyebrow">{sec.label}</p>
         <h3 class="display h3">{sec.headline}</h3>
         <p class="ex__lede">{sec.lede}</p>
@@ -127,6 +164,26 @@ const { education: edu, research: res, security: sec } = expertise;
           </ul>
         </details>
       </article>
+    </div>
+      <div class="also" id="also">
+      <div class="also__head" data-reveal>
+        <p class="eyebrow">{also.label}</p>
+        <h3 class="display h3">{also.headline}</h3>
+      </div>
+      <ul class="also__grid swipe">
+        {
+          also.items.map((it, i) => (
+            <li class="also__card" data-hue={it.hue} data-reveal style={`--i:${i}`}>
+              <h4 class="also__title display">{it.title}</h4>
+              <p class="also__text" set:html={rich(it.text)} />
+              <a class="link also__link" href={it.link.href}>
+                {it.link.label}
+                <Icon name="right" size={14} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
 </section>
@@ -167,6 +224,9 @@ const { education: edu, research: res, security: sec } = expertise;
       transform: translate3d(0, -6px, 0);
       box-shadow: inset 0 0 0 1px var(--hue-edge), var(--shadow-2);
     }
+  }
+  .ex__card[id] {
+    scroll-margin-top: calc(var(--nav-h) + 20px);
   }
   .ex__card .h3 {
     text-wrap: balance;
@@ -357,6 +417,226 @@ const { education: edu, research: res, security: sec } = expertise;
     color: var(--ink-2);
   }
 
+  /* How Drabid teaches: a statement on the left, two answer sheets on the right. */
+  .mt {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(28px, 5vw, 80px);
+    align-items: center;
+    margin-bottom: clamp(36px, 5vw, 72px);
+    padding: clamp(24px, 3.4vw, 52px);
+    border-radius: clamp(24px, 3vw, 40px);
+    background: linear-gradient(135deg, var(--card), var(--hue-bg));
+    box-shadow: inset 0 0 0 1px var(--hue-edge), var(--shadow-1);
+  }
+  .mt__say {
+    display: grid;
+    gap: clamp(14px, 1.6vw, 20px);
+  }
+  .mt__statement {
+    font-size: clamp(1.875rem, 3.5vw, 3.125rem);
+    line-height: 1.05;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  .mt__text {
+    max-width: 34em;
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    line-height: 1.58;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .mt__rule {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--hue-edge);
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+  .mt__rule strong {
+    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--hue-t);
+  }
+  .mt__show {
+    display: grid;
+    gap: clamp(16px, 2vw, 24px);
+  }
+  .mt__sheets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(10px, 1.4vw, 18px);
+    align-items: end;
+  }
+  .mt__sheet {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    padding: 18px 18px 20px;
+    border-radius: var(--r-md);
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px var(--line), var(--shadow-1);
+    transform: rotate(-2deg);
+    color: var(--ink-3);
+    transition: transform 0.7s var(--ease-out);
+  }
+  .mt__sheet--win {
+    transform: rotate(2deg) translate3d(0, -14px, 0);
+    box-shadow: inset 0 0 0 2px var(--green), var(--shadow-2);
+    color: var(--ink-2);
+  }
+  @media (hover: hover) {
+    .mt:hover .mt__sheet {
+      transform: rotate(-3deg) translate3d(-4px, 4px, 0);
+    }
+    .mt:hover .mt__sheet--win {
+      transform: rotate(1deg) translate3d(0, -22px, 0);
+    }
+  }
+  .mt__verdict {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    justify-self: start;
+    padding: 4px 10px 4px 8px;
+    border-radius: 999px;
+    background: var(--page-2);
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .mt__sheet--win .mt__verdict {
+    background: var(--green-t);
+    color: var(--on-solid);
+  }
+  .mt__sheet strong {
+    font-size: clamp(1.1875rem, 1.6vw, 1.4375rem);
+    font-weight: 400;
+    line-height: 1.12;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .mt__sheet p {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+  /* A few ruled lines, like the rest of a written answer. */
+  .mt__lines {
+    display: grid;
+    gap: 7px;
+    margin-top: 4px;
+  }
+  .mt__lines i {
+    height: 5px;
+    border-radius: 3px;
+    background: var(--line);
+  }
+  .mt__lines i:nth-child(2) {
+    width: 82%;
+  }
+  .mt__lines i:nth-child(3) {
+    width: 56%;
+  }
+  .mt__sheet--win .mt__lines i:nth-child(2) {
+    background: color-mix(in srgb, var(--green) 45%, var(--line));
+  }
+  .mt__cycle {
+    margin-top: 0;
+  }
+  @media (max-width: 480px) {
+    .mt__sheets {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+    }
+  }
+  @media (max-width: 900px) {
+    .mt {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .mt__sheet--win {
+      transform: rotate(2deg) translate3d(0, -8px, 0);
+    }
+  }
+
+  /* The other sides of the work: four small cards. */
+  .also {
+    margin-top: clamp(36px, 4.6vw, 64px);
+  }
+  .also__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .also__head .eyebrow {
+    --hue: var(--ink);
+    color: var(--ink);
+  }
+  .also__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 clamp(18px, 2.4vw, 36px);
+  }
+  .also__card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 18px;
+  }
+  .also__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(1.375rem, 1.9vw, 1.625rem);
+    line-height: 1.1;
+  }
+  .also__title::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--hue);
+  }
+  .also__text {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .also__link {
+    margin-top: auto;
+    align-self: start;
+    font-size: 0.875rem;
+    color: var(--hue-t);
+  }
+  @media (max-width: 1040px) {
+    .also__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 10px;
+    }
+  }
+  @media (max-width: 760px) {
+    .also__grid > .also__card {
+      flex: 0 0 78%;
+      padding: 18px;
+      border-radius: var(--r-md);
+      background: var(--card);
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+    .also__grid {
+      margin-top: 14px;
+    }
+  }
   @media (max-width: 1040px) {
     .ex__grid {
       grid-template-columns: minmax(0, 1fr);

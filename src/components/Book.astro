@@ -1,22 +1,47 @@
 ---
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
-import { work, kit, site } from '../data/site';
+import { work, kit, faq, site } from '../data/site';
+import { rich } from '../lib/rich';
 
 const enquiry = `mailto:${site.email}?subject=${encodeURIComponent(work.enquiry.subject)}&body=${encodeURIComponent(work.enquiry.prompts.join('\n\n') + '\n')}`;
 const pad = (n: number) => String(n).padStart(2, '0');
+const body = encodeURIComponent(work.enquiry.prompts.join('\n\n') + '\n');
+const ask = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${body}`;
 ---
 
 <section class="section bk" id="book" data-ambient="blue">
   <span class="anchor" id="work"></span>
   <div class="wrap">
+    <header class="head">
+      <p class="eyebrow" data-reveal>{work.label}</p>
+      <h2 class="display h2" data-reveal style="--i:1">{work.headline}</h2>
+      <p class="lede" data-reveal style="--i:2">{work.lede}</p>
+    </header>
+
+    <!-- Who books a session -->
+    <div class="aud">
+      <h3 class="eyebrow aud__title" data-reveal>{work.audiencesTitle}</h3>
+      <ul class="aud__grid swipe">
+        {
+          work.audiences.map((a, i) => (
+            <li class="aud__card" data-hue={a.hue} data-reveal style={`--i:${i}`}>
+              <h4 class="aud__name display">{a.title}</h4>
+              <p class="aud__need" set:html={rich(a.need)} />
+              <p class="aud__proof" set:html={rich(a.proof)} />
+              <a class="link aud__link" href={ask(a.subject)}>
+                Ask about this
+                <Icon name="right" size={14} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
     <div class="bk__grid">
       <div class="bk__main">
-        <header class="head">
-          <p class="eyebrow" data-reveal>{work.label}</p>
-          <h2 class="display h2" data-reveal style="--i:1">{work.headline}</h2>
-          <p class="lede" data-reveal style="--i:2">{work.lede}</p>
-        </header>
+        <h3 class="eyebrow bk__offers-title" data-reveal>Sessions you can book</h3>
         <ol class="offers">
           {
             work.offers.map((o, i) => (
@@ -25,7 +50,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   {pad(i + 1)}
                 </span>
                 <div class="offer__body">
-                  <h3 class="display">{o.name}</h3>
+                  <h4 class="display">{o.name}</h4>
                   <p class="offer__out">{o.outcome}</p>
                   <p class="offer__for">
                     <span class="meta">For</span> {o.audience}
@@ -39,6 +64,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
             ))
           }
         </ol>
+        <p class="bk__cohort" data-reveal>
+          {work.cohort.text}{' '}
+          <a class="link" href={work.cohort.link.href} target="_blank" rel="noopener noreferrer">
+            {work.cohort.link.label}
+            <Icon name="up-right" size={14} />
+          </a>
+        </p>
       </div>
 
       <aside class="bk__side" data-reveal>
@@ -69,12 +101,18 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="kit__head" data-reveal>
         <p class="eyebrow">{kit.label}</p>
         <h3 class="display h3">{kit.headline}</h3>
+        <p class="kit__sheet">
+          <a class="link" href="/kit/">
+            Open the one-page speaker sheet, ready to print or forward
+            <Icon name="right" size={14} />
+          </a>
+        </p>
       </div>
       <div class="kit__grid">
         <div class="kit__col kit__bio" data-bios data-reveal>
           <div class="kit__tabs" role="group" aria-label="Choose a bio">
             {
-              kit.bios.map((b, i) => (
+              [...kit.bios, kit.intro].map((b, i) => (
                 <button type="button" data-bio-tab={i} aria-pressed={i === 0 ? 'true' : 'false'}>
                   {b.name}
                 </button>
@@ -82,12 +120,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
             }
           </div>
           {
-            kit.bios.map((b, i) => (
+            [...kit.bios, kit.intro].map((b, i) => (
               <div class="kit__panel" data-bio-panel={i} hidden={i !== 0}>
                 <p class="kit__text">{b.text}</p>
                 <div class="kit__row">
                   <button class="btn btn--quiet btn--small" type="button" data-copy={b.text}>
-                    <span data-copy-label>Copy {b.name.toLowerCase()}</span>
+                    <span data-copy-label aria-live="polite">Copy {b.name === 'MC introduction' ? 'introduction' : b.name.toLowerCase()}</span>
                     <span class="btn__dot">
                       <Icon name="copy" size={14} />
                     </span>
@@ -137,8 +175,28 @@ const pad = (n: number) => String(n).padStart(2, '0');
           }
         </div>
       </div>
-      <div class="kit__press" data-reveal>
-            <p class="meta">{work.press.title}</p>
+      <div class="faq" id="faq" data-reveal>
+        <h3 class="meta">{faq.title}</h3>
+        <div class="faq__grid">
+          {
+            faq.items.map((f) => (
+              <details>
+                <summary>
+                  {f.q}
+                  <Icon name="plus" size={14} />
+                </summary>
+                <p>{f.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+      <details class="kit__press" open data-fold data-reveal>
+            <summary>
+              <span class="meta">{work.press.title}</span>
+              <span class="meta kit__press-n">{work.press.items.length} links</span>
+              <Icon name="plus" size={14} />
+            </summary>
             <ul>
               {
                 work.press.items.map((p) => (
@@ -152,7 +210,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 ))
               }
             </ul>
-      </div>
+      </details>
     </div>
   </div>
 </section>
@@ -198,7 +256,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       opacity: 1;
       transform: none;
     }
-    .offer:hover h3 {
+    .offer:hover h4 {
       color: var(--hue-t);
     }
   }
@@ -210,7 +268,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     display: grid;
     gap: 6px;
   }
-  .offer h3 {
+  .offer h4 {
     font-size: clamp(1.5rem, 2.4vw, 2rem);
     line-height: 1.08;
     transition: color 0.3s;
@@ -238,6 +296,90 @@ const pad = (n: number) => String(n).padStart(2, '0');
     align-items: flex-end;
     gap: 6px;
     padding-top: 4px;
+  }
+
+  /* Who books a session: five audiences, each with what they need and the proof that fits. */
+  .aud {
+    margin-bottom: clamp(36px, 4.6vw, 64px);
+  }
+  .aud__title,
+  .bk__offers-title {
+    --hue: var(--ink);
+    color: var(--ink);
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .aud__grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0 clamp(16px, 2vw, 30px);
+  }
+  .aud__card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 18px;
+  }
+  .aud__name {
+    font-size: clamp(1.3125rem, 1.75vw, 1.5625rem);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .aud__name::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 4px;
+    margin-bottom: 12px;
+    border-radius: 2px;
+    background: var(--hue);
+  }
+  .aud__need {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .aud__proof {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--ink-3);
+    text-wrap: pretty;
+  }
+  .aud__link {
+    margin-top: auto;
+    align-self: start;
+    font-size: 0.875rem;
+    color: var(--hue-t);
+  }
+  .bk__cohort {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: var(--r-md);
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  @media (max-width: 1100px) {
+    .aud__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 12px;
+    }
+  }
+  @media (max-width: 760px) {
+    .aud__grid > .aud__card {
+      flex: 0 0 76%;
+      padding: 18px;
+      border-radius: var(--r-md);
+      background: var(--card);
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+    .aud__grid {
+      margin-top: 14px;
+    }
   }
 
   /* How booking works, on an ink card that stays in view. */
@@ -315,6 +457,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     gap: 12px;
     margin-bottom: clamp(22px, 3vw, 36px);
   }
+  .kit__sheet {
+    font-size: 0.9375rem;
+  }
   .kit__grid {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr);
@@ -335,6 +480,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
   .kit__tabs {
     display: inline-flex;
+    flex-wrap: wrap;
     justify-self: start;
     padding: 4px;
     border-radius: 999px;
@@ -425,6 +571,28 @@ const pad = (n: number) => String(n).padStart(2, '0');
     font-size: 0.9375rem;
     font-weight: 600;
   }
+  .kit__press > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 4px;
+  }
+  .kit__press > summary .meta {
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-3);
+  }
+  .kit__press > summary .kit__press-n {
+    color: var(--ink-4);
+  }
+  .kit__press > summary svg {
+    margin-left: auto;
+    color: var(--ink-3);
+    transition: transform 0.5s var(--ease-out);
+  }
+  .kit__press[open] > summary svg {
+    transform: rotate(45deg);
+  }
   .kit__press {
     display: grid;
     gap: 4px;
@@ -469,13 +637,40 @@ const pad = (n: number) => String(n).padStart(2, '0');
     transform: translate(2px, -2px);
     color: var(--hue-t);
   }
-  .kit__faq details {
+  .kit__faq details,
+  .faq details {
     border-top: 1px solid var(--line);
   }
   .kit__faq details:first-of-type {
     border-top: 0;
   }
-  .kit__faq summary {
+  /* Questions a first-time visitor asks, in two columns. */
+  .faq {
+    display: grid;
+    gap: 6px;
+    margin-top: clamp(22px, 3vw, 36px);
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .faq > .meta {
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-3);
+  }
+  .faq__grid {
+    columns: 2;
+    column-gap: clamp(24px, 3.4vw, 52px);
+  }
+  .faq details {
+    break-inside: avoid;
+  }
+  @media (max-width: 760px) {
+    .faq__grid {
+      columns: 1;
+    }
+  }
+  .kit__faq summary,
+  .faq summary {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -485,16 +680,19 @@ const pad = (n: number) => String(n).padStart(2, '0');
     font-weight: 600;
     line-height: 1.35;
   }
-  .kit__faq summary svg {
+  .kit__faq summary svg,
+  .faq summary svg {
     flex: none;
     margin-top: 3px;
     color: var(--ink-3);
     transition: transform 0.5s var(--ease-out);
   }
-  .kit__faq details[open] summary svg {
+  .kit__faq details[open] summary svg,
+  .faq details[open] summary svg {
     transform: rotate(45deg);
   }
-  .kit__faq details p {
+  .kit__faq details p,
+  .faq details p {
     padding-bottom: 14px;
     font-size: 0.875rem;
     line-height: 1.55;

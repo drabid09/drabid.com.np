@@ -2,6 +2,8 @@
 import Icon from './Icon.astro';
 import Flags from './Flags.astro';
 import { contact, now, site, kit } from '../data/site';
+/** On pages other than the home page, in-page links need the home page in front of them. */
+const base: string = Astro.props.base ?? '';
 const year = new Date().getFullYear();
 ---
 
@@ -14,7 +16,7 @@ const year = new Date().getFullYear();
     <div class="ct__mail" data-reveal style="--i:2">
       <a class="ct__email display" href={`mailto:${site.email}`}>{site.email}</a>
       <button class="btn btn--small ct__copy" type="button" data-copy={site.email}>
-        <span data-copy-label>Copy address</span>
+        <span data-copy-label aria-live="polite">Copy address</span>
         <span class="btn__dot"><Icon name="copy" size={14} /></span>
       </button>
     </div>
@@ -42,10 +44,23 @@ const year = new Date().getFullYear();
             <a class="link" href={site.github} target="_blank" rel="noopener noreferrer">GitHub<Icon name="up-right" size={14} /></a>
           </li>
           <li><a class="link" href={kit.card.src} download>{kit.card.label}<Icon name="download" size={14} /></a></li>
-          <li><a class="link" href="#kit">Speaker kit and bios<Icon name="right" size={14} /></a></li>
+          <li><a class="link" href={`${base}#kit`}>Speaker kit and bios<Icon name="right" size={14} /></a></li>
         </ul>
       </div>
     </div>
+
+    <nav class="ct__pages" aria-label="More pages">
+      <p class="meta">More</p>
+      <ul>
+        {
+          site.pages.map((p) => (
+            <li>
+              <a href={p.href}>{p.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
 
     <footer class="ct__foot" id="foot">
       <p><Flags /><span>© {year} {site.name}</span></p>
@@ -192,6 +207,39 @@ const year = new Date().getFullYear();
     border-top: 1px solid var(--line);
     font-size: 0.8125rem;
     color: var(--ink-3);
+  }
+  /* The focused pages, as one quiet row above the footer. */
+  .ct__pages {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 24px;
+    margin-top: clamp(28px, 4vw, 48px);
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .ct__pages .meta {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-3);
+  }
+  .ct__pages ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+  }
+  .ct__pages a {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    text-decoration: underline;
+    text-decoration-color: var(--line-2);
+    text-underline-offset: 4px;
+    transition: color 0.2s, text-decoration-color 0.2s;
+  }
+  .ct__pages a:hover {
+    color: var(--ink);
+    text-decoration-color: currentColor;
   }
   .ct__foot p:first-child {
     display: inline-flex;

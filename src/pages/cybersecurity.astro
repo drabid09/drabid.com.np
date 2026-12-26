@@ -1,0 +1,204 @@
+---
+/**
+ * /cybersecurity/ : cyber security awareness sessions, GRC, and where security meets AI.
+ * Every sentence here restates a fact from src/data/site.ts. Change the fact there, then change it here.
+ * Sessions and talks can be booked. Certification, audits and consulting are not offered on this site.
+ */
+import Landing from '../components/Landing.astro';
+import { teaching } from '../data/site';
+
+const photo = teaching.photos.find((p) => p.src.includes('kist-lecture'));
+
+const page = {
+  path: '/cybersecurity/',
+  title: 'Cybersecurity awareness training in Nepal | Drabid Subedi',
+  description:
+    'Cyber security awareness training in Nepal for teams and colleges, plus GRC talks and guest lectures, after five years serving Fortune 500 clients.',
+  hue: 'green' as const,
+  eyebrow: 'Cybersecurity and GRC',
+  h1: 'Five years in security assurance. Now I teach {green|cybersecurity awareness and GRC}.',
+  lede: 'I run {green|cyber security awareness training in Nepal} for teams, colleges and anyone handling data, in English or Nepali. The five years were at SecurityPal AI, answering the questions companies ask before they trust a vendor with their data. Today I also teach the {blue|safe use of AI at work}.',
+  proof: [
+    { value: '~5', label: 'years in security assurance at SecurityPal AI, 2021 to 2026' },
+    { value: '~50', label: 'security and GRC professionals led' },
+    { value: '30+', label: 'Fortune 500 clients supported' },
+    { value: '11', label: 'security and privacy frameworks worked with' },
+  ],
+  sections: [
+    {
+      id: 'awareness-sessions',
+      title: 'Cyber security awareness sessions for teams and colleges',
+      paras: [
+        'These sessions are {green|cybersecurity training for employees}, students and anyone handling data. They cover cyber security awareness for everyday work, how vendor risk and compliance reviews work, and careers in security and GRC.',
+        'For colleges I give a {green|cybersecurity guest lecture}. At KIST College I spoke to BIT students on Cybersecurity in Nepal, and I was a speaker at OWASP Kathmandu Meetup 0x07. Here are sessions and talks I have delivered.',
+      ],
+      cards: [
+        {
+          title: 'Cybersecurity Starts With You',
+          meta: 'Talk',
+          text: 'From eSewa and Khalti to OTP scams: {green|everyday habits} that keep you safe.',
+        },
+        {
+          title: "Cybersecurity in Today's World",
+          meta: 'Talk',
+          text: 'Protecting the digital future, and what a {green|career in security} looks like.',
+        },
+        {
+          title: 'Cybersecurity in Nepal',
+          meta: 'KIST College · 18 Jun 2026',
+          text: 'A guest lecture on opportunities, career pathways and industry insights for {red|BIT students}.',
+          hue: 'red' as const,
+        },
+        {
+          title: 'OWASP Kathmandu Meetup 0x07',
+          meta: 'OWASP Kathmandu · 26 Apr 2025',
+          text: 'Speaker at the chapter meetup run with GRCPN at SecurityPal: talks plus a capture-the-flag challenge, {red|221 participants}.',
+          hue: 'red' as const,
+        },
+      ],
+      link: {
+        label: 'KIST College guest lecture on cybersecurity, on Edusanjal',
+        href: 'https://edusanjal.com/post/kist-college-organize-guest-lecture-on-cybersecurity/',
+      },
+    },
+    {
+      id: 'security-assurance',
+      title: 'Five years in security assurance at SecurityPal AI',
+      paras: [
+        'Before AI training, I spent {green|five years} in enterprise security assurance at SecurityPal AI. I joined in 2021, worked as a Security Research Analyst from February 2022, and led customer operations from November 2022.',
+        'The cybersecurity and GRC delivery team grew to around {green|50 people} and served more than {green|30 Fortune 500 clients}. I managed Fortune 500 client accounts and owned hiring, onboarding and coaching for the team.',
+        'As an analyst, my work was {green|vendor risk and security questionnaires}. This is what it involved.',
+      ],
+      bullets: [
+        'Vendor security assessments: evaluating third-party security posture and compliance readiness.',
+        'Enterprise security questionnaires: answering due diligence and security reviews for enterprise customers.',
+        'RFP and RFI responses: accurate, timely security and compliance information for bids.',
+        'Quality audits of client deliverables: checking them for accuracy, completeness and standards.',
+        'Policy and framework mapping: mapping organisational policies to industry standards.',
+      ],
+    },
+    {
+      id: 'frameworks',
+      title: 'Certifications I hold and frameworks I have worked with',
+      paras: [
+        'I hold {green|CompTIA Security+} (2026) and ISC2 {green|Certified in Cybersecurity} (2023). I also hold an ISO/IEC 42001:2023 Lead Auditor course certificate, in AI management systems, from Mastermind.',
+        'At SecurityPal AI I worked with {green|11 security and privacy frameworks}. As an analyst I mapped policies to industry frameworks. These are the 11:',
+      ],
+      bullets: [
+        'ISO 27001, ISO 27701 and ISO/IEC 42001',
+        'NIST 800-53 and NIST CSF',
+        'FedRAMP and StateRAMP',
+        'PCI DSS and HITRUST',
+        'GDPR and CCPA',
+      ],
+    },
+    {
+      id: 'security-and-ai',
+      title: 'AI governance and the safe use of AI at work',
+      paras: [
+        'Five years in security. Now I help {blue|AI earn trust}. Governance, risk and compliance is still how I think about AI: {green|what can go wrong, who owns it, and how you prove it is under control}.',
+        'The two met in my security work too. At SecurityPal AI I built a central questionnaire knowledge base and AI-assisted automation that cut turnaround time.',
+      ],
+      cards: [
+        {
+          title: 'Guard Your Inputs',
+          meta: '3 hours · laptop workshop',
+          text: 'Safe AI use at work, for anyone using ChatGPT or Gemini. Know {green|what never goes into an AI tool}, and how to work safely with what can. Made for teams that handle confidential data.',
+        },
+        {
+          title: 'AI governance',
+          meta: 'Frameworks I work with',
+          text: 'AI policy and {green|ISO/IEC 42001}, now applied to AI adoption. Alongside it, the NIST AI Risk Management Framework.',
+        },
+        {
+          title: 'Data that trains AI for security',
+          meta: 'SecurityPal AI · Aug 2026 to now',
+          text: 'I write the {green|labelling guidelines} and run quality control for AI training data in the security domain: sampling, double-labelling, disagreement resolution and a reviewer-agreement scorecard.',
+        },
+        {
+          title: 'Research at CARI',
+          meta: 'CARI at NAAMII · AI Researcher',
+          text: 'We study how organisations redesign work once people and AI agents share responsibility for it. {yellow|Governance and auditability} is one area we are looking at.',
+          hue: 'yellow' as const,
+        },
+      ],
+    },
+    {
+      id: 'grcpn',
+      title: 'GRC in Nepal: GRCPN and the community',
+      paras: [
+        'GRC stands for {green|governance, risk and compliance}. In Nepal it has a professional network: GRCPN, the Governance, Risk and Compliance Professional Network. It was launched in Kathmandu in October 2024 by ten SecurityPal professionals, to strengthen GRC practice in Nepal and beyond. I am a founding member and its {green|secretary}.',
+        'GRCPN brings GRC practitioners, researchers and organisations together for knowledge exchange, professional development and collaboration. OWASP Kathmandu Meetup 0x07, where I spoke, was run with GRCPN at SecurityPal.',
+        'I also supported the {green|SecurityPal New Analyst Program}, giving students and young professionals real cybersecurity operations experience. My session there, Managing Up and Ownership, was on communication and ownership habits for new analysts.',
+      ],
+      link: {
+        label: 'GRCPN launch coverage on Techpana',
+        href: 'https://www.techpana.com/2024/148122/grcpn-launch-of-a-new-network-for-governance-risk-and-compliance',
+      },
+    },
+    {
+      id: 'formats',
+      title: 'Formats and language',
+      paras: [
+        'Email me your audience, date and goal. We agree the format and length, and I {green|adapt the session to your sector}.',
+      ],
+      bullets: [
+        'Language: {green|English or Nepali}, or a mix of the two, whichever the room is most comfortable with.',
+        'Place: in person in Kathmandu, or online.',
+        'Length: agreed on request for cybersecurity awareness and GRC sessions, and for talks and guest lectures.',
+        'Guard Your Inputs: three hours, as a laptop workshop.',
+        'Quote: it depends on the format, the group size and how much the session is adapted to your sector.',
+        'Notice: email as early as you can. A new or sector-adapted session needs more lead time than a talk already delivered.',
+      ],
+    },
+  ],
+  faq: [
+    {
+      q: 'What is security awareness training?',
+      a: 'In my sessions it is cyber security awareness for everyday work. One talk, Cybersecurity Starts With You, goes from eSewa and Khalti to OTP scams: {green|everyday habits that keep you safe}.',
+    },
+    {
+      q: 'Do you run cybersecurity training for employees?',
+      a: 'Yes. I run {green|cybersecurity awareness and GRC sessions} for teams, colleges and anyone handling data, in person in Kathmandu or online. The length is agreed on request.',
+    },
+    {
+      q: 'Can you give a cybersecurity guest lecture at our college?',
+      a: 'Yes. I gave the guest lecture Cybersecurity in Nepal to BIT students at {green|KIST College} on 18 June 2026, on opportunities, career pathways and industry insights. Guest lectures on cybersecurity careers can be booked in person or online.',
+    },
+    {
+      q: 'What should you not put into ChatGPT at work?',
+      a: 'Anything confidential, personal or belonging to a client. {green|Guard Your Inputs} is a three-hour workshop on what never goes into an AI tool and how to work safely with what can, built on five years in enterprise security and compliance.',
+    },
+    {
+      q: 'What is GRC?',
+      a: 'GRC stands for {green|governance, risk and compliance}. I worked in it for five years at SecurityPal AI, where the cybersecurity and GRC delivery team grew to around 50 people, and I am secretary and a founding member of GRCPN.',
+    },
+    {
+      q: 'Do you offer ISO 42001 certification or audits?',
+      a: 'No. I hold an ISO/IEC 42001:2023 {green|Lead Auditor course} certificate, in AI management systems, from Mastermind. What you can book is a cybersecurity awareness or GRC session, Guard Your Inputs, or a talk or guest lecture.',
+    },
+    {
+      q: 'Which languages can you deliver in?',
+      a: 'English or Nepali, or a mix of the two, whichever the room is most comfortable with.',
+    },
+  ],
+  service: {
+    name: 'Cybersecurity awareness and GRC sessions in Nepal',
+    type: 'Cybersecurity awareness sessions',
+    audience: 'Teams, colleges and anyone handling data',
+  },
+  subject: 'Session enquiry: cybersecurity',
+  related: [
+    { label: 'AI training', text: 'Hands-on AI workshops for people who do not write code.', href: '/ai-training/' },
+    {
+      label: 'For government, banks and insurers',
+      text: 'AI training for officials and teams, taught without code, in English or Nepali.',
+      href: '/ai-training-government/',
+    },
+    { label: 'Speaking', text: 'Talks, panels, hackathon judging and MC.', href: '/speaking/' },
+    { label: 'My story', text: 'From an AIESEC stage to Fortune 500 security reviews to a training room.', href: '/#story' },
+  ],
+};
+---
+
+<Landing {...page} photo={photo} />

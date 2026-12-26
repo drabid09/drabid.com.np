@@ -12,8 +12,9 @@ import { beyond } from '../data/site';
     <div class="oc__text" data-reveal>
       <p class="eyebrow" data-hue="green">{beyond.label}</p>
       <p class="oc__line display"><em>{beyond.line}</em></p>
+      <p class="oc__note">{beyond.note}</p>
     </div>
-    <ul class="oc__row">
+    <ul class="oc__row" tabindex="0" aria-label="What I do off the clock">
       {
         beyond.items.map((item, i) => (
           <li class="oc__item" data-reveal style={`--i:${i}`}>
@@ -171,6 +172,13 @@ import { beyond } from '../data/site';
     line-height: 1.15;
     color: var(--ink-2);
   }
+  .oc__note {
+    flex: 1 1 100%;
+    max-width: 44em;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-3);
+  }
   .oc__row {
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
@@ -225,13 +233,16 @@ import { beyond } from '../data/site';
       animation-iteration-count: 3;
       animation-delay: calc(var(--i, 0) * 110ms + 1.5s);
     }
-    .oc__item:hover :is(.oc-sun, .oc-string, .oc-bob, .oc-steam, .oc-note, .oc-sway, .oc-ball, .oc-shadow, .oc-ride, .oc-wheel, .oc-speed, .oc-lens, .oc-flash, .oc-jab, .oc-hit) {
-      animation-iteration-count: infinite;
-      animation-delay: 0s;
+    @media (hover: hover) {
+      .oc__item:hover :is(.oc-sun, .oc-string, .oc-bob, .oc-steam, .oc-note, .oc-sway, .oc-ball, .oc-shadow, .oc-ride, .oc-wheel, .oc-speed, .oc-lens, .oc-flash, .oc-jab, .oc-hit) {
+        animation-iteration-count: infinite;
+        animation-delay: 0s;
+      }
     }
     .oc__item.is-in .oc-sun {
       animation-name: oc-sun;
       animation-duration: 2.4s;
+      animation-iteration-count: 1;
     }
     .oc__item.is-in .oc-string {
       animation-name: oc-string;
@@ -484,6 +495,10 @@ import { beyond } from '../data/site';
     }
     .oc__item {
       flex: 0 0 78px;
+    }
+    .motion .oc__row > [data-reveal] {
+      opacity: 1;
+      transform: none;
     }
   }
 </style>

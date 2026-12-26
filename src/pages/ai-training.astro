@@ -1,0 +1,189 @@
+---
+/**
+ * /ai-training/ : the page for someone looking for an AI trainer in Nepal, or AI training for their team.
+ * This file only passes words to the shared template. Every fact here is already in src/data/site.ts;
+ * when a figure changes there, change it here too.
+ */
+import Landing from '../components/Landing.astro';
+import { teaching, work } from '../data/site';
+
+const photo = teaching.photos.find((p) => p.src.includes('naamii-gemini-demo'));
+
+const page = {
+  path: '/ai-training/',
+  title: 'AI trainer in Nepal: AI training for teams | Drabid Subedi',
+  description:
+    'Hands-on AI training in Nepal for employees, officials and students who do not write code. In English or Nepali, in Kathmandu or online. 1,000+ trained.',
+  hue: 'blue' as const,
+  eyebrow: 'AI training',
+  h1: 'AI training in Nepal for people who {blue|do not write code}.',
+  lede: 'I am an {blue|AI trainer in Nepal}, based in Kathmandu. I run hands-on AI training for employees, officials and students {blue|who do not write code}. Sessions are in English or Nepali, in person or online.',
+  proof: [
+    { value: '1,000+', label: 'people trained in AI and security sessions' },
+    { value: '972', label: 'learners in 24 AI Native cohorts, Jul to Dec 2026' },
+    { value: '15', label: 'units in the AI Native course' },
+    { value: '26', label: 'assessed checkpoints in the course' },
+  ],
+  sections: [
+    {
+      id: 'who-it-is-for',
+      title: 'AI training for non-technical professionals',
+      paras: [
+        'This is {blue|AI training for people who do not write code}. Nobody needs to program to start. Participants bring their own work problems, not technical skills.',
+        'Every session is hands-on and {blue|adapted to your sector}. Sessions have been adapted for health, education, insurance, fintech, government and hospitality teams. The method stays the same and the examples change to your work. These are the teams the sessions are for.',
+      ],
+      bullets: [
+        'Banks, insurers and companies: corporate {green|AI training for employees} who do not code. The aim is staff who use AI on real work, and know what must never be pasted into it.',
+        'Government and public bodies: {blue|AI training for government} officials and local government, taught without code, in English or Nepali.',
+        'Colleges and universities: a hands-on {yellow|AI literacy workshop} for students, or a guest lecture on AI or cybersecurity.',
+        'Development projects and NGOs: {blue|AI capacity building} for the people a project serves, adapted to their sector.',
+      ],
+      link: { label: 'AI training for government, banks and insurers', href: '/ai-training-government/' },
+    },
+    {
+      id: 'workshops',
+      title: 'AI workshops you can book in Kathmandu',
+      paras: [
+        'You can book any of these three as an {blue|AI workshop in Kathmandu}. All of them are hands-on. Together they cover {blue|generative AI at work}, from AI workers built in Gemini to what not to put into ChatGPT, and why. The lengths come from sessions already delivered.',
+      ],
+      cards: [
+        {
+          title: 'AI Nativity: a full-day AI workshop for non-technical teams',
+          meta: 'Full day · In person',
+          text: 'For professional teams who do not write code. Find the right problem, specify it, hand it to {blue|AI workers built in Gemini}, and check the result.',
+          hue: 'blue' as const,
+        },
+        {
+          title: 'Context engineering workshop',
+          meta: '90 minutes · In person or online',
+          text: 'For colleges and teams starting with AI. Give AI the {blue|facts, rules and examples} it needs, so the draft it gives back is close to usable.',
+          hue: 'blue' as const,
+        },
+        {
+          title: 'Guard Your Inputs: safe AI use at work',
+          meta: '3 hours · Laptop workshop',
+          text: 'For anyone using ChatGPT or Gemini at work. Know {green|what never goes into an AI tool}, and how to work safely with what can.',
+          hue: 'green' as const,
+        },
+      ],
+      link: { label: 'See every session, including talks and security', href: '/#book' },
+    },
+    {
+      id: 'how-i-teach',
+      title: 'How I teach AI to non-coders',
+      paras: [
+        "In the AI Native course, the learner who {blue|catches the AI's mistake} scores higher than the one who hands in a clean answer. Some checkpoints are built so the AI gets it wrong.",
+        'Nobody needs to write code. What gets assessed is {blue|judgement}: giving AI the right context, handing work over, and checking what comes back.',
+        'My rule is {blue|problem first, name it after}. Learners run into the problem before they are given the word for it. Each unit runs in five steps: experience, discover, name, apply, generalise.',
+        'Every session is hands-on, and everyone should leave with something they can do on Monday.',
+      ],
+    },
+    {
+      id: 'what-it-covers',
+      title: 'What the AI literacy training covers',
+      paras: [
+        '{blue|AI Native} is the AI literacy course I design and teach at NAAMII. It is three courses for people who do not write code, each assessed: context engineering, agentic AI and responsible AI. In all, 15 units and {blue|26 assessed checkpoints}.',
+        'The course is {blue|designed for Nepal}. No-code comes before code. It favours free tools, because bandwidth, hardware and budgets are real constraints. Local language is part of the course, with prompting in Nepali.',
+      ],
+      cards: [
+        {
+          title: 'Context engineering',
+          text: 'Giving AI the facts, rules and examples it needs.',
+        },
+        {
+          title: 'Agentic AI',
+          text: 'Handing work to AI agents, and {blue|owning the result}.',
+        },
+        {
+          title: 'Responsible AI',
+          text: 'Catching {blue|hallucination and bias}, and knowing what not to share.',
+        },
+      ],
+    },
+    {
+      id: 'who-i-have-trained',
+      title: 'Who I have trained so far',
+      paras: [
+        'I have trained {blue|more than 1,000 people} in AI and security sessions. Most of them came through AI Native, the course I lead at NAAMII: {blue|972 learners} in 24 cohorts between July and December 2026, in person and online. Ministry officials and secretaries, insurance leadership, health students, municipality fellows and college cohorts.',
+        'These are some of the places I have trained and spoken at.',
+      ],
+      bullets: [
+        '{blue|Government}: officials and secretaries of the Ministry of Industry, Commerce and Supplies, and local government representatives of Konjyosom Rural Municipality.',
+        '{green|Insurance}: the leadership and management teams of SuryaJyoti Life Insurance.',
+        '{red|Health}: Manmohan Memorial Institute of Health Sciences.',
+        "{yellow|Colleges}: AI Native cohorts at St. Xavier's College and Khwopa College of Engineering, a context engineering session at Namuna College of Fashion Technology, and an AI Native workshop at Kathmandu Model College.",
+      ],
+    },
+    {
+      id: 'formats',
+      title: 'Online AI training, or in person in Kathmandu',
+      paras: [
+        'Sessions run {blue|in person in Kathmandu, or online}. The hands-on workshops work better in person, with a laptop for each participant.',
+        'I teach in {blue|English or Nepali}, or a mix of the two, whichever the room is most comfortable with.',
+        'Want the {blue|full AI Native course} for your institution? Cohorts under the EU-funded UDAAN project blend about six hours of self-paced learning with a three-hour hands-on workshop, and are booked through NAAMII.',
+      ],
+      link: work.cohort.link,
+    },
+  ],
+  faq: [
+    {
+      q: 'Where can I find AI training in Nepal?',
+      a: 'I run AI training in {blue|Kathmandu, Nepal}, in person or online, for employees, officials and students who do not write code. Email me your audience, date and goal to ask about a session.',
+    },
+    {
+      q: 'Can a non-technical person learn AI?',
+      a: 'Yes. Every AI session here is built for {blue|people who do not write code}, and participants bring their own work problems, not technical skills.',
+    },
+    {
+      q: 'How do you train employees in AI?',
+      a: 'Every session is hands-on and adapted to your sector. The aim is staff who use AI on real work, check what comes back, and know what must never be pasted into it.',
+    },
+    {
+      q: 'Which AI workshop suits a team that does not code?',
+      a: 'AI Nativity is a {blue|full-day, in-person AI workshop} for professional teams who do not write code. For teams starting with AI, the context engineering workshop runs for 90 minutes, in person or online.',
+    },
+    {
+      q: 'How much does AI training cost?',
+      a: 'It depends on the format, the group size and how much the session is adapted to your sector. Email the audience, date and goal to get a quote.',
+    },
+    {
+      q: 'Can the session be in Nepali?',
+      a: 'Yes. Sessions run in {blue|English or Nepali}, or a mix of the two, whichever the room is most comfortable with.',
+    },
+    {
+      q: 'Is the training online or in person?',
+      a: 'Both: in person in Kathmandu, or online. The hands-on workshops work better in person, with a laptop for each participant.',
+    },
+  ],
+  service: {
+    name: 'AI training for teams in Nepal',
+    type: 'AI training',
+    audience: 'Employees, officials and students who do not write code',
+  },
+  subject: 'Session enquiry: AI training',
+  related: [
+    {
+      label: 'For government, banks and insurers',
+      text: 'AI training for officials, and for teams that handle confidential data.',
+      href: '/ai-training-government/',
+    },
+    {
+      label: 'Speaking',
+      text: 'Talks, guest lectures and panels on AI at work, responsible AI and cybersecurity careers.',
+      href: '/speaking/',
+    },
+    {
+      label: 'Cybersecurity and GRC',
+      text: 'Five years in enterprise security assurance, and sessions on cybersecurity awareness and GRC.',
+      href: '/cybersecurity/',
+    },
+    {
+      label: 'My story',
+      text: 'From an AIESEC stage, to Fortune 500 security reviews, to the training room.',
+      href: '/#story',
+    },
+  ],
+};
+---
+
+<Landing {...page} photo={photo} />

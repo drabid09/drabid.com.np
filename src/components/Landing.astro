@@ -1,0 +1,634 @@
+---
+/**
+ * The template for a focused page (AI training, government and banks, speaking, cybersecurity).
+ * Each page answers one kind of visitor in full: what is offered, the evidence, the questions, and how to ask.
+ * A page file in src/pages passes its words in; nothing here is specific to one page.
+ * Copy may mark a phrase as {blue|like this} to colour it (see src/lib/rich.ts).
+ * Rule, as everywhere on the site: every sentence must be true and already on the home page or confirmed by Drabid.
+ */
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import Contact from './Contact.astro';
+import { site, work } from '../data/site';
+import type { Hue, Photo as PhotoData } from '../data/site';
+import { rich, plain } from '../lib/rich';
+
+export interface LandingCard {
+  title: string;
+  text: string;
+  /** A short line under the title, e.g. '3 hours · laptop workshop'. */
+  meta?: string;
+  hue?: Hue;
+}
+export interface LandingSection {
+  /** Used for the in-page link; lower case, hyphens. */
+  id: string;
+  /** The heading: say it in the words a visitor would search. */
+  title: string;
+  paras?: string[];
+  bullets?: string[];
+  cards?: LandingCard[];
+  /** A link at the foot of the section. */
+  link?: { label: string; href: string };
+}
+interface Props {
+  /** The page's path, with slashes: '/ai-training/'. */
+  path: string;
+  /** The browser tab and search result, under 60 characters. */
+  title: string;
+  /** The line under the search result, under 155 characters. */
+  description: string;
+  hue: Hue;
+  /** The short label above the heading, and the page's name in the breadcrumb. */
+  eyebrow: string;
+  h1: string;
+  lede: string;
+  proof: { value: string; label: string }[];
+  photo?: PhotoData;
+  sections: LandingSection[];
+  faq: { q: string; a: string }[];
+  /** What this page offers, for search data: e.g. 'AI training for teams in Nepal'. */
+  service: { name: string; type: string; audience: string };
+  /** The subject line of the enquiry email this page opens. */
+  subject: string;
+  related: { label: string; text: string; href: string }[];
+}
+
+const { path, title, description, hue, eyebrow, h1, lede, proof, photo, sections, faq, service, subject, related } = Astro.props;
+const url = new URL(path, site.url).href;
+const enquiry = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(work.enquiry.prompts.join('\n\n') + '\n')}`;
+
+const schema = [
+  {
+    '@type': 'WebPage',
+    '@id': `${url}#page`,
+    url,
+    name: title,
+    description,
+    isPartOf: { '@id': `${site.url}/#website` },
+    about: { '@id': `${site.url}/#person` },
+    dateModified: site.modified,
+    breadcrumb: { '@id': `${url}#crumbs` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${url}#crumbs`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: site.name, item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: eyebrow, item: url },
+    ],
+  },
+  {
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: service.name,
+    serviceType: service.type,
+    description,
+    provider: { '@id': `${site.url}/#person` },
+    areaServed: { '@type': 'Country', name: 'Nepal' },
+    audience: { '@type': 'Audience', audienceType: service.audience },
+    availableLanguage: ['English', 'Nepali'],
+    url,
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: plain(f.a) },
+    })),
+  },
+];
+---
+
+<Base title={title} description={description} navBase="/" schema={schema}>
+  <article class="lp" data-hue={hue}>
+    <header class="lp__hero">
+      <div class="lp__glow" aria-hidden="true"></div>
+      <div class="wrap lp__hero-in">
+        <div class="lp__lead">
+          <nav class="lp__crumbs meta" aria-label="Breadcrumb">
+            <a href="/">{site.name}</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{eyebrow}</span>
+          </nav>
+          <h1 class="lp__h1 display" set:html={rich(h1)} />
+          <p class="lede lp__lede" set:html={rich(lede)} />
+          <div class="lp__cta">
+            <a class="btn" href={enquiry}>{site.bookLabel}<span class="btn__dot"><Icon name="right" /></span></a>
+            <a class="link" href="/#book">See every session<Icon name="right" size={14} /></a>
+          </div>
+        </div>
+        {
+          photo && (
+            <figure class="lp__photo">
+              <div class="plate">
+                <Photo photo={photo} sizes="(max-width: 900px) 100vw, 520px" eager />
+              </div>
+              {photo.caption && <figcaption class="meta">{photo.caption}</figcaption>}
+            </figure>
+          )
+        }
+      </div>
+      <div class="wrap">
+        <dl class="lp__proof">
+          {
+            proof.map((p) => (
+              <div>
+                <dt>{p.label}</dt>
+                <dd class="display">{p.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap lp__body">
+      <nav class="lp__toc" aria-label="On this page">
+        <p class="meta">On this page</p>
+        <ol>
+          {
+            sections.map((s) => (
+              <li>
+                <a href={`#${s.id}`}>{s.title}</a>
+              </li>
+            ))
+          }
+          <li><a href="#questions">Questions people ask</a></li>
+          <li><a href="#ask">How to book</a></li>
+        </ol>
+      </nav>
+
+      <div class="lp__main">
+        {
+          sections.map((s) => (
+            <section class="lp__sec" id={s.id}>
+              <h2 class="display lp__h2">{s.title}</h2>
+              {s.paras && (
+                <div class="lp__text">
+                  {s.paras.map((p) => (
+                    <p set:html={rich(p)} />
+                  ))}
+                </div>
+              )}
+              {s.bullets && (
+                <ul class="lp__bullets">
+                  {s.bullets.map((b) => (
+                    <li set:html={rich(b)} />
+                  ))}
+                </ul>
+              )}
+              {s.cards && (
+                <ul class="lp__cards">
+                  {s.cards.map((c) => (
+                    <li class="lp__card" data-hue={c.hue ?? hue}>
+                      <h3 class="display">{c.title}</h3>
+                      {c.meta && <p class="meta lp__card-meta">{c.meta}</p>}
+                      <p set:html={rich(c.text)} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {s.link &&
+                (/^https?:/.test(s.link.href) ? (
+                  <p>
+                    <a class="link" href={s.link.href} target="_blank" rel="noopener noreferrer">
+                      {s.link.label}
+                      <Icon name="up-right" size={14} />
+                    </a>
+                  </p>
+                ) : (
+                  <p>
+                    <a class="link" href={s.link.href}>
+                      {s.link.label}
+                      <Icon name="right" size={14} />
+                    </a>
+                  </p>
+                ))}
+            </section>
+          ))
+        }
+
+        <section class="lp__sec" id="questions">
+          <h2 class="display lp__h2">Questions people ask</h2>
+          <dl class="lp__faq">
+            {
+              faq.map((f) => (
+                <div>
+                  <dt>{f.q}</dt>
+                  <dd set:html={rich(f.a)} />
+                </div>
+              ))
+            }
+          </dl>
+        </section>
+
+        <section class="lp__ask" id="ask">
+          <div>
+            <p class="eyebrow">{work.stepsTitle}</p>
+            <h2 class="display lp__h2">Ask about a session.</h2>
+            <ol class="lp__steps">
+              {
+                work.steps.map((st, i) => (
+                  <li>
+                    <span class="display" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    {st}
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+          <div class="lp__ask-go">
+            <a class="btn lp__ask-btn" href={enquiry}>{site.bookLabel}<span class="btn__dot"><Icon name="right" /></span></a>
+            <a class="lp__mail" href={`mailto:${site.email}`}>{site.email}</a>
+          </div>
+        </section>
+
+        <nav class="lp__more" aria-label="More pages">
+          <p class="meta">Keep reading</p>
+          <ul>
+            {
+              related.map((r) => (
+                <li>
+                  <a href={r.href}>
+                    <strong class="display">{r.label}</strong>
+                    <span>{r.text}</span>
+                    <Icon name="right" size={14} />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </article>
+  <Contact base="/" />
+</Base>
+
+<style is:global>
+  .lp__hero {
+    position: relative;
+    padding-top: calc(var(--nav-h) + clamp(28px, 4vw, 56px));
+    overflow: clip;
+  }
+  .lp__glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(60% 70% at 88% 18%, var(--hue-edge), transparent 70%),
+      radial-gradient(46% 60% at 0% 0%, var(--yellow-bg), transparent 70%);
+    opacity: 0.6;
+  }
+  :root[data-theme='dark'] .lp__glow {
+    opacity: 0.35;
+  }
+  .lp__hero-in {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(28px, 5vw, 80px);
+    align-items: end;
+  }
+  .lp__lead {
+    display: grid;
+    gap: clamp(16px, 2vw, 26px);
+  }
+  .lp__crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-3);
+  }
+  .lp__crumbs a {
+    color: var(--hue-t);
+  }
+  .lp__h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .lp__lede {
+    max-width: 38em;
+  }
+  .lp__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+  }
+  .lp__photo {
+    display: grid;
+    gap: 10px;
+  }
+  .lp__photo .plate {
+    --plate-r: var(--r-lg);
+    aspect-ratio: 4 / 3;
+    box-shadow: var(--shadow-2);
+  }
+  .lp__proof {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 clamp(18px, 3vw, 48px);
+    margin-top: clamp(32px, 4.4vw, 60px);
+    border-top: 1px solid var(--ink);
+  }
+  .lp__proof div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4px;
+    padding-top: 16px;
+  }
+  .lp__proof dd {
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    line-height: 1;
+    color: var(--hue-t);
+  }
+  .lp__proof dt {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--ink-3);
+  }
+
+  /* The page: a short contents list on the left that stays in view, the reading column on the right. */
+  .lp__body {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: clamp(28px, 5vw, 80px);
+    align-items: start;
+    padding-block: clamp(48px, 6vw, 96px);
+  }
+  .lp__toc {
+    position: sticky;
+    top: calc(var(--nav-h) + 24px);
+    display: grid;
+    gap: 12px;
+  }
+  .lp__toc .meta,
+  .lp__more .meta {
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-3);
+  }
+  .lp__toc ol {
+    display: grid;
+    border-top: 1px solid var(--line);
+  }
+  .lp__toc a {
+    display: block;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.35;
+    text-decoration: none;
+    color: var(--ink-2);
+    transition: color 0.2s, padding-left 0.4s var(--ease-out);
+  }
+  @media (hover: hover) {
+    .lp__toc a:hover {
+      padding-left: 8px;
+      color: var(--hue-t);
+    }
+  }
+  .lp__main {
+    display: grid;
+    gap: clamp(44px, 5.4vw, 80px);
+    min-width: 0;
+  }
+  .lp__sec {
+    display: grid;
+    gap: clamp(16px, 2vw, 24px);
+    scroll-margin-top: calc(var(--nav-h) + 24px);
+  }
+  .lp__h2 {
+    font-size: clamp(1.875rem, 3.4vw, 2.875rem);
+    line-height: 1.04;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+    max-width: 20em;
+  }
+  .lp__text {
+    display: grid;
+    gap: 1em;
+    max-width: 42em;
+    font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
+    line-height: 1.62;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .lp__bullets {
+    display: grid;
+    gap: 10px;
+    max-width: 42em;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .lp__bullets li {
+    position: relative;
+    padding-left: 22px;
+    text-wrap: pretty;
+  }
+  .lp__bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--hue);
+  }
+  .lp__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: clamp(10px, 1.4vw, 18px);
+  }
+  .lp__card {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    padding: clamp(18px, 2vw, 24px);
+    border-radius: var(--r-md);
+    background: linear-gradient(to bottom, var(--hue-bg), var(--card) 120px);
+    box-shadow: inset 0 0 0 1px var(--line), var(--shadow-1);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .lp__card h3 {
+    font-size: clamp(1.375rem, 1.9vw, 1.625rem);
+    line-height: 1.1;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .lp__card-meta {
+    color: var(--hue-t);
+    letter-spacing: 0.04em;
+  }
+
+  /* Questions, answered in the open. */
+  .lp__faq {
+    display: grid;
+    max-width: 46em;
+    border-top: 1px solid var(--ink);
+  }
+  .lp__faq div {
+    display: grid;
+    gap: 6px;
+    padding-block: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .lp__faq dt {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .lp__faq dd {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  /* How to ask, on the ink card used on the home page. */
+  .lp__ask {
+    --ink: #f6f5fb;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: clamp(20px, 4vw, 56px);
+    align-items: end;
+    padding: clamp(24px, 3.4vw, 48px);
+    border-radius: var(--r-lg);
+    background: #17162b;
+    color: #f6f5fb;
+    box-shadow: var(--shadow-2);
+    overflow: hidden;
+    isolation: isolate;
+    scroll-margin-top: calc(var(--nav-h) + 24px);
+  }
+  .lp__ask::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: -20%;
+    top: -60%;
+    width: 70%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(83, 87, 217, 0.55), transparent);
+    filter: blur(20px);
+  }
+  .lp__ask > div:first-child {
+    display: grid;
+    gap: 16px;
+  }
+  .lp__ask .eyebrow {
+    --hue: #f2b13a;
+    color: #d0cee2;
+  }
+  .lp__steps {
+    display: grid;
+    gap: 10px;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .lp__steps li {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 10px;
+    align-items: baseline;
+  }
+  .lp__steps .display {
+    font-size: 1.75rem;
+    font-style: italic;
+    color: #b3b5ff;
+  }
+  .lp__ask-go {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+  }
+  .lp__ask-btn {
+    --btn-bg: #f6f5fb;
+    --btn-fg: #17162b;
+  }
+  .lp__mail {
+    font-size: 0.875rem;
+    color: #b2b0c8;
+  }
+
+  /* The other pages. */
+  .lp__more {
+    display: grid;
+    gap: 12px;
+  }
+  .lp__more ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: clamp(10px, 1.4vw, 18px);
+  }
+  .lp__more a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    align-items: start;
+    height: 100%;
+    padding: 18px;
+    border-radius: var(--r-md);
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px var(--line);
+    text-decoration: none;
+    transition: box-shadow 0.3s, transform 0.4s var(--ease-out);
+  }
+  .lp__more strong {
+    font-size: 1.375rem;
+    font-weight: 400;
+    line-height: 1.1;
+  }
+  .lp__more span {
+    grid-column: 1;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--ink-3);
+  }
+  .lp__more svg {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 4px;
+    color: var(--ink-4);
+  }
+  @media (hover: hover) {
+    .lp__more a:hover {
+      box-shadow: inset 0 0 0 1px var(--hue-edge), var(--shadow-1);
+      transform: translate3d(0, -3px, 0);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .lp__hero-in,
+    .lp__body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lp__toc {
+      position: static;
+    }
+    .lp__proof {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 8px;
+    }
+    .lp__ask {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

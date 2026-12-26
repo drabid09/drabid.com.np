@@ -1,0 +1,87 @@
+---
+/**
+ * Said in the room: a few lines Drabid uses in sessions and on slides, set large.
+ * Each takes the colour of the kind of work it comes from.
+ */
+import { lines } from '../data/site';
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="said" id="lines" aria-label={lines.label}>
+  <div class="wrap">
+    <div class="said__head" data-reveal>
+      <p class="eyebrow" data-hue="red">{lines.label}</p>
+      <p class="said__note">{lines.note}</p>
+    </div>
+    <ol class="said__list">
+      {
+        lines.items.map((l, i) => (
+          <li data-hue={l.hue} data-reveal style={`--i:${i}`}>
+            <span class="said__n meta" aria-hidden="true">
+              {pad(i + 1)}
+            </span>
+            <p class="said__line display">{l.text}</p>
+            <span class="said__from meta">{l.from}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style is:global>
+  .said {
+    padding-block: clamp(40px, 5vw, 72px);
+    border-block: 1px solid var(--line);
+  }
+  .said__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-bottom: clamp(18px, 2.4vw, 30px);
+  }
+  .said__note {
+    font-size: 0.9375rem;
+    color: var(--ink-3);
+  }
+  .said__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 clamp(18px, 2.6vw, 40px);
+  }
+  .said__list li {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    padding-top: 16px;
+    border-top: 3px solid var(--hue);
+  }
+  .said__n {
+    color: var(--hue-t);
+  }
+  .said__line {
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    font-style: italic;
+    line-height: 1.02;
+    letter-spacing: -0.012em;
+    color: var(--hue-t);
+    text-wrap: balance;
+  }
+  .said__from {
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+  }
+  @media (max-width: 900px) {
+    .said__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 26px;
+    }
+  }
+  @media (max-width: 480px) {
+    .said__line {
+      font-size: 1.625rem;
+    }
+  }
+</style>

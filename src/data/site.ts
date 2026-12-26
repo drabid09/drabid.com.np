@@ -47,9 +47,16 @@ function ph(name: string, width: number, height: number, alt: string, caption?: 
 export const site = {
   name: 'Drabid Subedi',
   url: 'https://drabid.com.np',
-  title: 'Drabid Subedi · AI education, adoption and security',
+  /** The date of the last change to the page, for search engines. Keep it in step with `now.updated` below. */
+  modified: '2026-12-26',
+  /** The browser tab and the search result. Keep it under 60 characters, with the role and the place. */
+  title: 'Drabid Subedi | AI Trainer & Speaker in Kathmandu, Nepal',
+  /** The line under the search result. Keep it under 155 characters. */
   description:
-    'Drabid Subedi teaches people to work with AI and helps institutions trust it. AI education and adoption specialist at NAAMII, AI researcher at CARI, former cybersecurity and GRC lead at SecurityPal AI, and secretary and founding member of GRCPN. Based in Kathmandu.',
+    'AI trainer and speaker in Kathmandu, Nepal. Hands-on AI workshops for people who do not write code, in English or Nepali. 1,000+ trained.',
+  /** A fuller description, for search data and AI assistants. */
+  about:
+    'Drabid Subedi teaches people to work with AI and helps institutions trust it. AI education and adoption specialist at NAAMII, AI researcher at CARI, former cybersecurity and GRC lead at SecurityPal AI, and secretary and founding member of GRCPN. Based in Kathmandu, Nepal.',
   location: 'Kathmandu, Nepal',
   email: 'drabid09@gmail.com',
   linkedin: 'https://www.linkedin.com/in/drabid-subedi-77913b1b2',
@@ -58,25 +65,45 @@ export const site = {
   portrait: ph('hero-set', 1440, 1080, "Drabid Subedi smiling at a judge's desk on a studio set, pen in hand."),
   /** The one label every booking button uses. */
   bookLabel: 'Book a session',
+  /** The focused pages, linked from the foot of every page. Each lives in src/pages. */
+  pages: [
+    { label: 'AI training', href: '/ai-training/' },
+    { label: 'For government, banks and insurers', href: '/ai-training-government/' },
+    { label: 'Speaking', href: '/speaking/' },
+    { label: 'Cybersecurity and GRC', href: '/cybersecurity/' },
+    { label: 'Speaker one-sheet', href: '/kit/' },
+  ],
 };
 
 export const nav = [
-  { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
+  { label: 'Story', href: '#story' },
   { label: 'Expertise', href: '#expertise' },
   { label: 'Speaking', href: '#speaking' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export const hero = {
-  eyebrow: 'Kathmandu, Nepal',
+  eyebrow: 'AI trainer, speaker and researcher · Kathmandu, Nepal',
   /** The headline is two lines. `accent` is the closing phrase of line two, set in italic. */
   headline: { first: 'I teach people to work with AI,', second: 'and institutions to', accent: 'trust it.' },
-  lede: 'AI education and adoption specialist at NAAMII, and a researcher on how institutions reorganise around AI. Before that, five years in enterprise security and compliance.',
-  secondary: { label: 'See my experience', href: '#experience' },
+  /** Wrap a phrase as {blue|like this} to colour it. */
+  lede: 'I lead {blue|AI Native}, NAAMII\'s {blue|AI training for people who do not write code}: 972 learners in 24 cohorts since July 2026, from ministry secretaries to college students, in English or Nepali. Before that, five years in {green|cybersecurity and compliance}, serving Fortune 500 clients.',
+  /** Every side of the work, as small links under the opening lines. */
+  sidesLabel: 'Many rooms, one person',
+  sides: [
+    { label: 'AI trainer', href: '#expertise', hue: 'blue' },
+    { label: 'AI researcher', href: '#research', hue: 'yellow' },
+    { label: 'Security and GRC', href: '#security', hue: 'green' },
+    { label: 'Speaker', href: '#speaking', hue: 'red' },
+    { label: 'Storyteller', href: '#watch', hue: 'red' },
+    { label: 'Host and MC', href: '#also', hue: 'red' },
+    { label: 'Hackathon judge', href: '#also', hue: 'yellow' },
+    { label: 'Community builder', href: '#also', hue: 'green' },
+  ] as { label: string; href: string; hue: Hue }[],
+  secondary: { label: 'Read my story', href: '#story' },
   stats: [
     { value: '1,000+', label: 'people trained in AI and security sessions', hue: 'blue' },
-    { value: '24', label: 'AI Native cohorts, Jul to Dec 2026', hue: 'red' },
+    { value: '24', label: 'cohorts of AI Native, the course I lead, Jul to Dec 2026', hue: 'red' },
     { value: '~50', label: 'security and GRC professionals led', hue: 'green' },
     { value: '30+', label: 'Fortune 500 clients supported', hue: 'yellow' },
   ] as { value: string; label: string; hue: Hue }[],
@@ -115,7 +142,7 @@ export const hero = {
 
 /** Organisations shown in the moving strip under the hero. Names only, no logos. */
 export const workedWith = {
-  label: 'Trained, worked with and spoken at',
+  label: 'Where I have trained, worked and spoken',
   names: [
     'NAAMII',
     'EU UDAAN',
@@ -141,20 +168,137 @@ export const workedWith = {
   ],
 };
 
-/** The letter. <strong> marks the phrases that stay dark while the rest recedes. */
-export const letter = {
-  label: 'A note from me',
-  greeting: "Hello, I'm Drabid.",
-  paragraphs: [
-    'For five years my job was <strong>turning complicated security and compliance work into something people could act on.</strong> At SecurityPal AI I grew a delivery team to around 50 people, answering the questions enterprises ask before they trust a vendor with their data.',
-    'Then AI reached the workplace faster than most people could learn to use it well, or safely. <strong>Now I do the same work with AI.</strong>',
-    'I teach professionals who do not write code. I research how institutions reorganise around AI. And I design data-quality processes for AI in security. Before any of this I hosted events and ran marketing with AIESEC in Nepal, which is where I learned to hold a room.',
+/**
+ * The story: the spine of the page. An opening, then one chapter per room, oldest first. It covers working life and
+ * life outside work; school years and family are left out on purpose.
+ * Each chapter names the roles (by id, from `experience.roles` below) whose details sit under it.
+ * Wrap a phrase as {blue|like this} (or red, green, yellow) to colour it. Keep that for the few words that matter.
+ * Rule: every sentence here must be true and already on the public record or confirmed by Drabid.
+ */
+export interface Chapter {
+  /** Short unique name, used for in-page links. */
+  id: string;
+  hue: Hue;
+  when: string;
+  where: string;
+  title: string;
+  text: string[];
+  /** One line carried forward from the chapter, in Drabid's own words. */
+  lesson?: string;
+  /** The label above that line. Defaults to 'What I took from it'. */
+  lessonLabel?: string;
+  stats?: { value: string; label: string }[];
+  /** Ids of roles from `experience.roles`. */
+  roles: string[];
+  link?: { label: string; href: string; yt?: string };
+  /** Shows the credentials list inside this chapter. */
+  credentials?: boolean;
+  photo?: Photo;
+}
+
+export const story = {
+  label: 'My story',
+  headline: { first: 'My story,', accent: 'one room at a time.' },
+  greeting: "Namaste, I'm Drabid.",
+  intro: [
+    'A job title would not tell you much. The rooms do: every one I have worked in taught me what I needed for the next.',
+    'It runs from an AIESEC stage in Patan, to the {green|security reviews} of Fortune 500 companies, to a {blue|training room} full of people learning to work with AI. And when I am not in one of those rooms, I am usually on a motorbike or a mountain trail.',
   ],
-  /** The closing line, set large. */
-  closing: 'Technology only works when people understand it and can trust it.',
+  /** PHOTO SLOT: the portrait beside the opening. Keep it 4:5. */
+  portrait: ph('about-portrait', 1440, 1800, 'Drabid Subedi smiling in a grey coat and tie at a SecurityPal event.', 'At a SecurityPal event') as Photo,
+  chapters: [
+    {
+      id: 'aiesec',
+      hue: 'red',
+      when: '2019 to 2022',
+      where: 'AIESEC in Patan',
+      title: 'First, I learned to {red|hold a room}.',
+      text: [
+        'In 2019 I joined AIESEC in Patan as a general member. Three years later I left having {red|built and led its marketing department}. In between I hosted events, brought more than 30 schools and colleges on board as partners, and worked on a youth event whose social reach passed {red|300,000 people}.',
+        'Alongside it I worked as a quality analyst at Yarsa Labs and as a digital marketing specialist at Aja Dynasty.',
+      ],
+      lesson: 'Three things I still use: leading a team, selling an idea, holding a room.',
+      stats: [
+        { value: '2×', label: 'Best Marketing Team, in both of my terms leading marketing' },
+        { value: '500K+', label: 'people reached during my marketing term' },
+        { value: '30+', label: 'schools and colleges brought on as partners' },
+      ],
+      roles: ['aiesec', 'yarsa', 'aja'],
+    },
+    {
+      id: 'securitypal',
+      hue: 'green',
+      when: '2021 to 2026',
+      where: 'SecurityPal AI',
+      title: 'Then I learned what {green|trust} is made of.',
+      text: [
+        'Before an enterprise trusts a vendor with its data, it asks questions. For five years, answering them was my work. I joined SecurityPal AI in 2021, became a security research analyst, and from late 2022 led customer operations: a {green|cybersecurity and GRC} team that grew to around 50 people and served more than {green|30 Fortune 500 clients}.',
+        'That meant turning complicated security and compliance work into something people could act on. In 2024, with nine colleagues, I co-founded {green|GRCPN}, a professional network for governance, risk and compliance in Nepal. I am still its secretary.',
+      ],
+      lesson: 'Governance, risk and compliance is still how I think about AI: what can go wrong, who owns it, and how you prove it is under control.',
+      stats: [
+        { value: '~50', label: 'security and GRC professionals led' },
+        { value: '30+', label: 'Fortune 500 clients supported' },
+        { value: '11', label: 'security and privacy frameworks worked with' },
+      ],
+      roles: ['securitypal', 'grcpn'],
+      photo: ph('securitypal-mic', 1440, 957, 'Drabid Subedi speaking with a microphone outdoors, wearing a SecurityPal lanyard.', 'SecurityPal', '50% 35%'),
+    },
+    {
+      id: 'stage',
+      hue: 'red',
+      when: '2024 to 2026',
+      where: 'On stage',
+      title: 'Along the way, I kept going back to {red|the stage}.',
+      text: [
+        'In 2024 I was not sure I had a story worth telling. {red|I told it anyway}: first to colleagues at SecurityPal, then on stage at The Storyyellers.',
+        "After that, more stages followed. I {red|judged hackathons} at St. Xavier's College and Himalaya College of Engineering, spoke at OWASP Kathmandu, moderated a panel on digital leadership in Butwal, and was {red|MC} of the Islington Strategic Sprint. In the same years I completed an MBA in Cybersecurity, with distinction.",
+      ],
+      roles: ['islington'],
+      link: { label: 'Watch the story · 19 min', href: 'https://www.youtube.com/watch?v=rt6VWgVVdMs', yt: 'rt6VWgVVdMs' },
+      credentials: true,
+      photo: ph('overcoming-fear-stage', 1440, 960, 'Drabid Subedi speaking on a dark stage with a headset microphone.', 'Telling Overcoming Fear'),
+    },
+    {
+      id: 'naamii',
+      hue: 'blue',
+      when: '2026',
+      where: 'NAAMII',
+      title: 'Then AI arrived faster than people could {blue|learn it}.',
+      text: [
+        "I knew NAAMII from the other side of the table: I had been an industry voice in a focus group for its 2025 study on AI, education and skills in Nepal. In June 2026 I joined {blue|NAAMII}, the research institute behind Nepal's annual AI school, to teach people to use AI well, and safely.",
+        'I design and teach AI Native, an {blue|AI literacy programme for people who do not write code}, under the EU-funded UDAAN project. Between July and December 2026 it reached {blue|972 learners in 24 cohorts}: ministry secretaries, insurance leaders, local government representatives and college students.',
+      ],
+      lesson: 'Nobody in the room needed code. They needed judgement: what to give AI, what to hand over, and how to check what comes back.',
+      stats: [
+        { value: '1,000+', label: 'people trained in AI and security sessions' },
+        { value: '24', label: 'AI Native cohorts, Jul to Dec 2026' },
+        { value: '3', label: 'AI Native courses designed' },
+      ],
+      roles: ['naamii', 'independent'],
+      photo: ph('udaan-st-xaviers', 1440, 960, 'Drabid Subedi, wearing a khada, shaking hands in front of a UDAAN screen funded by the European Union.', "UDAAN AI Native cohort, St. Xavier's College"),
+    },
+    {
+      id: 'now',
+      hue: 'yellow',
+      when: 'Now',
+      where: 'CARI at NAAMII',
+      title: 'Now I study what happens {yellow|after the training room}.',
+      text: [
+        "Teaching people to use AI is half the work. The other half is what an institution does once they can. At {yellow|CARI}, NAAMII's research group on {yellow|AI adoption}, we study how organisations redesign work as people and AI agents come to share responsibility for it, starting with banking and health.",
+        'I have also gone back to security from the other side. For SecurityPal AI I write the labelling guidelines and run quality control for the data used to train {green|AI for security work}.',
+      ],
+      lesson: 'The limit on what AI is worth to an organisation is no longer the model. It is workflow, data, governance and whether people know how to use it.',
+      lessonLabel: 'Where I start from',
+      roles: ['cari', 'securitypal-contract'],
+    },
+  ] as Chapter[],
+  /** The line the story arrives at, set large. */
+  moral: 'Technology only works when people understand it and can trust it.',
+  /** What comes next, as on Drabid's public NAAMII profile. */
+  nextTitle: 'What comes next',
+  next: 'Next, the two halves meet: research on using AI to make {green|security assessment and compliance} faster and more reliable. In the long run, an {blue|AI and security company} built in Nepal.',
   signoff: 'Drabid',
-  /** PHOTO SLOT: the portrait beside the letter. Keep it 4:5. */
-  photo: ph('about-portrait', 1440, 1800, 'Drabid Subedi smiling in a grey coat and tie at a SecurityPal event.', 'At a SecurityPal event') as Photo | null,
 };
 
 export interface Role {
@@ -195,8 +339,7 @@ export const experience = {
       period: 'Jun 2026 to now',
       text: 'I design and deliver AI literacy and adoption programmes for people who do not write code, under the EU-funded UDAAN project.',
       facts: [
-        '972 learners in 24 AI Native cohorts between July and December 2026',
-        'Trained officials of the Ministry of Industry, Commerce and Supplies, including its secretaries, and local government representatives of Konjyosom Rural Municipality',
+        'Trained officials of the Ministry of Industry, Commerce and Supplies, including secretaries, and local government representatives of Konjyosom Rural Municipality',
         'Led AI Native training for the leadership and management teams of SuryaJyoti Life Insurance',
         'AI Native Instructor for professional cohorts across UDAAN partner organisations in health, education, fintech, government and hospitality',
         'Sessions adapted to each sector while the curriculum stays intact',
@@ -211,8 +354,8 @@ export const experience = {
       org: 'CARI at NAAMII',
       title: 'AI Researcher',
       period: 'Sep 2026 to now',
-      text: 'I am a researcher in the Collective for AI Adoption and the Reorganization of Institutions. We study how organisations redesign work once people and AI agents share responsibility for it.',
-      facts: ['Starting with banking and health', 'Research in progress. The findings will come out in our paper'],
+      text: 'Researcher in the Collective for AI Adoption and the Reorganization of Institutions, a research group at NAAMII.',
+      facts: ['Research in progress. The findings will come out in our paper'],
       links: [{ label: 'CARI on the NAAMII website', href: 'https://naamii.org/research/research-groups/collective-for-ai-adoption-and-reorganization-of-institutions' }],
     },
     {
@@ -276,7 +419,11 @@ export const experience = {
       hue: 'red',
       org: 'Islington College Kathmandu',
       title: 'Business Lead, MBA Pulse Team',
-      text: "Organised and MC'd Islington Strategic Sprint 2026.",
+      text: "Helped organise the Islington Strategic Sprint 2026 with the MBA Pulse team, and MC'd its opening and closing.",
+      facts: [
+        'Hosted the MBA Meet and Greet with Industry Professionals: a networking dinner for more than 100 MBA students, with mentors from 12 companies',
+        'With the MBA Pulse team, ran a simulation-based learning event on supply chains with CYAN Innovations',
+      ],
       photo: ph('iss-host', 1440, 960, 'Drabid Subedi smiling and holding up a card among the red seats of an auditorium.', 'Islington Strategic Sprint 2026', '40% 30%'),
     },
     {
@@ -287,13 +434,7 @@ export const experience = {
       title: 'General member to LCVP Marketing',
       period: '2019 to 2022',
       badge: 'Best Marketing Team, twice',
-      text: "AIESEC is the world's largest youth-led organisation, founded in 1948 and active in more than 100 countries. At AIESEC in Patan I went from general member to running marketing for the whole committee. It is where I learned to lead a team, sell an idea and hold a room.",
-      stats: [
-        { value: '2×', label: 'Best Marketing Team, in both six-month terms as LCVP' },
-        { value: '500K+', label: 'people reached during my LCVP Marketing term' },
-        { value: '300K+', label: 'social reach for a single YES Nepal event' },
-        { value: '30+', label: 'schools and colleges brought on as partners' },
-      ],
+      text: "AIESEC is the world's largest youth-led organisation, founded in 1948 and active in more than 100 countries. At AIESEC in Patan I went from general member to running marketing for the whole committee.",
       steps: [
         { when: 'Feb 2019', role: 'General member', text: 'Brought more than 30 schools and colleges on board as partners, and more than 4 international volunteers to Nepal.' },
         { when: 'Mar 2020', role: 'Project Manager', text: 'Sales specialist in the Executive Entrepreneur role.' },
@@ -319,6 +460,13 @@ export const experience = {
       title: 'Quality Analyst',
       period: '2020',
     },
+    {
+      id: 'aja',
+      group: 'alongside',
+      hue: 'red',
+      org: 'Aja Dynasty',
+      title: 'Digital Marketing Specialist',
+    },
   ] as Role[],
 };
 
@@ -329,7 +477,7 @@ export const credentials = {
     { name: 'BE, Information Technology', detail: 'Nepal College of Information Technology · 2016 to 2021' },
   ],
   certifications: [
-    { name: 'ISO/IEC 42001:2023 Lead Auditor', detail: 'AI management systems · Course certificate, Mastermind' },
+    { name: 'ISO/IEC 42001:2023 Lead Auditor course', detail: 'AI management systems · Course certificate, Mastermind' },
     { name: 'CompTIA Security+', detail: '2026' },
     { name: 'Certified in Cybersecurity (CC)', detail: 'ISC2 · 2023' },
   ],
@@ -340,12 +488,27 @@ export const credentials = {
 /** The three fields of work, one card each. */
 export const expertise = {
   label: 'Expertise',
-  headline: 'AI education, adoption research and security.',
+  headline: 'AI training, AI adoption research and cybersecurity.',
+  /** How Drabid teaches. Every line here is already true of the AI Native course. */
+  method: {
+    hue: 'blue' as Hue,
+    label: 'How I teach',
+    statement: 'In the AI Native course, the learner who {blue|catches the AI\'s mistake} scores higher than the one who hands in a clean answer.',
+    text: 'Some checkpoints are built so the AI gets it wrong. That is deliberate. What gets assessed is judgement: giving AI the right context, handing work over, and checking what comes back. Nobody needs to write code.',
+    sheets: [
+      { title: 'Hands in what the AI wrote', text: 'A clean answer, copied across without a second look.', verdict: 'Scores lower', win: false },
+      { title: 'Catches what the AI got wrong', text: 'Spots the error, says why it is wrong, and fixes it.', verdict: 'Scores higher', win: true },
+    ],
+    rule: 'Problem first. Name it after.',
+    ruleText: 'Learners run into the problem before they are given the word for it.',
+    cycleTitle: 'How each unit runs',
+    cycle: ['Experience', 'Discover', 'Name', 'Apply', 'Generalise'],
+  },
   education: {
     hue: 'blue' as Hue,
     label: 'AI education',
-    headline: 'Problem first. Name it after.',
-    lede: 'The AI Native curriculum I teach and help design at NAAMII follows one rule: learners run into the problem before they are given the word for it.',
+    headline: 'AI literacy for people who do not write code.',
+    lede: 'AI Native is the programme I design and teach at NAAMII: three courses, each assessed.',
     totals: [
       { value: '3', label: 'courses' },
       { value: '15', label: 'units' },
@@ -354,27 +517,21 @@ export const expertise = {
     courses: [
       { word: 'Context', topic: 'Context engineering', text: 'Giving AI the facts, rules and examples it needs.' },
       { word: 'Agents', topic: 'Agentic AI', text: 'Handing work to AI agents, and owning the result.' },
-      { word: 'Safety', topic: 'Responsible AI', text: 'Catching hallucination and bias, and knowing what not to share.' },
+      { word: 'Safety', topic: 'Responsible AI', text: 'Catching made-up answers (hallucination) and bias, and knowing what not to share.' },
     ],
-    cycleTitle: 'How each unit runs',
-    cycle: ['Experience', 'Discover', 'Name', 'Apply', 'Generalise'],
     principlesTitle: 'Designed for Nepal',
     principles: [
       { title: 'No-code before code.', text: 'Nobody needs to program to start.' },
       { title: 'Free tools first.', text: 'Bandwidth, hardware and budgets are real constraints.' },
       { title: 'Prompting in Nepali.', text: 'Local language is part of the course.' },
-      {
-        title: 'Built to catch failure.',
-        text: 'Some checkpoints are designed so the AI gets it wrong. Learners who catch the mistake score higher than those who hand in a clean answer.',
-      },
     ],
   },
   research: {
     hue: 'yellow' as Hue,
-    label: 'Research at CARI',
+    label: 'AI adoption research at CARI',
     headline: 'What changes inside an institution after it adopts AI?',
     /** Say what the group studies, not how. The method and the findings are released with the paper. */
-    lede: 'CARI is the Collective for AI Adoption and the Reorganization of Institutions, a research group at NAAMII. We study how organisations can redesign work as people and AI agents come to share responsibility for it, so that performance improves and accountability stays clear. We are starting with banking and health.',
+    lede: 'CARI is the Collective for AI Adoption and the Reorganization of Institutions, a research group at NAAMII. We study how organisations can redesign work as people and AI agents come to share responsibility for it, so that performance improves and accountability stays clear. In short: who does what when AI does part of the job, and who answers for it. We are starting with banking and health.',
     areasTitle: 'What we are looking at',
     areas: [
       'Human and AI capability development',
@@ -384,8 +541,8 @@ export const expertise = {
       'Institutional transition during AI adoption',
     ],
     status: 'Research in progress. The findings will come out in our paper, and be linked here.',
-    premise:
-      'The limit on what AI is worth to an organisation is no longer the model. It is workflow, data, governance and whether people know how to use it.',
+    /** A line set large in the card. Left empty here: the same thought closes the last chapter of the story. */
+    premise: '',
     frameworksTitle: 'Frameworks I work with',
     frameworks: [
       'UNESCO AI literacy framework',
@@ -398,9 +555,9 @@ export const expertise = {
   },
   security: {
     hue: 'green' as Hue,
-    label: 'Cybersecurity and GRC',
+    label: 'Cybersecurity, GRC and AI governance',
     headline: 'Five years in security. Now I help AI earn trust.',
-    lede: 'Before AI training, I spent five years in enterprise security assurance at SecurityPal, answering the questions companies ask before they trust a vendor with their data. Governance, risk and compliance is still how I think about AI: what can go wrong, who owns it, and how you prove it is under control.',
+    lede: 'Before AI training, I spent five years in enterprise security assurance at SecurityPal AI. I still ask the same three questions of any AI system: what can go wrong, who owns it, and how do you prove it is under control?',
     stats: [
       { value: '~5', label: 'years in security assurance at SecurityPal AI, 2021 to 2026' },
       { value: '11', label: 'security and privacy frameworks worked with' },
@@ -415,15 +572,59 @@ export const expertise = {
       { title: 'AI governance', text: 'AI policy and ISO/IEC 42001, now applied to AI adoption.' },
     ],
     frameworksTitle: 'Frameworks',
-    frameworks: ['ISO 27001', 'ISO 27701', 'ISO/IEC 42001', 'NIST 800-53', 'NIST CSF', 'NIST AI RMF', 'FedRAMP', 'StateRAMP', 'PCI DSS', 'GDPR', 'CCPA', 'HITRUST'],
+    frameworks: ['ISO 27001', 'ISO 27701', 'ISO/IEC 42001', 'NIST 800-53', 'NIST CSF', 'FedRAMP', 'StateRAMP', 'PCI DSS', 'GDPR', 'CCPA', 'HITRUST'],
   },
 };
 
+/** The other sides of the work, shown as four small cards under the three fields. */
+export const also = {
+  label: 'Also',
+  headline: 'The same person, in other rooms.',
+  items: [
+    {
+      hue: 'red' as Hue,
+      title: 'Speaker and storyteller',
+      text: 'Talks and guest lectures on {red|AI at work}, {red|responsible AI} and security careers, one panel moderated, and one personal story: Overcoming Fear.',
+      link: { label: 'Sessions and talks', href: '#speaking' },
+    },
+    {
+      hue: 'red' as Hue,
+      title: 'Host and MC',
+      text: "{red|MC} of the Islington Strategic Sprint 2026, which I helped organise, and host of a networking dinner that brought mentors from 12 companies to more than 100 MBA students.",
+      link: { label: 'Book a host', href: '#book' },
+    },
+    {
+      hue: 'yellow' as Hue,
+      title: 'Hackathon judge and mentor',
+      text: '{yellow|Hackathon judge} at SXC Sandbox 2.0 and CodeYatra 2025, and a judge for Career Kaushal. Taught Managing Up and Ownership to new analysts in the SecurityPal New Analyst Program.',
+      link: { label: 'Where I have judged', href: '#teaching' },
+    },
+    {
+      hue: 'green' as Hue,
+      title: 'Community builder',
+      text: 'Secretary and founding member of {green|GRCPN}, a network for governance, risk and compliance professionals in Nepal. Before that, three years at AIESEC in Patan.',
+      link: { label: 'About GRCPN', href: '#chapter-securitypal' },
+    },
+  ],
+};
+
+/** Lines Drabid uses in sessions and on slides. Only lines that already appear in real sessions. */
+export const lines = {
+  label: 'Said in the room',
+  note: 'Four lines from my sessions and slides.',
+  items: [
+    { text: 'Problem first. Name it after.', from: 'AI Native', hue: 'blue' as Hue },
+    { text: 'Bias is not prejudice.', from: 'Responsible AI', hue: 'red' as Hue },
+    { text: 'Privacy is not secrecy.', from: 'Responsible AI', hue: 'green' as Hue },
+    { text: 'AI suggests, you decide.', from: 'AI for Resume Development', hue: 'yellow' as Hue },
+  ],
+};
+
 export const teaching = {
-  label: 'Speaking, training and facilitation',
+  label: 'AI training, speaking and facilitation',
   figure: '1,000+',
-  headline: 'people trained, most of them in 24 AI Native cohorts.',
-  lede: 'Between July and December 2026, 972 learners came through 24 AI Native cohorts, in person and online: ministry officials and secretaries, insurance leadership, health students, municipality fellows and college cohorts. Every session is hands-on, and everyone should leave with something they can do on Monday.',
+  headline: 'people trained in AI and security sessions.',
+  lede: 'Most of them came through AI Native, the course I lead at NAAMII: 972 learners in 24 cohorts between July and December 2026, in person and online. Ministry officials and secretaries, insurance leadership, health students, municipality fellows and college cohorts. Every session is hands-on, and everyone should leave with something they can do on Monday.',
   /** Where sessions have been delivered, by kind of room. Only places already named elsewhere on this page or confirmed by Drabid. */
   roomsTitle: 'Where I have trained and spoken',
   rooms: [
@@ -448,12 +649,22 @@ export const teaching = {
         'KIST College',
         'Westminster College',
         'Kathmandu University',
+        'Kathmandu Model College',
       ],
     },
-    { title: 'Community', hue: 'blue' as Hue, names: ['USYC 2026', 'EU Youth Fest 2026', 'NAXA and DPNet Nepal', 'Career Kaushal', 'YES Nepal', 'OWASP Kathmandu'] },
+    { title: 'Community', hue: 'blue' as Hue, names: ['USYC 2026', 'EU Youth Fest 2026', 'NAXA and DPNet Nepal', 'Career Kaushal', 'YES Nepal', 'OWASP Kathmandu', 'YES Butwal'] },
   ] as { title: string; hue: Hue; names: (string | { name: string; note: string })[] }[],
-  note: 'Workshops in English and Nepali, in person in Kathmandu or online. I also host and MC events and talk shows.',
-  sessionsTitle: 'Sessions and talks delivered',
+  note: 'In English or Nepali, in person in Kathmandu or online. I also host and MC events.',
+  /** The latest dated sessions, newest first. Update this when a new session is added below. */
+  recentTitle: 'A few recent ones',
+  recent: [
+    { when: '26 Dec 2026', what: 'AI Native workshop', where: 'Kathmandu Model College' },
+    { when: 'Sep 2026', what: 'AI Native training for local government', where: 'Konjyosom Rural Municipality' },
+    { when: '2 Sep 2026', what: 'AI Native cohort', where: 'Khwopa College of Engineering' },
+    { when: 'Aug 2026', what: 'Responsible AI', where: 'NAXA with DPNet Nepal' },
+    { when: '7 Aug 2026', what: 'MC, Islington Strategic Sprint', where: 'Islington College' },
+  ],
+  sessionsTitle: 'Sessions, talks and events',
   groups: [
     {
       title: 'AI',
@@ -463,6 +674,7 @@ export const teaching = {
         { name: 'Context Engineering', text: 'Ninety minutes on giving AI the facts, rules and examples it needs, with a fashion-industry block.', where: 'Namuna College of Fashion Technology · 2026' },
         { name: 'Guard Your Inputs', text: 'A three-hour laptop workshop on what not to put into ChatGPT, and why.', where: 'NAAMII · EU UDAAN' },
         { name: 'Responsible AI', text: 'Ethics, privacy and accountability, for a two-day workshop on AI-assisted loss and damage assessment.', where: 'NAXA with DPNet Nepal · Aug 2026' },
+        { name: 'AI Native workshop', text: 'Context engineering, agentic AI and responsible AI, hosted by the Rotaract Club of Kathmandu West.', where: 'Kathmandu Model College · 26 Dec 2026' },
         { name: 'Building AI-Powered Products', text: 'From using AI to building with it: consumer, creator, product builder.', where: 'Career Kaushal · 17 Jun 2026' },
         { name: 'AI for Resume Development', text: 'AI suggests, you decide. Refining a resume accurately, authentically and safely.', where: 'USYC 2026' },
         { name: 'AI Meets Governance in Nepal', text: 'Where Nepal stands, the capacity gap in public institutions, and pathways forward.', where: 'Research module · 2026' },
@@ -479,11 +691,12 @@ export const teaching = {
         { name: 'Islington Strategic Sprint 2026', text: "Helped organise it with the MBA Pulse Team and MC'd the opening and closing.", where: 'Islington College · 7 Aug 2026' },
         { name: 'SXC Sandbox 2.0', text: 'Judge at a national 48-hour hackathon on the theme Walking with the Excluded.', where: "St. Xavier's College · 7–9 Mar 2025" },
         { name: 'CodeYatra 2025', text: 'Judge at the hackathon and career fest.', where: 'Himalaya College of Engineering · Feb 2025' },
-        { name: 'MBA Meet & Greet with Industry Professionals', text: 'Hosted the meet and greet that brought industry professionals to MBA students.', where: 'Islington College' },
+        { name: 'MBA Meet & Greet with Industry Professionals', text: 'Hosted the networking dinner that brought mentors from 12 companies to more than 100 MBA students.', where: 'Islington College' },
+        { name: 'Digital Leadership in a Post-AI World', text: "Moderated the panel at YES Butwal, the young entrepreneurs' summit organised by NYEF.", where: 'Butwal' },
         { name: 'The Storyyellers, session 54', text: 'Told a personal story on stage. The recording is on YouTube.', where: 'Moksh, Jhamsikhel · 17 Jul 2024' },
         { name: 'Be Nerd Podcast', text: 'Guest on the last episode of season two: from quality analyst to marketing to operations lead.', where: 'Be Nerd · Jun 2024' },
-        { name: 'Our Stories, Chapter III', text: "Storyteller at SecurityPal's evening of stories told by its own people.", where: 'SecurityPal AI · 21 Jun 2024' },
-        { name: 'YES Nepal', text: 'Speaker at the youth event.', where: 'YES Nepal' },
+        { name: 'Our Stories, Chapter III', text: "Storyteller at SecurityPal's storytelling evening.", where: 'SecurityPal AI · 21 Jun 2024' },
+        { name: 'YES Nepal', text: 'A talk on navigating complex challenges in tech and cybersecurity, at the AIESEC youth event.', where: 'Samriddhi College · Jun 2025' },
         { name: 'Kathmandu University', text: 'Invited speaker.', where: 'Kathmandu University' },
         { name: 'Career Kaushal', text: 'Judge for the programme, alongside running a session on building AI-powered products.', where: 'Career Kaushal' },
       ],
@@ -543,7 +756,7 @@ export const featuredTalk = {
   title: 'Overcoming Fear',
   text: 'A personal story about fear and what it takes to move through it, told on stage at The Storyyellers.',
   /** The recording. Take this line out and the tile opens the poster instead. */
-  video: { href: 'https://www.youtube.com/watch?v=rt6VWgVVdMs', label: 'Watch on YouTube · 19 min' } as { href: string; label: string } | null,
+  video: { href: 'https://www.youtube.com/watch?v=rt6VWgVVdMs', id: 'rt6VWgVVdMs', label: 'Watch the talk · 19 min' } as { href: string; id: string; label: string } | null,
   poster: ph('overcoming-fear-poster', 1440, 1567, 'Poster for the talk Overcoming Fear by Drabid Subedi, with a photo of the speaker on a dark stage.', 'Featured talk: Overcoming Fear', '60% 30%'),
 };
 
@@ -558,6 +771,9 @@ export const watch = {
       source: 'The Storyyellers, session 54',
       when: 'Jul 2024',
       href: 'https://www.youtube.com/watch?v=rt6VWgVVdMs',
+      id: 'rt6VWgVVdMs',
+      published: '2024-09-02',
+      iso: 'PT19M12S',
       hue: 'red' as Hue,
     },
     {
@@ -567,6 +783,9 @@ export const watch = {
       source: 'Be Nerd Podcast, season 2, episode 11',
       when: 'Jun 2024',
       href: 'https://www.youtube.com/watch?v=F6Z3H5q6H5Y',
+      id: 'F6Z3H5q6H5Y',
+      published: '2024-06-08',
+      iso: 'PT1H38M15S',
       hue: 'green' as Hue,
     },
     {
@@ -576,6 +795,9 @@ export const watch = {
       source: 'Career Kaushal',
       when: 'Jun 2026',
       href: 'https://www.youtube.com/watch?v=cq9k8RBRXjo',
+      id: 'cq9k8RBRXjo',
+      published: '2026-06-17',
+      iso: 'PT1H12M9S',
       hue: 'blue' as Hue,
     },
   ],
@@ -593,6 +815,13 @@ export const testimonials = {
       role: 'AI Adoption in Organizations · CARI, NAAMII',
       relation: 'Worked with Drabid for nearly two years',
       hue: 'blue' as Hue,
+    },
+    {
+      quote: 'I find Drabid very thoughtful. His critical thinking on subject matter and his ability to relate subject matter to the real life example is very impressive.',
+      name: 'Binaya Ratna Shakya',
+      role: 'Head of Region, Muktinath Bikas Bank · Corporate trainer',
+      relation: "Drabid's Breakthrough Leadership tutor",
+      hue: 'yellow' as Hue,
     },
     {
       quote: 'Drabid is a remarkably dynamic professional who consistently brings a solutions-oriented and curious mindset. … His ability to navigate both technical and non-technical challenges makes him highly reliable.',
@@ -615,32 +844,25 @@ export const testimonials = {
       relation: 'Worked with Drabid in the AIESEC leadership body',
       hue: 'red' as Hue,
     },
-    {
-      quote: 'I find Drabid very thoughtful. His critical thinking on subject matter and his ability to relate subject matter to the real life example is very impressive.',
-      name: 'Binaya Ratna Shakya',
-      role: 'Head of Region, Muktinath Bikas Bank · Corporate trainer',
-      relation: "Drabid's Breakthrough Leadership tutor",
-      hue: 'yellow' as Hue,
-    },
   ],
 };
 
 /** What organisers can book. Lengths come from sessions already delivered. */
 export const work = {
   label: 'Work with me',
-  headline: 'Bring a session to your team.',
-  lede: 'Every session is hands-on and adapted to your sector. Delivered in English or Nepali, in person in Kathmandu or online.',
+  headline: 'AI workshops, training and talks for your team.',
+  lede: 'AI training for employees, officials and students who do not write code. Every session is hands-on and built around your sector, in English or Nepali, in person in Kathmandu or online.',
   offers: [
     {
-      name: 'AI Nativity workshop',
+      name: 'AI Nativity: a full-day AI workshop for non-technical teams',
       length: 'Full day',
       format: 'In person',
       audience: 'Professional teams who do not write code',
-      outcome: 'Find the right problem, specify it, hand it to AI workers built in Gemini, and check the result.',
+      outcome: 'Your team learns to pick the right problem, describe it clearly, hand it to AI workers built in Gemini, and check the result.',
       hue: 'blue' as Hue,
     },
     {
-      name: 'Context engineering',
+      name: 'Context engineering workshop',
       length: '90 minutes',
       format: 'In person or online',
       audience: 'Colleges and teams starting with AI',
@@ -648,7 +870,7 @@ export const work = {
       hue: 'blue' as Hue,
     },
     {
-      name: 'Guard Your Inputs',
+      name: 'Guard Your Inputs: safe AI use at work',
       length: '3 hours',
       format: 'Laptop workshop',
       audience: 'Anyone using ChatGPT or Gemini at work',
@@ -656,26 +878,81 @@ export const work = {
       hue: 'green' as Hue,
     },
     {
-      name: 'Cybersecurity and GRC sessions',
+      name: 'Cybersecurity awareness and GRC sessions',
       length: 'On request',
       format: 'In person or online',
       audience: 'Teams, colleges and anyone handling data',
-      outcome: 'Everyday security habits, how vendor risk and compliance reviews work, and careers in security and GRC.',
+      outcome: 'Cybersecurity awareness training: everyday habits, from eSewa and Khalti to OTP scams. Also how vendor risk and compliance reviews work, and careers in security and GRC.',
       hue: 'green' as Hue,
     },
     {
-      name: 'Talks, panels, judging and hosting',
+      name: 'Talks, panels, hackathon judging and MC',
       length: 'On request',
       format: 'In person or online',
       audience: 'Conferences, colleges and youth programmes',
-      outcome: 'AI and careers, cybersecurity careers, responsible AI. I also judge hackathons and MC events.',
+      outcome: 'A talk or guest lecture on AI at work, responsible AI or careers in cybersecurity. Or a panel moderator, hackathon judge or MC for your event.',
       hue: 'red' as Hue,
     },
   ],
   stepsTitle: 'How it works',
-  steps: ['Email me your audience, date and goal', 'We agree the format and length', 'I adapt the session to your sector'],
+  steps: ['Email me your audience, date and goal', 'We agree the format and length', 'I build the examples around your work'],
   /** The booking email opens with this subject and these prompts already written. */
-  enquiry: { subject: 'Session enquiry', prompts: ['Audience:', 'Date:', 'Goal:'] },
+  enquiry: {
+    subject: 'Session enquiry',
+    prompts: [
+      'Organisation and your role:',
+      'Audience (who, and how many):',
+      'Date or window:',
+      'In person or online, and where:',
+      'Language (English, Nepali or both):',
+      'What people should be able to do afterwards:',
+      'What you need from me (outline, bio, quotation):',
+    ],
+  },
+  /** Who books a session, what they usually need, and the proof that fits them. Only facts already on this page. */
+  audiencesTitle: 'Who the sessions are for',
+  audiences: [
+    {
+      hue: 'green' as Hue,
+      title: 'Banks, insurers and companies',
+      need: '{green|Corporate AI training} for staff who do not write code: people who use AI on real work, and know what must never be pasted into it.',
+      proof: 'Led AI Native training for the leadership and management teams of SuryaJyoti Life Insurance.',
+      subject: 'Session enquiry: company team',
+    },
+    {
+      hue: 'blue' as Hue,
+      title: 'Government and public bodies',
+      need: '{blue|AI training for government}: officials and local representatives who use AI safely in everyday work, taught without code, in English or Nepali.',
+      proof: 'Trained officials and secretaries of the Ministry of Industry, Commerce and Supplies, and local government representatives of Konjyosom Rural Municipality.',
+      subject: 'Session enquiry: government team',
+    },
+    {
+      hue: 'yellow' as Hue,
+      title: 'Colleges and universities',
+      need: 'A hands-on {yellow|AI literacy workshop} for students, or a guest lecture on AI or cybersecurity.',
+      proof: "Cohorts and lectures at Sunway, St. Xavier's, Khwopa College of Engineering, KIST and Westminster.",
+      subject: 'Session enquiry: college',
+    },
+    {
+      hue: 'blue' as Hue,
+      title: 'Development projects and NGOs',
+      need: '{blue|AI capacity building} for the people a project serves, adapted to their sector.',
+      proof: 'Teaching under the EU-funded UDAAN project, and a responsible AI session for NAXA and DPNet Nepal.',
+      subject: 'Session enquiry: project or NGO',
+    },
+    {
+      hue: 'red' as Hue,
+      title: 'Events, conferences and hackathons',
+      need: 'A {red|speaker on AI}, a panel moderator, a hackathon judge or an MC who holds the room.',
+      proof: 'OWASP Kathmandu, The Storyyellers, SXC Sandbox 2.0 and the Islington Strategic Sprint 2026.',
+      subject: 'Session enquiry: event',
+    },
+  ],
+  /** The full course runs through NAAMII. */
+  cohort: {
+    text: 'Want the full AI Native course for your institution? Cohorts under the EU-funded UDAAN project blend about six hours of self-paced learning with a three-hour hands-on workshop, and are booked through NAAMII.',
+    link: { label: "Propose a date on NAAMII's cohort calendar", href: 'https://calendar.naamii.org/' },
+  },
   press: {
     title: 'On the record',
     items: [
@@ -689,7 +966,8 @@ export const work = {
       { label: 'Responsible AI session, loss and damage workshop', source: 'NAAMII on LinkedIn', href: 'https://www.linkedin.com/posts/naamiinepal_responsibleai-geoai-lossanddamage-activity-7497531644883677184-IB_g' },
       { label: 'AI-Native training, Konjyosom Rural Municipality', source: 'NAAMII on LinkedIn', href: 'https://www.linkedin.com/posts/naamiinepal_naamii-aitraining-artificialintelligence-activity-7507650294781222912-S8mC' },
       { label: 'Storyteller, Our Stories Chapter III', source: 'SecurityPal AI blog', href: 'https://www.securitypalhq.com/blog/embracing-authenticity-a-recap-of-our-stories-chapter-iii' },
-      { label: 'The StoryYellers, session 54', source: 'The Kathmandu Post', href: 'https://kathmandupost.com/art-culture/2024/07/13/events-july-13-to-july-19-2024' },
+      { label: 'The Storyyellers, session 54 (events listing)', source: 'The Kathmandu Post', href: 'https://kathmandupost.com/art-culture/2024/07/13/events-july-13-to-july-19-2024' },
+      { label: 'Industry focus group, study on AI, education and skills', source: 'NAAMII for D4D Nepal', href: 'https://www.d4dnepal.org/wp-content/uploads/2025/03/AI-Study-Education-Final-report-extended.pdf' },
     ],
   },
 };
@@ -700,17 +978,17 @@ export const work = {
  */
 export const kit = {
   label: 'Speaker kit',
-  headline: 'Everything an organiser needs, in one place.',
+  headline: 'Speaker bio, headshot and MC introduction, in one place.',
   bios: [
     {
       name: 'Short bio',
-      words: 'About 55 words',
-      text: 'Drabid Subedi teaches people to work with AI and helps institutions trust it. An AI Education and Adoption Specialist at NAAMII in Kathmandu and an AI researcher in its CARI group, Drabid has trained more than 1,000 people, including 972 learners across 24 AI Native cohorts, after five years in cybersecurity and GRC at SecurityPal AI.',
+      words: 'About 65 words',
+      text: 'Drabid Subedi teaches people to work with AI and helps institutions trust it. An AI Education and Adoption Specialist at NAAMII in Kathmandu and an AI researcher in its CARI group, Drabid has trained more than 1,000 people and leads AI Native, a course that reached 972 learners in 24 cohorts between July and December 2026, after five years in cybersecurity and GRC at SecurityPal AI.',
     },
     {
       name: 'Long bio',
-      words: 'About 170 words',
-      text: "Drabid Subedi teaches people to work with AI and helps institutions trust it. As AI Education and Adoption Specialist at NAAMII, Drabid designs and delivers AI literacy programmes for professionals who do not write code, under the EU-funded UDAAN project, and has trained more than 1,000 people, including 972 learners across 24 AI Native cohorts in health, education, fintech, government and hospitality, among them officials and secretaries of Nepal's Ministry of Industry, Commerce and Supplies. Drabid is also an AI researcher in NAAMII's Collective for AI Adoption and the Reorganization of Institutions (CARI), studying how organisations change after adopting AI. Before this, Drabid spent five years at SecurityPal AI, growing a cybersecurity and GRC delivery team to around 50 people and serving more than 30 Fortune 500 clients. Drabid is secretary and a founding member of the GRC Professional Network (GRCPN), holds an MBA in Cybersecurity with distinction, CompTIA Security+, ISC2 Certified in Cybersecurity, and ISO/IEC 42001 Lead Auditor training, and has spoken at OWASP Kathmandu, KIST College and Westminster College.",
+      words: 'About 175 words',
+      text: "Drabid Subedi teaches people to work with AI and helps institutions trust it. As AI Education and Adoption Specialist at NAAMII, Drabid designs and delivers AI literacy programmes for professionals who do not write code, under the EU-funded UDAAN project, and has trained more than 1,000 people. AI Native, the course Drabid designs and leads, reached 972 learners in 24 cohorts between July and December 2026, among them officials and secretaries of Nepal's Ministry of Industry, Commerce and Supplies. Drabid is also an AI researcher in NAAMII's Collective for AI Adoption and the Reorganization of Institutions (CARI), studying how organisations change after adopting AI. Before this, Drabid spent five years at SecurityPal AI, growing a cybersecurity and GRC delivery team to around 50 people and serving more than 30 Fortune 500 clients. Drabid is secretary and a founding member of the GRC Professional Network (GRCPN), holds an MBA in Cybersecurity with distinction, CompTIA Security+, ISC2 Certified in Cybersecurity, and ISO/IEC 42001 Lead Auditor training, and has spoken at OWASP Kathmandu, KIST College and Westminster College.",
     },
   ],
   headshot: {
@@ -721,6 +999,12 @@ export const kit = {
     detail: 'JPG · 2400 × 3000 px',
   },
   card: { src: '/downloads/drabid-subedi.vcf', label: 'Save contact card', detail: 'vCard for phone or email contacts' },
+  /** Read out by whoever introduces Drabid. No pronouns, on purpose. */
+  intro: {
+    name: 'MC introduction',
+    words: 'About 115 words',
+    text: 'Our next speaker teaches people to work with AI, and helps institutions trust it. Drabid Subedi is an AI Education and Adoption Specialist at NAAMII in Kathmandu, and a researcher in its CARI group. Between July and December 2026, the AI Native course Drabid designs and teaches reached nearly a thousand learners, from ministry secretaries to college students. None of them needed to write code. Before that came five years in cybersecurity and compliance at SecurityPal AI, where Drabid led a team that served more than 30 Fortune 500 clients. Drabid is also a storyteller, a hackathon judge and the secretary of a network for governance, risk and compliance professionals. Please welcome Drabid Subedi.',
+  },
   /** Only facts already true of past sessions. Fees, travel and recording go here once decided. */
   faqTitle: 'Questions organisers ask',
   faq: [
@@ -729,8 +1013,8 @@ export const kit = {
       a: 'No. The AI sessions are built for people who do not write code. Participants bring their own work problems, not technical skills.',
     },
     {
-      q: 'Which languages can you deliver in?',
-      a: 'English or Nepali, or a mix of the two, whichever the room is most comfortable with.',
+      q: 'Can you run AI training in Nepali?',
+      a: 'Yes. English or Nepali, or a mix of the two, whichever the room is most comfortable with. Prompting in Nepali is part of the course.',
     },
     {
       q: 'In person or online?',
@@ -742,15 +1026,59 @@ export const kit = {
     },
     {
       q: 'How much notice do you need?',
-      a: 'Email the audience, date and goal as early as you can. A new or sector-adapted session needs more lead time than a talk already delivered.',
+      a: 'As much as you can give. A talk I have already delivered needs the least. A new or sector-adapted workshop needs more.',
+    },
+  ],
+};
+
+/** Questions a first-time visitor asks, answered from facts already on this page. Shown under the speaker kit and given to search engines. */
+export const faq = {
+  title: 'Questions people ask',
+  items: [
+    {
+      q: 'What is an AI Native workshop?',
+      a: 'A hands-on session for people who do not write code. Participants learn to give AI the context it needs, hand work to AI agents and check what comes back, including when the AI is wrong. It draws on AI Native, the AI literacy course I design and teach at NAAMII.',
+    },
+    {
+      q: 'Do you run AI training for government and public-sector teams in Nepal?',
+      a: "Yes. I have trained officials and secretaries of Nepal's Ministry of Industry, Commerce and Supplies, and local government representatives of Konjyosom Rural Municipality. Sessions need no coding and can run in English or Nepali.",
+    },
+    {
+      q: 'Can a non-technical person learn AI?',
+      a: 'Yes. In AI Native nobody writes code. Learners are assessed on judgement: giving AI the right context, handing work over, and checking what comes back.',
+    },
+    {
+      q: 'What should you not put into ChatGPT at work?',
+      a: 'Anything confidential, personal or belonging to a client. Guard Your Inputs is a three-hour workshop on what never goes into an AI tool and how to work safely with what can, built on five years in enterprise security and compliance.',
+    },
+    {
+      q: 'Is there AI training for banks and insurers in Nepal?',
+      a: 'Yes for insurers: I have led AI Native training for the leadership and management teams of SuryaJyoti Life Insurance. The same sessions suit banks and other teams that handle confidential data, and Guard Your Inputs is made for them.',
+    },
+    {
+      q: 'How much does AI training cost?',
+      a: 'It depends on the format, the group size and how much the session is adapted to your sector. Email the audience, date and goal to get a quote.',
+    },
+    {
+      q: 'Can I book you as a speaker, guest lecturer, hackathon judge or MC?',
+      a: 'Yes. I give talks and guest lectures on AI at work, responsible AI and cybersecurity careers, and I moderate panels, judge hackathons and host or MC events.',
+    },
+    {
+      q: 'Where are you based?',
+      a: 'Kathmandu, Nepal. Sessions run in person in Kathmandu, or online.',
+    },
+    {
+      q: 'How do I book an AI workshop or a talk?',
+      a: 'Email me your audience, date and goal. We agree the format and length, and I build the examples around your work.',
     },
   ],
 };
 
 /** A small strip near the foot of the page. Drawings only, no photographs: this is a professional page. */
 export const beyond = {
-  label: 'Off the clock',
-  line: "If I'm not in a training room, I'm on a mountain trail.",
+  label: 'Epilogue · Off the clock',
+  line: "As promised: if I'm not in a training room, I'm on a mountain trail.",
+  note: 'Or on a motorbike with a camera, in a boxing gym, on a basketball court, or somewhere with a guitar and good food.',
   /** `key` picks the drawing in src/components/Beyond.astro. */
   items: [
     { key: 'mountains', label: 'Mountains' },
@@ -781,6 +1109,6 @@ export const contact = {
   label: 'Contact',
   headline: { first: 'Bringing AI into a team, a classroom or an institution?', accent: "I'd like to hear about it." },
   openToTitle: 'Open to',
-  openTo: ['Training and speaking', 'AI adoption programmes', 'Research collaboration', 'Technology and business projects'],
+  openTo: ['AI training and workshops', 'Speaking, hosting and judging', 'AI adoption programmes', 'Research collaboration', 'Technology and business projects'],
   elsewhereTitle: 'Elsewhere',
 };

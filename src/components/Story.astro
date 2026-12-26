@@ -1,0 +1,712 @@
+---
+/**
+ * The story: the spine of the page. An opening beside the portrait, then one chapter per room, oldest first,
+ * each with what happened, what was taken from it, a few figures, and the roles behind it for anyone who wants the record.
+ * It ends on the line the whole page argues for.
+ */
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import RoleRows from './RoleRows.astro';
+import { story, experience, credentials } from '../data/site';
+import type { Role } from '../data/site';
+import { rich } from '../lib/rich';
+
+const byId = new Map(experience.roles.map((r) => [r.id, r]));
+const rolesOf = (ids: string[]) => ids.map((id) => byId.get(id)).filter(Boolean) as Role[];
+const pad = (n: number) => String(n).padStart(2, '0');
+/** The closing line lights up word by word as it is scrolled into view. */
+const words = story.moral.split(' ');
+---
+
+<section class="section story" id="story">
+  <span class="anchor" id="about"></span>
+  <div class="wrap">
+    <header class="story__head">
+      <figure class="story__portrait">
+        <div class="plate" data-reveal="plate">
+          <Photo photo={story.portrait} sizes="(max-width: 860px) 60vw, 380px" />
+        </div>
+        {story.portrait.caption && <figcaption class="meta">{story.portrait.caption}</figcaption>}
+      </figure>
+      <div class="story__open">
+        <p class="eyebrow" data-reveal>{story.label}</p>
+        <h2 class="display h2" data-reveal style="--i:1">
+          {story.headline.first} <em>{story.headline.accent}</em>
+        </h2>
+        <p class="story__hello display" data-reveal style="--i:2">{story.greeting}</p>
+        <div class="story__intro">
+          {story.intro.map((p, i) => <p data-reveal style={`--i:${i + 3}`} set:html={rich(p)} />)}
+        </div>
+        <ol class="story__toc" data-reveal style="--i:5" aria-label="Chapters">
+          {
+            story.chapters.map((c, i) => (
+              <li data-hue={c.hue}>
+                <a href={`#chapter-${c.id}`}>
+                  <span class="story__toc-n">{pad(i + 1)}</span>
+                  <span>{c.where}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </header>
+
+    <span class="anchor" id="experience"></span>
+    <span class="anchor" id="aiesec"></span>
+    <ol class="story__chapters">
+      {
+        story.chapters.map((c, i) => {
+          const roles = rolesOf(c.roles);
+          const quoteAside = !c.photo && !c.stats && c.lesson;
+          return (
+            <li class="chap" data-hue={c.hue} id={`chapter-${c.id}`}>
+              <div class="chap__rail" data-reveal>
+                <span class="chap__num display" aria-hidden="true">
+                  {pad(i + 1)}
+                </span>
+                <span class="chap__when meta">{c.when}</span>
+              </div>
+
+              <div class="chap__main">
+                <p class="eyebrow chap__where" data-reveal>
+                  <span class="visually-hidden">Chapter {i + 1}: </span>
+                  {c.where}
+                </p>
+                <h3 class="chap__title display" data-reveal style="--i:1" set:html={rich(c.title)} />
+                <div class="chap__text">
+                  {c.text.map((p, j) => <p data-reveal style={`--i:${j + 2}`} set:html={rich(p)} />)}
+                </div>
+                {c.lesson && !quoteAside && (
+                  <p class="chap__lesson" data-reveal>
+                    <span class="meta">{c.lessonLabel ?? 'What I took from it'}</span>
+                    <span class="display">{c.lesson}</span>
+                  </p>
+                )}
+                {c.link && (
+                  <p data-reveal>
+                    <a class="chap__watch" href={c.link.href} target="_blank" rel="noopener noreferrer" data-yt={c.link.yt} data-yt-title="Overcoming Fear">
+                      <span class="chap__play" aria-hidden="true">
+                        <Icon name="play" size={14} />
+                      </span>
+                      {c.link.label}
+                      <Icon name="up-right" size={14} />
+                    </a>
+                  </p>
+                )}
+                {c.credentials && (
+                  <div class="creds" id="credentials" data-hue="yellow" data-reveal>
+                    {credentials.photo && (
+                      <figure class="creds__photo">
+                        <div class="plate">
+                          <Photo photo={credentials.photo} sizes="160px" />
+                        </div>
+                        {credentials.photo.caption && <figcaption class="meta">{credentials.photo.caption}</figcaption>}
+                      </figure>
+                    )}
+                    <div class="creds__lists">
+                      <h4 class="eyebrow">{credentials.headline}</h4>
+                      <ul>
+                        {[...credentials.education, ...credentials.certifications].map((cr) => (
+                          <li>
+                            <strong>{cr.name}</strong>
+                            <span>{cr.detail}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
+                {roles.length > 0 && (
+                  <details class="chap__record" open data-fold>
+                    <summary>
+                      <span class="meta">The record</span>
+                      <span class="meta chap__record-n">
+                        {roles.length} {roles.length === 1 ? 'role' : 'roles'}
+                      </span>
+                      <Icon name="plus" size={14} />
+                    </summary>
+                    <RoleRows roles={roles} />
+                  </details>
+                )}
+              </div>
+
+              <div class="chap__aside">
+                {c.photo && (
+                  <figure class="chap__photo">
+                    <div class="plate" data-reveal="plate">
+                      <Photo photo={c.photo} sizes="(max-width: 980px) 92vw, 400px" />
+                    </div>
+                    {c.photo.caption && <figcaption class="meta">{c.photo.caption}</figcaption>}
+                  </figure>
+                )}
+                {c.stats && (
+                  <dl class="chap__stats" data-reveal>
+                    {c.stats.map((st) => (
+                      <div>
+                        <dt>{st.label}</dt>
+                        <dd class="display" data-count>
+                          {st.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                {quoteAside && (
+                  <blockquote class="chap__quote" data-reveal>
+                    <span class="meta">{c.lessonLabel ?? 'What I took from it'}</span>
+                    <p class="display">{c.lesson}</p>
+                  </blockquote>
+                )}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+
+    <div class="story__end">
+      <p class="eyebrow" data-hue="red" data-reveal>Where the story lands</p>
+      <p class="story__moral display">
+        {
+          words.map((w, i) => (
+            <span style={`--w:${i}`}>
+              {w}{' '}
+            </span>
+          ))
+        }
+      </p>
+      <div class="story__next" data-reveal>
+        <p class="meta">{story.nextTitle}</p>
+        <p set:html={rich(story.next)} />
+      </div>
+      <p class="story__sign display" data-reveal><em>{story.signoff}</em></p>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  /* The opening: portrait on the left, the first words on the right. */
+  .story__head {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(32px, 7vw, 112px);
+    align-items: center;
+  }
+  .story__portrait {
+    position: relative;
+    display: grid;
+    gap: 12px;
+    isolation: isolate;
+    max-width: 400px;
+  }
+  .story__portrait .plate {
+    --plate-r: var(--r-lg);
+    aspect-ratio: 4 / 5;
+    box-shadow: var(--shadow-1);
+  }
+  /* A sheet of each colour, fanned out behind the portrait. */
+  .story__portrait::before,
+  .story__portrait::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 28px 0;
+    z-index: -1;
+    border-radius: var(--r-lg);
+    transition: transform 0.9s var(--ease-out);
+  }
+  .story__portrait::before {
+    background: var(--yellow);
+    transform: rotate(-4deg) translate(-10px, 6px);
+    opacity: 0.9;
+  }
+  .story__portrait::after {
+    background: var(--blue);
+    transform: rotate(3deg) translate(10px, 8px);
+    opacity: 0.9;
+  }
+  @media (hover: hover) {
+    .story__portrait:hover::before {
+      transform: rotate(-6deg) translate(-16px, 8px);
+    }
+    .story__portrait:hover::after {
+      transform: rotate(5deg) translate(16px, 10px);
+    }
+  }
+  .story__open {
+    display: grid;
+    gap: clamp(14px, 1.8vw, 22px);
+  }
+  .story__open .h2 em {
+    background: var(--dusk);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-right: 0.06em;
+  }
+  .story__hello {
+    font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+    font-style: italic;
+    color: var(--ink-2);
+  }
+  .story__intro {
+    display: grid;
+    gap: 1em;
+    max-width: 36em;
+    font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+    line-height: 1.6;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  /* The chapters, as a row of small numbered links. */
+  .story__toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .story__toc a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px 7px 10px;
+    border-radius: 999px;
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: box-shadow 0.3s, color 0.3s, transform 0.4s var(--ease-out);
+  }
+  .story__toc-n {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--hue-t);
+  }
+  @media (hover: hover) {
+    .story__toc a:hover {
+      box-shadow: inset 0 0 0 1px var(--hue-edge), var(--shadow-1);
+      color: var(--hue-t);
+      transform: translate3d(0, -2px, 0);
+    }
+  }
+
+  /* The chapters: a rail of numbers on the left, the telling in the middle, a picture or figures on the right. */
+  .story__chapters {
+    position: relative;
+    display: grid;
+    gap: clamp(56px, 7.4vw, 112px);
+    margin-top: clamp(56px, 7vw, 104px);
+    view-timeline: --chapters block;
+  }
+  .story__chapters::before,
+  .story__chapters::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 18px;
+    bottom: 0;
+    width: 1px;
+    background: var(--line-2);
+  }
+  /* The rail fills with colour as the story is read. */
+  .story__chapters::after {
+    width: 3px;
+    left: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to bottom, var(--red), var(--green) 34%, var(--red) 52%, var(--blue) 74%, var(--yellow));
+    transform-origin: 50% 0;
+    transform: scaleY(0);
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .story__chapters::after {
+        animation: rail-fill linear both;
+        animation-timeline: --chapters;
+        animation-range: cover 12% cover 78%;
+      }
+    }
+  }
+  @keyframes rail-fill {
+    to {
+      transform: scaleY(1);
+    }
+  }
+  .chap {
+    display: grid;
+    grid-template-columns: clamp(96px, 10.5vw, 148px) minmax(0, 1fr) clamp(260px, 31%, 400px);
+    column-gap: clamp(20px, 3.6vw, 60px);
+    align-items: start;
+  }
+  .chap__rail {
+    position: relative;
+    display: grid;
+    gap: 10px;
+    padding-left: 30px;
+  }
+  .chap__rail::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 14px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--tint);
+    box-shadow: inset 0 0 0 3px var(--hue), 0 0 0 5px var(--tint);
+  }
+  .chap__num {
+    font-size: clamp(2.75rem, 4.8vw, 4.25rem);
+    line-height: 0.82;
+    letter-spacing: -0.03em;
+    color: var(--hue-t);
+  }
+  .chap__when {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+  }
+  .chap__main {
+    display: grid;
+    gap: clamp(16px, 1.8vw, 22px);
+    min-width: 0;
+  }
+  .chap__title {
+    font-size: clamp(2.125rem, 4vw, 3.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+    max-width: 15em;
+  }
+  .chap__text {
+    display: grid;
+    gap: 1em;
+    max-width: 40em;
+    font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
+    line-height: 1.62;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  /* The line carried forward from the chapter. */
+  .chap__lesson {
+    display: grid;
+    gap: 8px;
+    max-width: 34em;
+    padding: 4px 0 4px 20px;
+    border-left: 3px solid var(--hue);
+  }
+  .chap__lesson .meta,
+  .chap__quote .meta,
+  .chap__record summary .meta,
+  .story__next .meta {
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-3);
+  }
+  .chap__lesson .display {
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    font-style: italic;
+    line-height: 1.16;
+    text-wrap: pretty;
+  }
+  .chap__watch {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px 6px 6px;
+    border-radius: 999px;
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px var(--line), var(--shadow-1);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: box-shadow 0.3s, transform 0.4s var(--ease-out);
+  }
+  .chap__play {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--hue-t);
+    color: var(--on-solid);
+  }
+  .chap__play svg {
+    fill: currentColor;
+    margin-left: 2px;
+  }
+  .chap__watch > svg {
+    color: var(--ink-4);
+  }
+  @media (hover: hover) {
+    .chap__watch:hover {
+      box-shadow: inset 0 0 0 1px var(--hue-edge), var(--shadow-2);
+      transform: translate3d(0, -2px, 0);
+    }
+  }
+  .chap__record {
+    margin-top: clamp(4px, 1vw, 12px);
+    border-top: 1px solid var(--ink);
+  }
+  .chap__record > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 12px;
+  }
+  .chap__record-n {
+    color: var(--ink-4) !important;
+  }
+  .chap__record > summary svg {
+    margin-left: auto;
+    color: var(--ink-3);
+    transition: transform 0.5s var(--ease-out);
+  }
+  .chap__record[open] > summary svg {
+    transform: rotate(45deg);
+  }
+
+  /* Credentials: a small photograph and a ruled list. */
+  .creds {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 20px;
+    max-width: 34em;
+    padding: 20px;
+    border-radius: var(--r-md);
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .creds__photo {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .creds__photo .plate {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--r-sm);
+    transform: rotate(-2.5deg);
+    box-shadow: var(--shadow-1);
+    transition: transform 0.6s var(--ease-out);
+  }
+  .creds__photo:hover .plate {
+    transform: rotate(0deg) scale(1.03);
+  }
+  .creds__photo figcaption {
+    line-height: 1.4;
+  }
+  .creds__lists {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  .creds__lists li {
+    display: grid;
+    gap: 1px;
+    padding-block: 9px;
+    border-top: 1px solid var(--line);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+  .creds__lists li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .creds__lists strong {
+    font-weight: 600;
+  }
+  .creds__lists span {
+    font-size: 0.8125rem;
+    color: var(--ink-3);
+  }
+
+  /* Beside each chapter: its photograph, its figures, or the line it leaves behind. */
+  .chap__aside {
+    position: sticky;
+    top: calc(var(--nav-h) + 24px);
+    display: grid;
+    gap: clamp(18px, 2vw, 28px);
+  }
+  /* On a short screen the side column would not fit under the nav, so it scrolls with the page. */
+  @media (max-height: 760px) {
+    .chap__aside {
+      position: static;
+    }
+  }
+  .chap__photo {
+    display: grid;
+    gap: 10px;
+  }
+  .chap__photo .plate {
+    --plate-r: var(--r-lg);
+    aspect-ratio: 4 / 3;
+    box-shadow: var(--shadow-1);
+  }
+  .chap__stats {
+    display: grid;
+    gap: 0;
+  }
+  .chap__stats div {
+    display: grid;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+    gap: 16px;
+    align-items: baseline;
+    padding-block: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .chap__stats div:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .chap__stats dd {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 2.6em;
+    font-size: clamp(2rem, 3vw, 2.75rem);
+    line-height: 1;
+    color: var(--hue-t);
+  }
+  .chap__stats dt {
+    grid-column: 2;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--ink-3);
+  }
+  .chap__quote {
+    display: grid;
+    gap: 12px;
+    padding: clamp(22px, 2.4vw, 32px);
+    border-radius: var(--r-lg);
+    background: linear-gradient(to bottom, var(--hue-bg), var(--card));
+    box-shadow: inset 0 0 0 1px var(--hue-edge), var(--shadow-1);
+  }
+  .chap__quote .display {
+    font-size: clamp(1.375rem, 1.9vw, 1.75rem);
+    font-style: italic;
+    line-height: 1.16;
+    text-wrap: pretty;
+  }
+
+  /* The ending: the line the whole page argues for, then what comes next. */
+  .story__end {
+    display: grid;
+    justify-items: center;
+    gap: clamp(18px, 2.4vw, 30px);
+    margin-top: clamp(72px, 9vw, 136px);
+    text-align: center;
+  }
+  .story__moral {
+    font-size: clamp(2.25rem, 5.4vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    max-width: 14em;
+    text-wrap: balance;
+    view-timeline: --closing block;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .story__moral span {
+        animation: word-lit linear both;
+        animation-timeline: --closing;
+        animation-range: cover calc(10% + var(--w) * 2.4%) cover calc(22% + var(--w) * 2.4%);
+      }
+    }
+  }
+  @keyframes word-lit {
+    from {
+      opacity: 0.16;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .story__next {
+    display: grid;
+    gap: 8px;
+    max-width: 36em;
+    font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+    line-height: 1.55;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .story__sign {
+    font-size: clamp(2rem, 3vw, 2.75rem);
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 980px) {
+    .chap {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 18px;
+      padding-left: 30px;
+    }
+    .chap__rail {
+      position: static;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding-left: 0;
+    }
+    .chap__rail::before {
+      left: 0;
+      top: 12px;
+    }
+    .chap {
+      position: relative;
+    }
+    .chap__aside {
+      position: static;
+    }
+    .chap__photo .plate {
+      aspect-ratio: 16 / 10;
+    }
+    /* Figures sit three across, the number above its label. */
+    .chap__stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-block: 14px;
+      border-block: 1px solid var(--line);
+    }
+    .chap__stats div,
+    .chap__stats div:last-child {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+      padding: 0;
+      border: 0;
+    }
+    .chap__stats dt {
+      grid-column: 1;
+      font-size: 0.75rem;
+    }
+    .story__chapters {
+      gap: clamp(44px, 9vw, 72px);
+    }
+    .chap__record > summary {
+      padding-block: 14px;
+    }
+  }
+  @media (max-width: 860px) {
+    .story__head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .story__portrait {
+      width: min(58%, 300px);
+      margin-inline: 14px auto;
+    }
+  }
+  @media (max-width: 560px) {
+    .chap {
+      padding-left: 24px;
+    }
+    .creds {
+      grid-template-columns: 84px minmax(0, 1fr);
+      gap: 14px;
+      padding: 14px;
+    }
+    .chap__stats dd {
+      min-width: 0;
+      font-size: 1.625rem;
+    }
+  }
+</style>

@@ -19,7 +19,7 @@ const initials = (name: string) =>
         >{testimonials.source.label}<Icon name="up-right" size={14} /></a
       >
     </header>
-    <div class="vo__grid swipe">
+    <div class="vo__grid swipe" tabindex="0" role="group" aria-label="What people say about working with Drabid">
       {
         testimonials.items.map((t, i) => (
           <figure class={`vo__card${i === 0 ? ' vo__card--lead' : ''}`} data-hue={t.hue} data-reveal style={`--i:${i}`}>

@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Icon from '../components/Icon.astro';
-import { site } from '../data/site';
+import { site, kit, faq, watch, work, story } from '../data/site';
+import { plain } from '../lib/rich';
 
 interface Props {
   title?: string;
@@ -10,8 +11,13 @@ interface Props {
   noindex?: boolean;
   /** Prefix for nav links on pages other than the home page. */
   navBase?: string;
+  /** The line under the search result for this page. Defaults to the home page's. */
+  description?: string;
+  /** Extra schema.org nodes describing this page, for pages other than the home page. */
+  schema?: Record<string, unknown>[];
 }
-const { title = site.title, noindex = false, navBase = '' } = Astro.props;
+const { title = site.title, noindex = false, navBase = '', description = site.description, schema = [] } = Astro.props;
+const isHome = Astro.url.pathname === '/';
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL('/og.png', site.url).href;
 
@@ -21,13 +27,14 @@ const person = {
   name: site.name,
   url: site.url,
   email: `mailto:${site.email}`,
-  image: new URL(site.portrait.src, site.url).href,
+  image: new URL(story.portrait.src, site.url).href,
   jobTitle: 'AI Education and Adoption Specialist',
-  description: site.description,
+  description: site.about,
   worksFor: { '@type': 'Organization', name: 'NAAMII', url: 'https://naamii.org' },
   hasOccupation: [
     { '@type': 'Occupation', name: 'AI trainer and facilitator' },
     { '@type': 'Occupation', name: 'AI researcher' },
+    { '@type': 'Occupation', name: 'Speaker' },
   ],
   address: { '@type': 'PostalAddress', addressLocality: 'Kathmandu', addressCountry: 'NP' },
   alumniOf: [
@@ -36,14 +43,17 @@ const person = {
   ],
   hasCredential: [
     { '@type': 'EducationalOccupationalCredential', name: 'CompTIA Security+', credentialCategory: 'certification' },
-    { '@type': 'EducationalOccupationalCredential', name: 'ISO/IEC 42001:2023 Lead Auditor', credentialCategory: 'certificate' },
+    { '@type': 'EducationalOccupationalCredential', name: 'ISO/IEC 42001:2023 Lead Auditor course', credentialCategory: 'certificate' },
     { '@type': 'EducationalOccupationalCredential', name: 'Certified in Cybersecurity (CC), ISC2', credentialCategory: 'certification' },
     { '@type': 'EducationalOccupationalCredential', name: 'MBA, Cybersecurity', credentialCategory: 'degree' },
   ],
   award: ['Best Marketing Team, AIESEC in Patan (two terms, 2021 to 2022)'],
   knowsAbout: [
+    'AI training',
     'AI literacy',
     'AI adoption',
+    'AI for government',
+    'Agentic AI',
     'Responsible AI',
     'AI governance',
     'Context engineering',
@@ -54,14 +64,85 @@ const person = {
   ],
   memberOf: [{ '@type': 'OrganizationRole', roleName: 'Secretary and founding member', memberOf: { '@type': 'Organization', name: 'GRCPN (Governance, Risk and Compliance Professional Network)', url: 'https://www.linkedin.com/company/grcpnorg/' } }],
   knowsLanguage: ['en', 'ne'],
-  sameAs: [site.linkedin, site.github],
+  sameAs: [site.linkedin, site.github, 'https://www.naamii.org/about/team-and-leadership/drabid_subedi'],
 };
+/** Recordings, questions and offers, described for search engines and AI assistants. */
+const videos = watch.items.map((w) => ({
+  '@type': 'VideoObject',
+  '@id': `${site.url}/#video-${w.id}`,
+  name: `${w.title} · ${w.source}`,
+  description: `${w.kind} with Drabid Subedi. ${w.source}, ${w.when}.`,
+  thumbnailUrl: `https://i.ytimg.com/vi/${w.id}/hqdefault.jpg`,
+  uploadDate: `${w.published}T00:00:00+05:45`,
+  duration: w.iso,
+  embedUrl: `https://www.youtube.com/embed/${w.id}`,
+  url: w.href,
+  about: { '@id': `${site.url}/#person` },
+}));
+const faqPage = {
+  '@type': 'FAQPage',
+  '@id': `${site.url}/#faq`,
+  mainEntity: [...faq.items, ...kit.faq].map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+const offers = work.offers.map((o) => ({
+  '@type': 'Offer',
+  itemOffered: {
+    '@type': 'Service',
+    name: o.name,
+    description: `${plain(o.outcome)} ${o.length}, ${o.format.charAt(0).toLowerCase()}${o.format.slice(1)}. For ${o.audience.charAt(0).toLowerCase()}${o.audience.slice(1)}.`,
+    provider: { '@id': `${site.url}/#person` },
+    areaServed: { '@type': 'Country', name: 'Nepal' },
+    availableLanguage: ['English', 'Nepali'],
+  },
+}));
+const website = {
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  url: site.url,
+  name: site.name,
+  inLanguage: 'en',
+  publisher: { '@id': `${site.url}/#person` },
+};
+/** The home page carries the full picture. Other pages carry the person in brief, plus whatever describes that page. */
 const structured = {
   '@context': 'https://schema.org',
-  '@type': 'ProfilePage',
-  url: site.url,
-  name: site.title,
-  mainEntity: person,
+  '@graph': isHome
+    ? [
+        website,
+        {
+          '@type': 'ProfilePage',
+          '@id': `${site.url}/#profile`,
+          url: site.url,
+          name: site.title,
+          description: site.about,
+          isPartOf: { '@id': `${site.url}/#website` },
+          dateModified: site.modified,
+          mainEntity: { '@id': `${site.url}/#person` },
+        },
+        { ...person, makesOffer: offers, subjectOf: videos.map((v) => ({ '@id': v['@id'] })) },
+        ...videos,
+        faqPage,
+      ]
+    : [
+        website,
+        {
+          '@type': 'Person',
+          '@id': `${site.url}/#person`,
+          name: site.name,
+          url: site.url,
+          image: person.image,
+          jobTitle: person.jobTitle,
+          worksFor: person.worksFor,
+          address: person.address,
+          knowsLanguage: person.knowsLanguage,
+          sameAs: person.sameAs,
+        },
+        ...schema,
+      ],
 };
 ---
 
@@ -72,14 +153,14 @@ const structured = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="description" content={site.description} />
+    <meta name="description" content={description} />
     <meta name="author" content={site.name} />
     <link rel="canonical" href={canonical} />
 
-    <meta property="og:type" content="profile" />
+    <meta property="og:type" content={isHome ? 'profile' : 'website'} />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={site.title} />
-    <meta property="og:description" content={site.description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
@@ -87,8 +168,8 @@ const structured = {
     <meta property="og:image:alt" content="Drabid Subedi: I teach people to work with AI, and institutions to trust it." />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={site.title} />
-    <meta name="twitter:description" content={site.description} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
     <meta name="theme-color" content="#fbfaf8" />
@@ -129,6 +210,13 @@ const structured = {
     </main>
 
     <!-- The full-screen photo viewer. The script fills it in when a photo is opened. -->
+    <dialog class="lb yt" data-player aria-label="Video player">
+      <div class="lb__top">
+        <p class="lb__count" data-yt-name></p>
+        <button class="lb__btn" type="button" data-yt-close aria-label="Close the video"><Icon name="close" size={18} /></button>
+      </div>
+      <div class="yt__stage" data-yt-stage></div>
+    </dialog>
     <dialog class="lb" data-lightbox aria-label="Photo viewer">
       <div class="lb__top">
         <p class="lb__count" data-lb-count></p>
@@ -201,6 +289,13 @@ const structured = {
           menuBtn.setAttribute('aria-expanded', String(open));
           menuBtn.textContent = open ? 'Close' : 'Menu';
           document.body.style.overflow = open ? 'hidden' : '';
+          /* While the menu covers the page, the page behind it is out of reach, and focus starts on the first link. */
+          var main = document.getElementById('main');
+          if (main) main.toggleAttribute('inert', open);
+          if (open) {
+            var first = $('.nav__links a', nav);
+            if (first) first.focus();
+          }
         }
         if (nav && menuBtn) {
           menuBtn.addEventListener('click', function () {
@@ -263,6 +358,9 @@ const structured = {
         if (window.matchMedia('(max-width: 900px)').matches) {
           $$('[data-ses]').forEach(function (d, i) {
             if (i) d.open = false;
+          });
+          $$('[data-fold]').forEach(function (d) {
+            d.open = false;
           });
         }
         if (window.matchMedia('(max-width: 640px)').matches) {
@@ -363,6 +461,39 @@ const structured = {
             btn.setAttribute('aria-label', on ? 'Play the moving list' : 'Pause the moving list');
           });
         });
+
+        /* Recordings play on the page: the player is only loaded when a recording is opened. Without it, the link opens YouTube. */
+        var player = $('[data-player]');
+        if (player && player.showModal) {
+          var stage = $('[data-yt-stage]', player);
+          var ytName = $('[data-yt-name]', player);
+          document.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('a[data-yt]');
+            if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+            var id = a.getAttribute('data-yt');
+            if (!/^[\w-]{6,20}$/.test(id || '')) return;
+            e.preventDefault();
+            var title = a.getAttribute('data-yt-title') || 'Recording';
+            var frame = document.createElement('iframe');
+            frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+            frame.title = title;
+            frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+            frame.allowFullscreen = true;
+            frame.referrerPolicy = 'strict-origin-when-cross-origin';
+            stage.replaceChildren(frame);
+            ytName.textContent = title;
+            player.showModal();
+          });
+          $('[data-yt-close]', player).addEventListener('click', function () {
+            player.close();
+          });
+          player.addEventListener('click', function (e) {
+            if (e.target === player || e.target === stage) player.close();
+          });
+          player.addEventListener('close', function () {
+            stage.replaceChildren();
+          });
+        }
 
         /* Photo viewer */
         var dlg = $('[data-lightbox]');
@@ -631,6 +762,20 @@ const structured = {
     background: rgba(9, 8, 20, 0.9);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
+  }
+  /* The video player: one 16:9 frame, centred. */
+  .yt__stage {
+    display: grid;
+    place-items: center;
+    padding: clamp(12px, 3vw, 40px);
+  }
+  .yt__stage iframe {
+    width: min(100%, calc((100dvh - 140px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: var(--r-md);
+    background: #000;
+    box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
   }
   .lb__top {
     display: flex;

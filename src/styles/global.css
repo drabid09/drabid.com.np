@@ -354,6 +354,34 @@ summary::-webkit-details-marker {
   max-width: 18ch;
 }
 
+/*
+ * Key words: the few phrases a reader should catch at a glance, set in the colour of their field.
+ * In running text a soft marker sits under them and is drawn in as the line appears. In headlines they turn italic.
+ * Write them in src/data/site.ts as {blue|like this}.
+ */
+.k {
+  color: var(--hue-t);
+  font-weight: 600;
+  background: linear-gradient(color-mix(in srgb, var(--hue-edge) 35%, transparent), color-mix(in srgb, var(--hue-edge) 35%, transparent)) no-repeat 0 94% / 100% 0.44em;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.display .k {
+  font-weight: 400;
+  font-style: italic;
+  background: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion [data-reveal] .k {
+    background-size: 0% 0.44em;
+    transition: background-size 0.9s var(--ease-out) 0.5s;
+  }
+  .motion [data-reveal].is-in .k {
+    background-size: 100% 0.44em;
+  }
+}
+
 /* The five-square mark: the four colours with white between, used wherever the site signs its name. */
 .flags {
   display: inline-flex;
@@ -552,6 +580,21 @@ summary::-webkit-details-marker {
     flex: 0 0 86%;
     scroll-snap-align: start;
   }
+  /* Cards in a rail do not wait to be revealed: they would shift the rail and fade in late. */
+  .motion .swipe > [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+@media (max-width: 760px) and (hover: hover) and (pointer: fine) {
+  .swipe {
+    scrollbar-width: thin;
+  }
+  .swipe::-webkit-scrollbar {
+    display: block;
+    height: 8px;
+  }
 }
 
 /* Scroll progress: the five colours fill from left to right as the page is read. */
@@ -669,4 +712,28 @@ summary::-webkit-details-marker {
     block-size: auto !important;
     content-visibility: visible !important;
   }
+  .motion [data-reveal],
+  .motion [data-reveal] > span,
+  .motion [data-reveal] img {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .story__moral span {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  .oc__item svg * {
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+/* The focus ring turns white on the dark surfaces, where the blue one would be hard to see. */
+.ct :focus-visible,
+.bk__card :focus-visible,
+.lp__ask :focus-visible,
+.stage :focus-visible,
+.tile:focus-visible,
+.lb :focus-visible {
+  outline-color: #fff;
 }

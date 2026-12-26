@@ -1,0 +1,1280 @@
+---
+/**
+ * The speaker one-sheet: the page an organiser forwards or prints for the people who approve a booking.
+ * Every word comes from src/data/site.ts. On screen it is a white sheet on the ivory page; on paper it is one A4 page.
+ */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Flags from '../components/Flags.astro';
+import Photo from '../components/Photo.astro';
+import { site, hero, kit, expertise, work, teaching, testimonials, credentials, watch, contact } from '../data/site';
+import { rich } from '../lib/rich';
+
+/** The two recommendations quoted on the sheet. */
+const quoted = ['Alok Khatri', 'Binaya Ratna Shakya'];
+const voices = testimonials.items.filter((t) => quoted.includes(t.name));
+const bio = kit.bios[0];
+const papers = [...credentials.education, ...credentials.certifications];
+/** A web address as it is written on paper: no protocol, no www. */
+const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+
+<Base title="Speaker one-sheet | Drabid Subedi, AI trainer and speaker" description="One printable page for organisers: bio, sessions, numbers, where Drabid Subedi has trained and spoken, recordings, an MC introduction and contact." navBase="/">
+  <div class="sheet-page">
+    <div class="sheet-bar sheet-noprint">
+      <a class="link sheet-back" href="/"><Icon name="left" size={14} />Back to the home page</a>
+      <button class="btn btn--small sheet-print" type="button" data-sheet-print>
+        Print or save as PDF<span class="btn__dot"><Icon name="download" size={14} /></span>
+      </button>
+    </div>
+
+    <article class="sheet" aria-labelledby="sheet-name">
+      <header class="sheet-head">
+        <p class="sheet-mark"><Flags /><span>Speaker one-sheet</span></p>
+        <h1 class="display sheet-name" id="sheet-name">{site.name}</h1>
+        <p class="sheet-role">{hero.eyebrow}</p>
+        <p class="display sheet-claim"><span>{hero.headline.first}</span>{' '}<span>{hero.headline.second} <em>{hero.headline.accent}</em></span></p>
+        <p class="lede sheet-lede" set:html={rich(hero.lede)} />
+        <figure class="plate sheet-photo">
+          <Photo photo={kit.headshot.preview} sizes="(max-width: 640px) 112px, 212px" eager />
+        </figure>
+      </header>
+
+      <section class="sheet-nums" aria-labelledby="sheet-h-nums">
+        <h2 class="visually-hidden" id="sheet-h-nums">In numbers</h2>
+        <dl class="sheet-nums__list">
+          {
+            hero.stats.map((s) => (
+              <div class="sheet-num" data-hue={s.hue}>
+                <dt>{s.label}</dt>
+                <dd class="display">{s.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <div class="sheet-body">
+        <div class="sheet-col sheet-col--a">
+          <section class="sheet-sec sheet-bio" data-hue="blue" aria-labelledby="sheet-h-bio">
+            <div class="sheet-top">
+              <h2 class="eyebrow sheet-h" id="sheet-h-bio">{bio.name}</h2>
+              <p class="meta">{bio.words}</p>
+            </div>
+            <p class="sheet-text">{bio.text}</p>
+          </section>
+
+          <section class="sheet-sec sheet-teach" data-hue={expertise.method.hue} aria-labelledby="sheet-h-teach">
+            <div class="sheet-top">
+              <h2 class="eyebrow sheet-h" id="sheet-h-teach">{expertise.method.label}</h2>
+            </div>
+            <p class="display sheet-say" set:html={rich(expertise.method.statement)} />
+            <p class="sheet-motto">{expertise.method.rule}</p>
+          </section>
+
+          <section class="sheet-sec sheet-words" data-hue="yellow" aria-labelledby="sheet-h-words">
+            <div class="sheet-top">
+              <h2 class="eyebrow sheet-h" id="sheet-h-words">In their words</h2>
+            </div>
+            <div class="sheet-voices">
+              {
+                voices.map((t) => (
+                  <figure class="sheet-voice" data-hue={t.hue}>
+                    <blockquote>
+                      <p>{t.quote}</p>
+                    </blockquote>
+                    <figcaption>
+                      <strong>{t.name}</strong>
+                      <span>{t.role}</span>
+                    </figcaption>
+                  </figure>
+                ))
+              }
+            </div>
+          </section>
+
+          <section class="sheet-sec sheet-creds" data-hue="green" aria-labelledby="sheet-h-creds">
+            <div class="sheet-top">
+              <h2 class="eyebrow sheet-h" id="sheet-h-creds">{credentials.headline}</h2>
+            </div>
+            <ul class="sheet-creds__list">
+              {
+                papers.map((c) => (
+                  <li>
+                    <strong>{c.name}</strong>
+                    <span>{c.detail}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+        </div>
+
+        <div class="sheet-col sheet-col--b">
+          <section class="sheet-sec sheet-offers" data-hue="blue" aria-labelledby="sheet-h-offers">
+            <div class="sheet-top">
+              <h2 class="eyebrow sheet-h" id="sheet-h-offers">Sessions</h2>
+            </div>
+            <ol class="sheet-offers__list">
+              {
+                work.offers.map((o) => (
+                  <li class="sheet-offer" data-hue={o.hue}>
+                    <div class="sheet-offer__top">
+                      <h3 class="display sheet-offer__name">{o.name}</h3>
+                      <ul class="sheet-offer__meta">
+                        <li class="chip">{o.length}</li>
+                        <li class="chip">{o.format}</li>
+                      </ul>
+                    </div>
+                    <p class="sheet-offer__out">{o.outcome}</p>
+                    <p class="sheet-offer__for">
+                      <span class="meta">For</span> {o.audience}
+                    </p>
+                  </li>
+                ))
+              }
+            </ol>
+          </section>
+
+          <section class="sheet-sec sheet-recs" data-hue="red" aria-labelledby="sheet-h-recs">
+            <div class="sheet-top">
+              <h2 class="eyebrow sheet-h" id="sheet-h-recs">Recordings</h2>
+            </div>
+            <ul class="sheet-recs__list">
+              {
+                watch.items.map((w) => (
+                  <li class="sheet-rec" data-hue={w.hue}>
+                    <a href={w.href} target="_blank" rel="noopener noreferrer">
+                      <span class="sheet-rec__play" aria-hidden="true">
+                        <Icon name="play" size={14} />
+                      </span>
+                      <span class="sheet-rec__title">{w.title}</span>
+                      <span class="sheet-rec__src">
+                        {w.source} · {w.length}
+                      </span>
+                      <span class="meta sheet-rec__url">{bare(w.href)}</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+        </div>
+
+        <div class="sheet-col sheet-col--c">
+          <section class="sheet-sec sheet-rooms" data-hue="red" aria-labelledby="sheet-h-rooms">
+            <div class="sheet-top">
+              <h2 class="eyebrow sheet-h" id="sheet-h-rooms">{teaching.roomsTitle}</h2>
+            </div>
+            <div class="sheet-rooms__list">
+              {
+                teaching.rooms.map((r) => (
+                  <div class="sheet-room" data-hue={r.hue}>
+                    <h3 class="sheet-room__title">{r.title}</h3>
+                    <ul>
+                      {r.names.map((n) =>
+                        typeof n === 'string' ? (
+                          <li>{n}</li>
+                        ) : (
+                          <li>{n.name} <span class="sheet-room__note">{n.note}</span></li>
+                        ),
+                      )}
+                    </ul>
+                  </div>
+                ))
+              }
+            </div>
+          </section>
+
+          <section class="sheet-sec sheet-mc" data-hue="red" aria-labelledby="sheet-h-mc">
+            <div class="sheet-top">
+              <h2 class="eyebrow sheet-h" id="sheet-h-mc">For the MC</h2>
+              <p class="meta">{kit.intro.words}</p>
+            </div>
+            <p class="sheet-text sheet-mc__text">{kit.intro.text}</p>
+          </section>
+        </div>
+      </div>
+
+      <section class="sheet-contact" aria-labelledby="sheet-h-contact">
+        <div class="sheet-top">
+          <h2 class="eyebrow sheet-h" id="sheet-h-contact">{contact.label}</h2>
+        </div>
+        <div class="sheet-contact__grid">
+          <div class="sheet-contact__main">
+            <ul class="sheet-reach">
+              <li>
+                <span class="meta">Email</span>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+              </li>
+              <li>
+                <span class="meta">Web</span>
+                <a href={site.url} rel="noopener">{bare(site.url)}</a>
+              </li>
+              <li>
+                <span class="meta">LinkedIn</span>
+                <a href={site.linkedin} target="_blank" rel="noopener noreferrer">{bare(site.linkedin)}</a>
+              </li>
+            </ul>
+            <p class="sheet-contact__note">{work.lede}</p>
+          </div>
+          <div class="sheet-contact__book">
+            <h3 class="sheet-sub">How booking works</h3>
+            <ol class="sheet-steps">
+              {
+                work.steps.map((s, i) => (
+                  <li>
+                    <span class="display" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    <p>{s}</p>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+      </section>
+    </article>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var btn = document.querySelector('[data-sheet-print]');
+      if (btn)
+        btn.addEventListener('click', function () {
+          window.print();
+        });
+    })();
+  </script>
+</Base>
+
+<style is:global>
+  /*
+   * The speaker one-sheet. The rules up to the first media query are the one-column sheet, shared by every screen
+   * and by paper. Wide screens and paper then each add their own grid. Screen breakpoints say "screen" on purpose:
+   * a printed A4 page is about 710px wide and would otherwise pick up the phone or tablet layout.
+   */
+  .sheet-page {
+    padding: calc(var(--nav-h) + clamp(12px, 2vw, 28px)) clamp(10px, 3vw, 32px) clamp(40px, 6vw, 88px);
+  }
+  .sheet-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    max-width: 920px;
+    margin: 0 auto 16px;
+    padding-inline: 6px;
+  }
+  .sheet-back {
+    font-size: var(--t-small);
+  }
+  @media (hover: hover) {
+    .sheet-back:hover svg {
+      transform: translateX(-3px);
+    }
+  }
+
+  .sheet {
+    --sheet-pad: clamp(20px, 5.2vw, 56px);
+    --sheet-gap: clamp(28px, 3.6vw, 40px);
+    position: relative;
+    max-width: 920px;
+    margin-inline: auto;
+    padding: calc(var(--sheet-pad) + 6px) var(--sheet-pad) var(--sheet-pad);
+    border-radius: var(--r-lg);
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px var(--line), var(--shadow-2);
+    overflow: hidden;
+  }
+  /* The five colours of the mark, as a band along the top edge of the sheet. */
+  .sheet::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--blue) 0 20%, var(--line-2) 20% 40%, var(--red) 40% 60%, var(--green) 60% 80%, var(--yellow) 80% 100%);
+  }
+
+  /* Header: the name, what Drabid does, the claim, and the headshot. */
+  .sheet-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(84px, 26vw, 112px);
+    grid-template-areas:
+      'mark mark'
+      'name photo'
+      'role photo'
+      'claim claim'
+      'lede lede';
+    column-gap: 16px;
+    align-items: start;
+  }
+  .sheet-mark {
+    grid-area: mark;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-family: var(--mono);
+    font-size: var(--t-micro);
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .sheet-name {
+    grid-area: name;
+    font-size: clamp(2.75rem, 10vw, 4.75rem);
+    line-height: 0.94;
+    letter-spacing: -0.024em;
+  }
+  .sheet-role {
+    grid-area: role;
+    margin-top: 12px;
+    font-family: var(--mono);
+    font-size: var(--t-micro);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .sheet-claim {
+    grid-area: claim;
+    margin-top: 22px;
+    font-size: clamp(1.625rem, 5.4vw, 2.375rem);
+    line-height: 1.04;
+  }
+  /* The closing words carry the site's one gradient, as they do on the home page. */
+  .sheet-claim em {
+    background: var(--dusk);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-right: 0.08em;
+  }
+  .sheet-lede {
+    grid-area: lede;
+    margin-top: 14px;
+    max-width: 38em;
+    font-size: clamp(1rem, 1.6vw, 1.0625rem);
+    line-height: 1.5;
+  }
+  .sheet-photo {
+    --plate-r: var(--r-sm);
+    grid-area: photo;
+    aspect-ratio: 4 / 5;
+  }
+
+  /* In numbers: four figures, one per colour. */
+  .sheet-nums {
+    margin-top: var(--sheet-gap);
+  }
+  .sheet-nums__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
+  }
+  .sheet-num {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+    padding-top: 12px;
+    border-top: 3px solid var(--hue);
+  }
+  .sheet-num dd {
+    font-size: clamp(2.25rem, 6vw, 3rem);
+    color: var(--hue-t);
+    font-variant-numeric: tabular-nums;
+  }
+  .sheet-num dt {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--ink-3);
+    max-width: 24ch;
+  }
+
+  /* The body: three groups of sections. One column here; two on a wide screen; three on paper. */
+  .sheet-body {
+    display: grid;
+    gap: var(--sheet-gap);
+    margin-top: var(--sheet-gap);
+  }
+  .sheet-col {
+    position: relative;
+    display: grid;
+    gap: var(--sheet-gap);
+    align-content: start;
+    min-width: 0;
+  }
+  .sheet-sec {
+    min-width: 0;
+  }
+  /* Every section opens the same way: its name, a square of its colour, and an ink hairline. */
+  .sheet-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .sheet-h {
+    color: var(--ink);
+  }
+  .sheet-top .meta {
+    flex: none;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+  }
+  .sheet-text {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  /* How I teach */
+  .sheet-say {
+    font-size: clamp(1.4375rem, 2.8vw, 1.75rem);
+    line-height: 1.12;
+  }
+  .sheet-motto {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 6px 13px 6px 11px;
+    border: 1px solid var(--hue-edge);
+    border-radius: 999px;
+    background: var(--hue-bg);
+    color: var(--hue-t);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .sheet-motto::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 1.5px;
+    background: var(--hue);
+  }
+
+  /* In their words */
+  .sheet-voices {
+    display: grid;
+    gap: 20px;
+  }
+  .sheet-voice {
+    display: grid;
+    gap: 8px;
+    padding-left: 14px;
+    border-left: 2px solid var(--hue);
+  }
+  .sheet-voice blockquote {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    letter-spacing: -0.006em;
+    text-wrap: pretty;
+  }
+  .sheet-voice blockquote p::before {
+    content: '\201C';
+  }
+  .sheet-voice blockquote p::after {
+    content: '\201D';
+  }
+  .sheet-voice figcaption {
+    display: grid;
+    gap: 1px;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--ink-3);
+  }
+  .sheet-voice figcaption strong {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Credentials */
+  .sheet-creds__list li {
+    display: grid;
+    gap: 1px;
+    padding-block: 9px;
+    border-top: 1px solid var(--line);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--ink-3);
+  }
+  .sheet-creds__list li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .sheet-creds__list li:last-child {
+    padding-bottom: 0;
+  }
+  .sheet-creds__list strong {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Sessions */
+  .sheet-offer {
+    display: grid;
+    gap: 6px;
+    padding-block: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .sheet-offer:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .sheet-offer:last-child {
+    padding-bottom: 0;
+  }
+  .sheet-offer__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+  }
+  .sheet-offer__name {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    font-size: 1.4375rem;
+    line-height: 1.08;
+  }
+  .sheet-offer__name::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--hue);
+    transform: translateY(-2px);
+  }
+  .sheet-offer__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .sheet-offer__meta .chip {
+    padding: 3px 10px;
+    font-size: 0.75rem;
+  }
+  .sheet-offer__out {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .sheet-offer__for {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--ink-3);
+  }
+  .sheet-offer__for .meta {
+    margin-right: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--hue-t);
+  }
+
+  /* Recordings: each row is one link, with its address written out so it survives on paper. */
+  .sheet-rec a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2px 12px;
+    align-items: start;
+    padding-block: 11px;
+    border-top: 1px solid var(--line);
+    text-decoration: none;
+  }
+  .sheet-rec:first-child a {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .sheet-rec:last-child a {
+    padding-bottom: 0;
+  }
+  .sheet-rec__play {
+    grid-row: 1 / span 3;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--hue-edge);
+    border-radius: 50%;
+    background: var(--hue-bg);
+    color: var(--hue-t);
+  }
+  .sheet-rec__title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+    transition: color 0.2s;
+  }
+  .sheet-rec__src {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--ink-3);
+  }
+  .sheet-rec__url {
+    color: var(--hue-t);
+    overflow-wrap: anywhere;
+  }
+  @media (hover: hover) {
+    .sheet-rec a:hover .sheet-rec__title {
+      color: var(--hue-t);
+    }
+  }
+
+  /* Where I have trained and spoken: an index of rooms, one row per kind. */
+  .sheet-room {
+    display: grid;
+    gap: 4px;
+    padding-block: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .sheet-room:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .sheet-room:last-child {
+    padding-bottom: 0;
+  }
+  .sheet-room__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: var(--t-micro);
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--hue-t);
+  }
+  .sheet-room__title::before {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 1.5px;
+    background: var(--hue);
+  }
+  .sheet-room ul {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .sheet-room li {
+    display: inline;
+  }
+  /* A dot between names, kept on the line of the name before it: no-break space, middle dot, space. */
+  .sheet-room li:not(:last-child)::after {
+    content: '\a0\b7\20';
+    font-weight: 700;
+    color: var(--hue-t);
+  }
+  .sheet-room__note {
+    font-size: 0.9em;
+    font-weight: 400;
+    color: var(--ink-3);
+  }
+  .sheet-room__note::before {
+    content: '(';
+  }
+  .sheet-room__note::after {
+    content: ')';
+  }
+
+  /* For the MC: the words to read out, set apart on a quiet panel. */
+  .sheet-mc__text {
+    padding: 16px 18px;
+    border-radius: var(--r-sm);
+    background: var(--page);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  /* Contact and how booking works close the sheet, on the same ink card the home page uses for booking. */
+  .sheet-contact {
+    --ink: #f6f5fb;
+    --ink-2: #d0cee2;
+    --ink-3: #b2b0c8;
+    --line: rgba(255, 255, 255, 0.16);
+    position: relative;
+    margin-top: var(--sheet-gap);
+    padding: clamp(20px, 3.4vw, 32px);
+    border-radius: var(--r-md);
+    background: #17162b;
+    color: var(--ink);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .sheet-contact::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: -12%;
+    top: -60%;
+    width: 62%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(83, 87, 217, 0.55), transparent);
+    filter: blur(20px);
+  }
+  .sheet-contact .sheet-top {
+    border-bottom-color: rgba(255, 255, 255, 0.3);
+  }
+  .sheet-contact .sheet-h::before {
+    background: #b3b5ff;
+  }
+  .sheet-contact :focus-visible {
+    outline-color: #b3b5ff;
+  }
+  .sheet-contact__grid {
+    display: grid;
+    gap: 20px;
+  }
+  .sheet-reach {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px 32px;
+  }
+  .sheet-reach li {
+    display: grid;
+    gap: 1px;
+    min-width: 0;
+  }
+  .sheet-reach li:first-child {
+    flex: 1 1 100%;
+  }
+  .sheet-reach .meta {
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+  }
+  .sheet-reach a {
+    justify-self: start;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.36);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  .sheet-reach li:first-child a {
+    font-family: var(--serif);
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.012em;
+    text-underline-offset: 5px;
+  }
+  @media (hover: hover) {
+    .sheet-reach a:hover {
+      color: #b3b5ff;
+      text-decoration-color: currentColor;
+    }
+  }
+  .sheet-contact__note {
+    margin-top: 16px;
+    max-width: 36em;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .sheet-contact__book {
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .sheet-sub {
+    font-family: var(--mono);
+    font-size: var(--t-micro);
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .sheet-steps {
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .sheet-steps li {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 8px;
+    align-items: baseline;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+  .sheet-steps .display {
+    font-size: 1.5rem;
+    font-style: italic;
+    color: #b3b5ff;
+  }
+
+  /* From a large phone up: the headshot stands beside the whole header, and the figures sit in one row. */
+  @media screen and (min-width: 641px) {
+    .sheet-head {
+      grid-template-columns: minmax(0, 1fr) clamp(150px, 24%, 212px);
+      grid-template-areas:
+        'mark photo'
+        'name photo'
+        'role photo'
+        'claim photo'
+        'lede photo';
+      grid-template-rows: auto auto auto auto 1fr;
+      column-gap: clamp(24px, 4vw, 44px);
+    }
+    .sheet-claim > span {
+      display: block;
+    }
+    .sheet-photo {
+      --plate-r: var(--r-md);
+    }
+    .sheet-nums__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0 clamp(16px, 2.6vw, 28px);
+    }
+    .sheet-room {
+      grid-template-columns: 124px minmax(0, 1fr);
+      gap: 16px;
+      align-items: baseline;
+    }
+    .sheet-contact__grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: clamp(24px, 4vw, 44px);
+    }
+    .sheet-contact__book {
+      padding: 0 0 0 clamp(24px, 4vw, 44px);
+      border-top: 0;
+      border-left: 1px solid var(--line);
+    }
+  }
+
+  /* Wide screens: the person on the left, what can be booked on the right, then the rooms and the MC's words across. */
+  @media screen and (min-width: 861px) {
+    .sheet-body {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(32px, 4.6vw, 52px);
+    }
+    .sheet-col--c {
+      grid-column: 1 / -1;
+    }
+    .sheet-mc__text {
+      padding: 22px 26px;
+      columns: 2;
+      column-gap: clamp(32px, 4.6vw, 52px);
+    }
+  }
+
+  /*
+   * Paper: one A4 page. Three columns with hairlines between them, small type, no shadows or washes.
+   * Colour is forced only on the small accents (squares, the top band, marked key words), so it prints
+   * even when the browser leaves backgrounds out.
+   */
+  @page {
+    size: A4;
+    margin: 11mm;
+  }
+  @media print {
+    /* Paper is always dark ink on white, whichever theme is switched on. */
+    :root:root,
+    :root:root[data-theme='dark'] {
+      --page: #fbfaf8;
+      --page-2: #f4f2ee;
+      --card: #ffffff;
+      --ink: #17162b;
+      --ink-2: #37364d;
+      --ink-3: #52516a;
+      --ink-4: #6a6982;
+      --line: #e9e6e0;
+      --line-2: #d5d1c9;
+      --blue: #5357d9;
+      --blue-t: #4346c2;
+      --blue-bg: #f0f0fe;
+      --blue-edge: #cdcefa;
+      --red: #e0406a;
+      --red-t: #bf2450;
+      --red-bg: #fdeef1;
+      --red-edge: #f7c3ce;
+      --green: #1b9a7b;
+      --green-t: #12755d;
+      --green-bg: #e7f6f0;
+      --green-edge: #aedccb;
+      --yellow: #eda01c;
+      --yellow-t: #96580a;
+      --yellow-bg: #fef5dd;
+      --yellow-edge: #f2d48b;
+      color-scheme: light;
+    }
+    html,
+    body {
+      background: #fff !important;
+    }
+    body {
+      color: var(--ink);
+    }
+    .lb,
+    dialog,
+    .sheet-noprint {
+      display: none !important;
+    }
+    .sheet-page {
+      padding: 0;
+    }
+    .sheet {
+      --sheet-gap: 3.1mm;
+      max-width: none;
+      padding: 3.1mm 0 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+      overflow: visible;
+      font-size: 7.4pt;
+      line-height: 1.32;
+      orphans: 2;
+      widows: 2;
+    }
+    .sheet a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .sheet::before {
+      height: 1.2mm;
+    }
+    .sheet::before,
+    .sheet .flags i,
+    .sheet .eyebrow::before,
+    .sheet .k,
+    .sheet-motto,
+    .sheet-motto::before,
+    .sheet-offer__name::before,
+    .sheet-room__title::before {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .sheet-head,
+    .sheet-nums,
+    .sheet-sec,
+    .sheet-offer,
+    .sheet-voice,
+    .sheet-rec,
+    .sheet-room,
+    .sheet-creds__list li,
+    .sheet-contact {
+      break-inside: avoid;
+    }
+
+    /* Labels */
+    .sheet .eyebrow,
+    .sheet-mark,
+    .sheet-role,
+    .sheet-room__title,
+    .sheet-sub {
+      font-size: 6pt;
+      letter-spacing: 0.08em;
+    }
+    .sheet .meta {
+      font-size: 5.6pt;
+    }
+    .sheet .eyebrow {
+      gap: 1.3mm;
+    }
+    .sheet .eyebrow::before {
+      width: 1.6mm;
+      height: 1.6mm;
+      border-radius: 0.4mm;
+    }
+    .sheet .flags {
+      gap: 0.6mm;
+    }
+    .sheet .flags i {
+      width: 1.5mm;
+      height: 1.5mm;
+      border-radius: 0.35mm;
+    }
+
+    /* Header */
+    .sheet-head {
+      grid-template-columns: minmax(0, 1fr) 31mm;
+      grid-template-areas:
+        'mark photo'
+        'name photo'
+        'role photo'
+        'claim photo'
+        'lede photo';
+      grid-template-rows: auto auto auto auto 1fr;
+      column-gap: 7mm;
+    }
+    .sheet-mark {
+      gap: 1.8mm;
+      margin-bottom: 1.6mm;
+    }
+    .sheet-name {
+      font-size: 29pt;
+    }
+    .sheet-role {
+      margin-top: 1.3mm;
+      font-size: 6.4pt;
+    }
+    .sheet-claim {
+      margin-top: 2.4mm;
+      font-size: 15.5pt;
+    }
+    .sheet-claim em {
+      background: none;
+      color: var(--blue-t);
+    }
+    .sheet-lede {
+      margin-top: 1.6mm;
+      max-width: none;
+      font-size: 8.1pt;
+      line-height: 1.35;
+    }
+    .sheet-photo {
+      --plate-r: 2mm;
+    }
+
+    /* In numbers: each figure with its label beside it. */
+    .sheet-nums__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0 5mm;
+    }
+    .sheet-num {
+      flex-direction: row-reverse;
+      align-items: center;
+      gap: 2.2mm;
+      padding-top: 1.2mm;
+      border-top-width: 1.5pt;
+    }
+    .sheet-num dd {
+      font-size: 19pt;
+    }
+    .sheet-num dt {
+      flex: 1;
+      max-width: none;
+      font-size: 6.8pt;
+      line-height: 1.25;
+    }
+
+    /* Three columns, weighted to what they hold, with a hairline between each pair. The contact band keeps the same grid. */
+    .sheet-body,
+    .sheet-contact__grid {
+      grid-template-columns: minmax(0, 1.03fr) minmax(0, 1.07fr) minmax(0, 0.9fr);
+      gap: 0 7mm;
+    }
+    .sheet-col--b::before,
+    .sheet-col--c::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 -3.5mm;
+      border-left: 0.5pt solid var(--line-2);
+    }
+    .sheet-top {
+      gap: 2mm;
+      margin-bottom: 1.5mm;
+      padding-bottom: 0.9mm;
+      border-bottom-width: 0.6pt;
+    }
+    .sheet-text,
+    .sheet-offer__out,
+    .sheet-room ul,
+    .sheet-steps li,
+    .sheet-contact__note,
+    .sheet-rec__title,
+    .sheet-creds__list strong {
+      font-size: 7.4pt;
+      line-height: 1.32;
+    }
+    .sheet-offer__for,
+    .sheet-voice figcaption,
+    .sheet-voice figcaption strong,
+    .sheet-creds__list li,
+    .sheet-rec__src {
+      font-size: 6.8pt;
+      line-height: 1.3;
+    }
+
+    .sheet-say {
+      font-size: 12pt;
+      line-height: 1.08;
+    }
+    .sheet-motto {
+      gap: 1.2mm;
+      margin-top: 1.6mm;
+      padding: 0.5mm 2.2mm 0.5mm 1.8mm;
+      border-width: 0.5pt;
+      font-size: 6.8pt;
+    }
+    .sheet-motto::before {
+      width: 1.2mm;
+      height: 1.2mm;
+    }
+
+    .sheet-voices {
+      gap: 2mm;
+    }
+    .sheet-voice {
+      gap: 0.7mm;
+      padding-left: 2mm;
+      border-left-width: 1.2pt;
+    }
+    .sheet-voice blockquote {
+      font-size: 9.2pt;
+      line-height: 1.13;
+    }
+
+    /* Each credential runs on as one line or two: the name, then its detail. */
+    .sheet-creds__list li {
+      display: block;
+      padding-block: 0.9mm;
+      border-top-width: 0.5pt;
+    }
+    .sheet-creds__list strong {
+      margin-right: 1.2mm;
+    }
+
+    .sheet-offer {
+      gap: 0.5mm;
+      padding-block: 1.3mm;
+      border-top-width: 0.5pt;
+    }
+    .sheet-offer__top {
+      gap: 0.5mm 2mm;
+    }
+    .sheet-offer__name {
+      gap: 1.4mm;
+      font-size: 10.8pt;
+    }
+    .sheet-offer__name::before {
+      width: 1.5mm;
+      height: 1.5mm;
+      border-radius: 0.35mm;
+      transform: translateY(-0.3mm);
+    }
+    .sheet-offer__meta {
+      gap: 1mm;
+    }
+    .sheet-offer__meta .chip {
+      padding: 0 1.4mm;
+      border-width: 0.5pt;
+      border-color: var(--line-2);
+      background: none;
+      font-size: 6.2pt;
+      line-height: 1.45;
+    }
+    .sheet-offer__for .meta {
+      margin-right: 0.8mm;
+    }
+
+    .sheet-rec a {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.2mm;
+      padding-block: 1.1mm;
+      border-top-width: 0.5pt;
+    }
+    .sheet-rec__play {
+      display: none;
+    }
+
+    .sheet-room {
+      gap: 0.4mm;
+      padding-block: 1.1mm;
+      border-top-width: 0.5pt;
+    }
+    .sheet-room__title {
+      gap: 1.3mm;
+    }
+    .sheet-room__title::before {
+      width: 1.4mm;
+      height: 1.4mm;
+      border-radius: 0.35mm;
+    }
+
+    .sheet-mc__text {
+      padding: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+    }
+
+    /* Contact: the ink card becomes a band under a heavy rule, in the same three columns as the page. */
+    .sheet-contact {
+      --ink: #17162b;
+      --ink-2: #37364d;
+      --ink-3: #52516a;
+      --line: #e9e6e0;
+      padding: 1.6mm 0 0;
+      border-top: 1.4pt solid var(--ink);
+      border-radius: 0;
+      background: none;
+      overflow: visible;
+    }
+    .sheet-contact::before {
+      display: none;
+    }
+    .sheet-contact .sheet-top {
+      margin-bottom: 0.8mm;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .sheet-contact .sheet-h::before {
+      background: var(--blue);
+    }
+    .sheet-contact__main {
+      display: contents;
+    }
+    .sheet-reach {
+      display: grid;
+      gap: 0.3mm;
+      align-content: start;
+    }
+    .sheet-reach .meta {
+      display: none;
+    }
+    .sheet-reach a {
+      font-size: 7.2pt;
+      line-height: 1.33;
+    }
+    .sheet-reach li:first-child a {
+      font-size: 13.5pt;
+      line-height: 1.1;
+    }
+    .sheet-contact__note {
+      margin-top: 0;
+      max-width: none;
+    }
+    .sheet-contact__book {
+      padding: 0;
+      border: 0;
+    }
+    .sheet-steps {
+      gap: 0.2mm;
+      margin-top: 0.7mm;
+    }
+    .sheet-steps li {
+      grid-template-columns: 3mm minmax(0, 1fr);
+      gap: 1mm;
+    }
+    .sheet-steps .display {
+      font-size: 9.5pt;
+      color: var(--blue-t);
+    }
+  }
+</style>

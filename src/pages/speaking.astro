@@ -1,0 +1,214 @@
+---
+/**
+ * /speaking/ : for an event organiser, college coordinator or hackathon organiser who needs a speaker on AI or
+ * cybersecurity, a panel moderator, a hackathon judge or an MC in Nepal.
+ * The words are passed to the shared template in src/components/Landing.astro.
+ * Rule: every fact on this page is already in src/data/site.ts. Change a fact there, then here.
+ */
+import Landing from '../components/Landing.astro';
+import type { LandingSection } from '../components/Landing.astro';
+import { teaching } from '../data/site';
+
+/** The lectern photo from Sunway College Kathmandu, as listed in `teaching.photos`. */
+const photo = teaching.photos.find((p) => p.src.includes('speaking-sunway-college'));
+
+const sections: LandingSection[] = [
+  {
+    id: 'talks',
+    title: 'Talks and guest lectures on AI and cybersecurity',
+    paras: [
+      'I am a {red|speaker on AI} for events in Nepal: conferences, colleges and youth programmes. At NAAMII I design and teach AI Native, an AI literacy programme for people who do not write code.',
+      'Before that I spent five years in cybersecurity and GRC at SecurityPal AI. If you need a {green|cybersecurity speaker}, I talk about careers in security and GRC, and security awareness for everyday work.',
+      'For colleges and universities I give a guest lecture on AI or on cybersecurity.',
+    ],
+    bullets: [
+      '{blue|AI at work}: for people who do not write code. Participants bring their own work problems, not technical skills.',
+      'A {blue|talk on responsible AI}: ethics, privacy and accountability, as in my session for NAXA with DPNet Nepal.',
+      '{green|Cybersecurity careers}: opportunities, career pathways and industry insights, as in my cybersecurity guest lecture at KIST College.',
+      '{green|Everyday security}: Cybersecurity Starts With You, on everyday habits that keep you safe, from eSewa and Khalti to OTP scams.',
+    ],
+  },
+  {
+    id: 'recordings',
+    title: 'Watch and listen before you book',
+    paras: [
+      'In 2024 I was not sure I had a story worth telling. I told it anyway, to colleagues at SecurityPal and then on stage at {red|The Storyyellers}. After that the stage kept calling.',
+      'Three recordings are on YouTube: a story on stage, a podcast and a live session.',
+    ],
+    cards: [
+      {
+        title: 'Overcoming Fear',
+        meta: 'Story on stage · 19 min',
+        text: 'A personal story about fear, told on stage at The Storyyellers, session 54, in July 2024.',
+        hue: 'red',
+      },
+      {
+        title: 'QA to marketing, marketing to operations lead',
+        meta: 'Podcast · 1 h 38 min',
+        text: 'I was a guest on the Be Nerd Podcast, season 2, episode 11, in June 2024: from quality analyst to marketing to operations lead.',
+        hue: 'green',
+      },
+      {
+        title: 'Building AI-Powered Products: From Idea to Prototype',
+        meta: 'Live session · 1 h 12 min',
+        text: 'A live session for Career Kaushal in June 2026, on going from using AI to building with it.',
+        hue: 'blue',
+      },
+    ],
+    link: { label: 'Play the recordings', href: '/#watch' },
+  },
+  {
+    id: 'panels-judging-hosting',
+    title: 'Panel moderator, hackathon judge and MC',
+    paras: [
+      'Not every event needs another talk. I am also a {red|panel moderator}, a {yellow|hackathon judge in Nepal} and an MC and event host in Kathmandu.',
+      'At EU Youth Fest 2026 I co-facilitated a Flash Hackathon with Youth Innovation Lab, where participants built web apps with AI chat tools.',
+    ],
+    cards: [
+      {
+        title: 'Panel moderator',
+        meta: 'YES Butwal · organised by NYEF',
+        text: "I moderated the panel {red|Digital Leadership in a Post-AI World} at YES Butwal, the young entrepreneurs' summit organised by NYEF.",
+        hue: 'red',
+      },
+      {
+        title: 'Hackathon judge',
+        meta: 'SXC Sandbox 2.0 · CodeYatra 2025',
+        text: "I judged SXC Sandbox 2.0, a national 48-hour hackathon at St. Xavier's College, and CodeYatra 2025 at Himalaya College of Engineering. I was also a judge for the Career Kaushal programme.",
+        hue: 'yellow',
+      },
+      {
+        title: 'MC and event host',
+        meta: 'Islington College Kathmandu',
+        text: "I helped organise the Islington Strategic Sprint 2026 and MC'd its opening and closing. I also hosted the MBA Meet and Greet, a networking dinner that brought mentors from 12 companies to more than 100 MBA students.",
+        hue: 'red',
+      },
+    ],
+  },
+  {
+    id: 'where',
+    title: 'Where I have spoken',
+    paras: [
+      "I have trained and spoken at {red|colleges, companies, public bodies and community events}, from Sunway College, St. Xavier's College and Kathmandu University to USYC 2026 and EU Youth Fest 2026. These are some of the talks.",
+    ],
+    bullets: [
+      '{green|OWASP Kathmandu Meetup 0x07}, 26 April 2025: speaker at the chapter meetup run with GRCPN at SecurityPal, with talks, a capture-the-flag challenge and 221 participants.',
+      'KIST College, 18 June 2026: Cybersecurity in Nepal, a guest lecture for BIT students.',
+      'Westminster College, 31 March 2026: an IT leadership session on IT trends and career pathways, with AIESEC.',
+      'YES Nepal at Samriddhi College, June 2025: a talk on navigating complex challenges in tech and cybersecurity, at the AIESEC youth event.',
+      'Kathmandu University: invited speaker.',
+      'The Storyyellers, session 54, at Moksh, Jhamsikhel, 17 July 2024: a personal story told on stage.',
+      "Our Stories, Chapter III, 21 June 2024: storyteller at SecurityPal's storytelling evening.",
+    ],
+  },
+  {
+    id: 'lines',
+    title: 'The lines I use in the room',
+    paras: ['These four lines come from my sessions and slides. Each one already appears in a real session.'],
+    cards: [
+      {
+        title: 'Problem first. Name it after.',
+        meta: 'AI Native',
+        text: 'Learners run into the problem before they are given the word for it.',
+        hue: 'blue',
+      },
+      {
+        title: 'Bias is not prejudice.',
+        meta: 'Responsible AI',
+        text: 'A slide title from my Responsible AI session, on what bias really is.',
+        hue: 'red',
+      },
+      {
+        title: 'Privacy is not secrecy.',
+        meta: 'Responsible AI',
+        text: 'A slide title from my Responsible AI session, on privacy as appropriate flow.',
+        hue: 'green',
+      },
+      {
+        title: 'AI suggests, you decide.',
+        meta: 'AI for Resume Development',
+        text: 'From my session at USYC 2026, on refining a resume accurately, authentically and safely.',
+        hue: 'yellow',
+      },
+    ],
+  },
+  {
+    id: 'organisers',
+    title: 'What organisers get',
+    paras: [
+      'The speaker kit holds everything an organiser needs, in one place. A quote depends on the format, the group size and how much the session is adapted to your sector.',
+    ],
+    bullets: [
+      'A {red|short bio} of about 65 words and a long bio of about 175 words, for posters and programmes.',
+      'An {red|MC introduction} of about 115 words, to be read out by whoever introduces me.',
+      'A headshot to download, as a JPG at 2400 × 3000 px.',
+      'A contact card to save, as a vCard for phone or email contacts.',
+      'Talks in English or Nepali, or a mix of the two, whichever the room is most comfortable with.',
+      'In person in Kathmandu, or online.',
+    ],
+    link: { label: 'Open the speaker one-sheet', href: '/kit/' },
+  },
+];
+
+const page = {
+  path: '/speaking/',
+  title: 'Speaker on AI and Cybersecurity in Nepal | Drabid Subedi',
+  description:
+    'Speaker on AI and cybersecurity in Nepal. Talks, guest lectures, panel moderation, hackathon judging and MC work in Kathmandu, in English or Nepali.',
+  hue: 'red' as const,
+  eyebrow: 'Speaking',
+  h1: 'A {red|speaker on AI} in Nepal, for conferences, colleges and hackathons.',
+  lede: 'I give talks and guest lectures on {blue|AI at work}, responsible AI and {green|cybersecurity careers}. I also moderate panels, judge hackathons and host or MC events, in English or Nepali, in person in Kathmandu or online.',
+  proof: [
+    { value: '1,000+', label: 'people trained in AI and security sessions' },
+    { value: '100+', label: 'MBA students at the Meet and Greet I hosted' },
+    { value: '221', label: 'participants at OWASP Kathmandu Meetup 0x07' },
+    { value: '3', label: 'recordings to watch on YouTube' },
+  ],
+  sections,
+  faq: [
+    {
+      q: 'Do you speak at conferences, colleges and events?',
+      a: 'Yes, I give talks and guest lectures on {blue|AI at work}, responsible AI and cybersecurity careers. I also judge hackathons, moderate panels and host or MC events.',
+    },
+    {
+      q: 'Can you give a guest lecture on AI or cybersecurity?',
+      a: 'Yes, I give a guest lecture on AI or on cybersecurity for colleges and universities. One was Cybersecurity in Nepal at KIST College, on opportunities, career pathways and industry insights for BIT students.',
+    },
+    {
+      q: 'Do you judge hackathons?',
+      a: "Yes, I have judged SXC Sandbox 2.0 at St. Xavier's College and CodeYatra 2025 at Himalaya College of Engineering. I was also a judge for the Career Kaushal programme.",
+    },
+    {
+      q: 'Can you host or MC our event?',
+      a: "Yes, I host and MC events and talk shows. I helped organise the Islington Strategic Sprint 2026 and MC'd its opening and closing, and I hosted the MBA Meet and Greet at Islington College.",
+    },
+    {
+      q: 'Which languages do you speak in?',
+      a: 'I speak in {red|English or Nepali}, or a mix of the two, whichever the room is most comfortable with.',
+    },
+    {
+      q: 'Can I watch a talk before booking?',
+      a: 'Yes, three recordings are on YouTube: Overcoming Fear, told on stage at The Storyyellers, a Be Nerd Podcast episode and a live session for Career Kaushal.',
+    },
+    {
+      q: 'How much notice do you need?',
+      a: 'Email the audience, date and goal as early as you can. A new or sector-adapted session needs more lead time than a talk already delivered.',
+    },
+  ],
+  service: {
+    name: 'Speaker on AI and cybersecurity for events in Nepal',
+    type: 'Speaking, moderating and hosting',
+    audience: 'Conferences, colleges, youth programmes and hackathons',
+  },
+  subject: 'Session enquiry: event',
+  related: [
+    { label: 'Speaker one-sheet', text: 'Bios, an MC introduction, a headshot and a contact card.', href: '/kit/' },
+    { label: 'AI training', text: 'Hands-on AI workshops for people who do not write code.', href: '/ai-training/' },
+    { label: 'Cybersecurity and GRC', text: 'Cybersecurity awareness and GRC sessions for teams and colleges.', href: '/cybersecurity/' },
+    { label: 'My story', text: 'From an AIESEC stage, to security reviews, to a training room.', href: '/#story' },
+  ],
+};
+---
+
+<Landing {...page} photo={photo} />

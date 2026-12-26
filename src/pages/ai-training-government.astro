@@ -1,0 +1,160 @@
+---
+/**
+ * /ai-training-government/ : AI training for government, banks and insurers.
+ * This file holds the words; the layout is src/components/Landing.astro.
+ * Rule, as everywhere on the site: every fact here is already in src/data/site.ts. Change it there, then here.
+ * Section links stay inside the site: the template does not mark outside links, and the build check asks for that.
+ */
+import Landing from '../components/Landing.astro';
+import { teaching } from '../data/site';
+
+const photo = teaching.photos.find((p) => p.src.includes('responsible-ai-privacy'));
+
+const page = {
+  path: '/ai-training-government/',
+  title: 'AI training for government & banks in Nepal | Drabid Subedi',
+  description:
+    'AI training for government officials, local government, banks and insurers in Nepal. Hands-on, no code, in English or Nepali, from a former GRC lead.',
+  hue: 'green' as const,
+  eyebrow: 'Government, banks and insurers',
+  h1: 'AI training for {blue|government, banks and insurers}: use AI well, and {green|safely}.',
+  lede: 'I train the people inside institutions to work with AI: hands-on, {blue|without code}, in English or Nepali. I have trained officials and secretaries of the Ministry of Industry, Commerce and Supplies, and led AI Native training for the leadership and management teams of SuryaJyoti Life Insurance. Before that came {green|five years in enterprise security assurance}.',
+  proof: [
+    { value: '1,000+', label: 'people trained in AI and security sessions' },
+    { value: '24', label: 'cohorts of AI Native, the course I lead, Jul to Dec 2026' },
+    { value: '30+', label: 'Fortune 500 clients supported' },
+    { value: '11', label: 'security and privacy frameworks worked with' },
+  ],
+  sections: [
+    {
+      id: 'government',
+      title: 'AI training for government officials and local government',
+      paras: [
+        'I have trained officials of the {blue|Ministry of Industry, Commerce and Supplies}, including secretaries, and local government representatives of {blue|Konjyosom Rural Municipality}. The Konjyosom session, AI Native training for local government, ran in September 2026. Municipality fellows have come through AI Native cohorts too.',
+        'This is {blue|AI training for government employees} who do not write code. Participants bring their own work problems, not technical skills. Sessions run in English or Nepali, and local language is part of the course, including prompting in Nepali.',
+        'AI Native is designed for Nepal, and that carries into {blue|AI training for the public sector}. Nobody needs to program to start. The course favours free tools, because bandwidth, hardware and budgets are real constraints.',
+      ],
+    },
+    {
+      id: 'banks-insurers',
+      title: 'AI training for banks, insurers and teams with confidential data',
+      paras: [
+        '{green|AI training for banks} and AI training for insurers start from the same need: staff who do not code, who use AI on real work, and who know {green|what must never be pasted into it}.',
+        'I have led AI Native training for the leadership and management teams of {green|SuryaJyoti Life Insurance}. I am also an AI Native instructor for professional cohorts across UDAAN partner organisations in health, education, fintech, government and hospitality.',
+        'For {green|safe use of AI in the workplace}, the session is Guard Your Inputs: a three-hour laptop workshop on what not to put into ChatGPT, and why. The short answer is anything confidential, personal or belonging to a client. It is made for teams that handle confidential data.',
+        'If you want AI training for bankers, the method stays the same and the examples change to your work.',
+      ],
+    },
+    {
+      id: 'governance',
+      title: 'Why a security and AI governance background matters',
+      paras: [
+        'Before AI training, I spent {green|five years in enterprise security assurance} at SecurityPal AI, answering the questions companies ask before they trust a vendor with their data. From late 2022 I led customer operations: a cybersecurity and GRC team that grew to around 50 people and served more than 30 Fortune 500 clients.',
+        'Governance, risk and compliance is still how I think about AI: {green|what can go wrong, who owns it, and how you prove it is under control}.',
+        'The frameworks I worked with there include ISO 27001, ISO 27701, NIST CSF, PCI DSS and GDPR. {green|AI governance} was part of the work: AI policy and ISO/IEC 42001, now applied to AI adoption. I hold the {green|ISO/IEC 42001:2023 Lead Auditor course certificate}, on AI management systems.',
+        "The frameworks I work with are the UNESCO AI literacy framework, OECD AILit, the NIST AI Risk Management Framework, ISO/IEC 42001 and Nepal's National AI Policy 2082.",
+      ],
+    },
+    {
+      id: 'session',
+      title: 'What an AI training session looks like',
+      paras: [
+        "In the AI Native course, the learner who {blue|catches the AI's mistake} scores higher than the one who hands in a clean answer. Some checkpoints are built so the AI gets it wrong. What gets assessed is judgement: giving AI the right context, handing work over, and checking what comes back.",
+        'Every session is hands-on and adapted to your sector. Everyone should leave with something they can do on Monday.',
+      ],
+      cards: [
+        {
+          title: 'AI Nativity',
+          meta: 'Full day · In person',
+          text: 'For professional teams who do not write code. Find the right problem, specify it, hand it to AI workers built in Gemini, and check the result.',
+          hue: 'blue' as const,
+        },
+        {
+          title: 'Guard Your Inputs',
+          meta: '3 hours · Laptop workshop',
+          text: 'For anyone using ChatGPT or Gemini at work. Know {green|what never goes into an AI tool}, and how to work safely with what can.',
+          hue: 'green' as const,
+        },
+        {
+          title: 'Context engineering workshop',
+          meta: '90 minutes · In person or online',
+          text: 'For teams starting with AI. Give AI the facts, rules and examples it needs.',
+          hue: 'blue' as const,
+        },
+      ],
+      link: { label: 'See how I teach', href: '/#method' },
+    },
+    {
+      id: 'research',
+      title: 'Research on how institutions adopt AI',
+      paras: [
+        'Teaching people to use AI is half the work. The other half is what an institution does once they can.',
+        'I am a researcher in {yellow|CARI}, the Collective for AI Adoption and the Reorganization of Institutions, a research group at NAAMII. We study how organisations can redesign work as people and AI agents come to share responsibility for it, so that performance improves and {yellow|accountability stays clear}. We are starting with banking and health.',
+        'The research is in progress. The findings will come out in our paper. We are looking at:',
+      ],
+      bullets: [
+        'Human and AI capability development',
+        'Capability representation and matching',
+        'Process and organisational optimisation',
+        'Governance and auditability',
+        'Institutional transition during AI adoption',
+      ],
+      link: { label: 'More on the research', href: '/#research' },
+    },
+    {
+      id: 'booking',
+      title: 'Language, format and how the full course is booked',
+      paras: [
+        'Sessions run in English or Nepali, or a mix of the two, whichever the room is most comfortable with. They run in person in Kathmandu, or online. For the hands-on workshops I recommend in person, with a laptop for each participant.',
+        'The {blue|full AI Native course} is three courses: context engineering, agentic AI and {green|responsible AI training}, which covers catching hallucination and bias, and knowing what not to share. Cohorts under the EU-funded UDAAN project blend about six hours of self-paced learning with a three-hour hands-on workshop, and are booked through NAAMII.',
+        'For a single session, email me your audience, date and goal as early as you can. A new or sector-adapted session needs more lead time than a talk already delivered.',
+      ],
+      link: { label: "Find NAAMII's cohort calendar under Work with me", href: '/#book' },
+    },
+  ],
+  faq: [
+    {
+      q: 'Do you run AI training for government employees?',
+      a: "Yes. I run AI training for government employees: I have trained officials and secretaries of Nepal's Ministry of Industry, Commerce and Supplies, and local government representatives of Konjyosom Rural Municipality.",
+    },
+    {
+      q: 'Is there AI training for local government and municipalities?',
+      a: 'Yes. I have trained local government representatives of Konjyosom Rural Municipality in an AI Native training for local government, and municipality fellows have come through AI Native cohorts.',
+    },
+    {
+      q: 'Is there AI training for banks and insurers in Nepal?',
+      a: 'Yes for insurers: I have led AI Native training for the leadership and management teams of SuryaJyoti Life Insurance. The same sessions suit banks and other teams that handle confidential data, and Guard Your Inputs is made for them.',
+    },
+    {
+      q: 'What should you not put into ChatGPT at work?',
+      a: 'Do not put anything confidential, personal or belonging to a client into ChatGPT at work. Guard Your Inputs is my three-hour workshop on what never goes into an AI tool and how to work safely with what can.',
+    },
+    {
+      q: 'Can officials with no technical background take part?',
+      a: 'Yes. Officials with no technical background can take part: every AI session is built for people who do not write code, and participants bring their own work problems, not technical skills.',
+    },
+    {
+      q: 'Can the session be in Nepali?',
+      a: 'Yes. A session can run in Nepali, in English, or in a mix of the two, whichever the room is most comfortable with.',
+    },
+    {
+      q: 'How much does AI training cost?',
+      a: 'The cost of AI training depends on the format, the group size and how much the session is adapted to your sector. Email the audience, date and goal to get a quote.',
+    },
+  ],
+  service: {
+    name: 'AI training for government, banks and insurers',
+    type: 'AI training for institutions',
+    audience: 'Government officials, local government, public training bodies, banks and insurers',
+  },
+  subject: 'Session enquiry: institution',
+  related: [
+    { label: 'AI training', text: 'Hands-on AI workshops for people who do not write code.', href: '/ai-training/' },
+    { label: 'Cybersecurity and GRC', text: 'Five years in enterprise security assurance, and what the work involved.', href: '/cybersecurity/' },
+    { label: 'Speaking', text: 'Talks and panels on AI at work, responsible AI and security careers.', href: '/speaking/' },
+    { label: 'My story', text: 'From an AIESEC stage to Fortune 500 security reviews to a training room.', href: '/#story' },
+  ],
+};
+---
+
+<Landing {...page} photo={photo} />
