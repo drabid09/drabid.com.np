@@ -1,39 +1,48 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 ---
 
 <Base title={`Page not found · ${site.name}`} noindex navBase="/">
-  <section class="hero tone-page lost">
+  <section class="lost" data-hue="red">
     <div class="wrap">
-      <p class="label">404</p>
-      <h1 class="h2 lost__h">
-        <span>This trail doesn't go anywhere.</span>
-        <span class="soft">The page may have moved, or the link has a typo.</span>
-      </h1>
+      <p class="eyebrow">404</p>
+      <h1 class="display lost__h">This trail doesn't go <em>anywhere.</em></h1>
+      <p class="lede">The page may have moved, or the link has a typo.</p>
       <div class="lost__links">
-        <a class="btn" href="/">Back to the home page</a>
-        <a class="arrow-link" href="/#work">Book a session</a>
-        <a class="arrow-link" href="/#contact">Get in touch</a>
+        <a class="btn" href="/">Back to the home page<span class="btn__dot"><Icon name="right" /></span></a>
+        <a class="link" href="/#book">{site.bookLabel}</a>
+        <a class="link" href="/#contact">Get in touch</a>
       </div>
     </div>
   </section>
 </Base>
 
-<style>
+<style is:global>
   .lost {
-    min-height: 80vh;
+    min-height: 88vh;
     display: grid;
     align-items: center;
+    padding-block: calc(var(--nav-h) + 48px) 64px;
   }
-  .lost__h span {
-    display: block;
+  .lost .wrap {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+  }
+  .lost__h {
+    font-size: clamp(2.75rem, 8vw, 6rem);
+    max-width: 12ch;
+  }
+  .lost__h em {
+    color: var(--red-t);
   }
   .lost__links {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 16px 28px;
-    margin-top: clamp(32px, 5vw, 56px);
+    margin-top: 16px;
   }
 </style>

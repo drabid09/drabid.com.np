@@ -1,0 +1,28 @@
+---
+/**
+ * One photograph. `sizes` tells the browser how wide it is shown, so it downloads the right file.
+ * Set `eager` only on the first photo a visitor sees.
+ */
+import type { Photo } from '../data/site';
+interface Props {
+  photo: Photo;
+  sizes: string;
+  eager?: boolean;
+  class?: string;
+}
+const { photo, sizes, eager = false, class: cls } = Astro.props;
+---
+
+<img
+  class={cls}
+  src={photo.src}
+  srcset={photo.srcset}
+  sizes={sizes}
+  width={photo.width}
+  height={photo.height}
+  alt={photo.alt}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding={eager ? 'sync' : 'async'}
+  fetchpriority={eager ? 'high' : undefined}
+  style={photo.focus ? `object-position:${photo.focus}` : undefined}
+/>

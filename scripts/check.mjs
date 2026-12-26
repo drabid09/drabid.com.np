@@ -34,6 +34,20 @@ for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
   }
 }
 
+// Photos the full-screen viewer opens, and files offered for download, must exist too.
+for (const [, href] of html.matchAll(/href="(\/(?:images|downloads)\/[^"]+)"/g)) {
+  note(existsSync(new URL(`../dist${href}`, import.meta.url)), `Linked file missing from the build: ${href}`);
+}
+for (const [, set] of html.matchAll(/data-srcset="([^"]+)"/g)) {
+  for (const src of set.split(',').map((part) => part.trim().split(/\s+/)[0])) {
+    note(existsSync(new URL(`../dist${src}`, import.meta.url)), `Viewer photo missing from the build: ${src}`);
+  }
+}
+
+// The hero shows at most five photos, and only the first loads eagerly.
+note([...html.matchAll(/class="stage__slide"/g)].length <= 5, 'The hero should show five photos at most.');
+note([...html.matchAll(/fetchpriority="high"/g)].length === 1, 'Exactly one image should load with high priority: the first hero photo.');
+
 // External links are https and do not leak the opener.
 for (const [tag, href] of html.matchAll(/<a\b[^>]*href="(https?:[^"]+)"[^>]*>/g)) {
   note(href.startsWith('https://'), `Insecure link: ${href}`);
@@ -59,7 +73,19 @@ try {
 }
 
 // Files the page and the host depend on.
-for (const file of ['CNAME', 'favicon.svg', 'og.png', 'apple-touch-icon.png', 'robots.txt', 'sitemap.xml', 'fonts/inter-latin-var.woff2']) {
+for (const file of [
+  'CNAME',
+  'favicon.svg',
+  'og.png',
+  'apple-touch-icon.png',
+  'robots.txt',
+  'sitemap.xml',
+  'fonts/instrument-serif-latin-400.woff2',
+  'fonts/instrument-serif-latin-400-italic.woff2',
+  'fonts/instrument-sans-latin-var.woff2',
+  'downloads/drabid-subedi-headshot.jpg',
+  'downloads/drabid-subedi.vcf',
+]) {
   note(existsSync(new URL(`../dist/${file}`, import.meta.url)), `Missing from the build: ${file}`);
 }
 note(readFileSync(new URL('../dist/CNAME', import.meta.url), 'utf8').trim() === 'drabid.com.np', 'CNAME must contain drabid.com.np.');

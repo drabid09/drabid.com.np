@@ -1,0 +1,6 @@
+---
+/** The five-square mark: blue, white, red, green, yellow, the order of prayer flags. Decorative. */
+const order = ['blue', 'white', 'red', 'green', 'yellow'];
+---
+
+<span class="flags" aria-hidden="true">{order.map((c) => <i style={`--c:var(--${c})`} />)}</span>

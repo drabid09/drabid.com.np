@@ -1,244 +1,578 @@
 ---
 import Icon from './Icon.astro';
-import { hero, site } from '../data/site';
-const portrait = site.portrait;
+import Flags from './Flags.astro';
+import Photo from './Photo.astro';
+import { hero, site, workedWith } from '../data/site';
+
+/** The five photos take the five flag colours, in order. */
+const flag = ['blue', 'white', 'red', 'green', 'yellow'];
+const slides = hero.slides.slice(0, 5);
 ---
 
-<section class="hero tone-page" id="top">
-  <div class="hero__glow" aria-hidden="true"><span></span><span></span></div>
-  <div class:list={['wrap', 'hero__grid', { 'hero__grid--photo': portrait }]}>
-    <div class="hero__copy">
-      <p class="hero__eyebrow" data-load style="--i:0">{hero.eyebrow}</p>
-      <h1 class="hero__h" data-load style="--i:1">
-        <span>{hero.headline[0]}</span>
-        <span class="soft">{hero.headline[1]}</span>
+<section class="hero" id="top">
+  <div class="hero__glow" aria-hidden="true" data-hero-glow><span></span><span></span></div>
+  <div class="wrap">
+    <div class="hero__top">
+      <p class="hero__eyebrow" data-reveal>
+        <Flags /><span>{site.name}</span><span class="hero__sep" aria-hidden="true">/</span><span>{hero.eyebrow}</span>
+      </p>
+      <h1 class="hero__h display">
+        <span data-reveal="line" style="--i:1"><span>{hero.headline.first}</span></span>
+        <span data-reveal="line" style="--i:2"
+          ><span>{hero.headline.second} <em>{hero.headline.accent}</em></span></span
+        >
       </h1>
-      <p class="lede hero__lede" data-load style="--i:2">{hero.lede}</p>
-      <div class="hero__actions" data-load style="--i:3">
-        <a class="btn" href="#contact">Get in touch</a>
-        <a class="arrow-link" href="#projects">See the work <Icon name="right" /></a>
-        <span class="hero__social">
-          <a class="arrow-link" data-external href={site.linkedin} rel="noopener me">LinkedIn <Icon name="up-right" /></a>
-          <a class="arrow-link" data-external href={site.github} rel="noopener me">GitHub <Icon name="up-right" /></a>
-        </span>
-      </div>
     </div>
 
-    {
-      /* PHOTO SLOT: rendered only when site.portrait is set in src/data/site.ts */
-      portrait && (
-        <figure class="hero__photo" data-load style="--i:2">
-          <img
-            src={portrait.src}
-            srcset={portrait.srcset}
-            sizes="(max-width: 720px) 92vw, 440px"
-            alt={portrait.alt}
-            width={portrait.width}
-            height={portrait.height}
-            fetchpriority="high"
-            decoding="async"
-          />
-        </figure>
-      )
-    }
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="lede" data-reveal style="--i:4">{hero.lede}</p>
+        <div class="hero__cta" data-reveal style="--i:5">
+          <a class="btn" href="#book">{site.bookLabel}<span class="btn__dot"><Icon name="right" /></span></a>
+          <a class="link" href={hero.secondary.href}>{hero.secondary.label}<Icon name="down" size={14} /></a>
+        </div>
+        <dl class="hero__stats" data-reveal style="--i:6">
+          {
+            hero.stats.map((s) => (
+              <div class="hero__stat" data-hue={s.hue}>
+                <dt>{s.label}</dt>
+                <dd class="display" data-count>
+                  {s.value}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="stage" data-stories data-flag="blue" data-reveal style="--i:3" role="group" aria-roledescription="carousel" aria-label="Photos of Drabid at work">
+        <div class="stage__frame">
+          {
+            slides.map((s, i) => (
+              <div class="stage__slide" data-slide data-active={i === 0 ? '' : undefined}>
+                <Photo photo={s.photo} sizes="(max-width: 960px) 100vw, 720px" eager={i === 0} />
+              </div>
+            ))
+          }
+          <div class="stage__shade" aria-hidden="true"></div>
+          <ol class="stage__bars">
+            {
+              slides.map((s, i) => (
+                <li data-bar data-flag={flag[i]} data-active={i === 0 ? '' : undefined} style={`--c:var(--${flag[i]})`}>
+                  <button type="button" data-go={i} aria-label={`Photo ${i + 1} of ${slides.length}: ${s.kicker}, ${s.text}`}>
+                    <span>
+                      <i />
+                    </span>
+                  </button>
+                </li>
+              ))
+            }
+          </ol>
+          <div class="stage__caps">
+            {
+              slides.map((s, i) => (
+                <p class="stage__cap" data-cap data-active={i === 0 ? '' : undefined} style={`--c:var(--${flag[i]})`}>
+                  <span class="stage__kicker">{s.kicker}</span>
+                  <span class="stage__text display">{s.text}</span>
+                </p>
+              ))
+            }
+          </div>
+          <div class="stage__ctrl">
+            <button type="button" data-prev aria-label="Previous photo"><Icon name="left" /></button>
+            <button type="button" data-toggle aria-label="Pause the photos" aria-pressed="false">
+              <Icon name="pause" /><Icon name="play" />
+            </button>
+            <button type="button" data-next aria-label="Next photo"><Icon name="right" /></button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div class="wrap">
-    <dl class="stats" data-load style="--i:4">
-      {
-        hero.stats.map((s) => (
-          <div class="stats__item">
-            <dt class="stats__label">{s.label}</dt>
-            <dd class="stats__value" data-count>{s.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
+  <div class="mq" data-marquee data-reveal style="--i:7">
+    <div class="wrap mq__in">
+      <p class="mq__label meta">{workedWith.label}</p>
+      <div class="mq__view">
+        {
+          [0, 1].map((copy) => (
+            <ul class="mq__track" aria-hidden={copy === 1 ? 'true' : undefined}>
+              {workedWith.names.map((name, i) => (
+                <li style={`--c:var(--${['blue', 'red', 'green', 'yellow'][i % 4]})`}>{name}</li>
+              ))}
+            </ul>
+          ))
+        }
+      </div>
+      <button class="mq__pause" type="button" data-marquee-toggle aria-label="Pause the moving list" aria-pressed="false">
+        <Icon name="pause" size={14} /><Icon name="play" size={14} />
+      </button>
+    </div>
   </div>
 </section>
 
-<style>
+<style is:global>
+  @property --glow {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+  }
+
   .hero {
     position: relative;
-    isolation: isolate;
-    overflow: hidden;
+    padding-top: calc(var(--nav-h) + clamp(16px, 2.6vw, 32px));
+    overflow: clip;
   }
+
+  /* Two soft lights behind the hero. The larger one takes the colour of the photo on show. */
   .hero__glow {
     position: absolute;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 70% 60% at 30% 30%, #000 20%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 30% 30%, #000 20%, transparent 75%);
-    opacity: 0.6;
+    --glow: var(--blue-edge);
+    transition: --glow 1.4s var(--ease);
+    transform: translate3d(calc(var(--gx, 0) * 1px), calc(var(--gy, 0) * 1px), 0);
+  }
+  .hero:has(.stage[data-flag='white']) .hero__glow {
+    --glow: var(--line-2);
+  }
+  .hero:has(.stage[data-flag='red']) .hero__glow {
+    --glow: var(--red-edge);
+  }
+  .hero:has(.stage[data-flag='green']) .hero__glow {
+    --glow: var(--green-edge);
+  }
+  .hero:has(.stage[data-flag='yellow']) .hero__glow {
+    --glow: var(--yellow-edge);
   }
   .hero__glow span {
     position: absolute;
-    width: 46vmax;
-    height: 46vmax;
     border-radius: 50%;
-    filter: blur(60px);
-    background: var(--glow);
-    top: -18vmax;
-    left: -10vmax;
-    animation: drift 18s ease-in-out infinite alternate;
+    filter: blur(70px);
   }
-  .hero__glow span + span {
-    background: var(--glow-2);
-    top: auto;
-    left: auto;
-    right: -14vmax;
-    bottom: -20vmax;
-    animation-duration: 22s;
-    animation-direction: alternate-reverse;
+  .hero__glow span:first-child {
+    right: -12%;
+    top: 14%;
+    width: min(78vw, 980px);
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    opacity: 0.75;
   }
-  @keyframes drift {
-    to {
-      transform: translate3d(12vmax, 8vmax, 0) scale(1.15);
-    }
+  .hero__glow span:last-child {
+    left: -14%;
+    top: -18%;
+    width: min(60vw, 720px);
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, var(--yellow-bg), transparent);
+    opacity: 0.9;
   }
-  .hero__photo img {
-    box-shadow: 0 30px 80px -30px var(--hl);
+  :root[data-theme='dark'] .hero__glow span {
+    opacity: 0.45;
   }
-  .hero {
-    background: var(--bg);
-    padding-top: clamp(56px, 10vw, 136px);
-    padding-bottom: clamp(56px, 8vw, 104px);
-  }
-  .hero__grid--photo {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: clamp(28px, 5vw, 72px);
-    align-items: center;
-  }
-  /* Beside a photo the headline has less room, so it steps down a size. */
-  .hero__grid--photo .hero__h {
-    font-size: clamp(2.75rem, 5.7vw, 4.75rem);
-    max-width: none;
+
+  .hero__top {
+    container-type: inline-size;
   }
   .hero__eyebrow {
-    font-size: var(--t-small);
-    font-weight: 600;
-    color: var(--fg-2);
-    margin-bottom: clamp(20px, 3vw, 36px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: var(--t-micro);
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .hero__sep {
+    color: var(--line-2);
   }
   .hero__h {
+    margin-top: clamp(16px, 2.2vw, 28px);
     font-size: var(--t-hero);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.045em;
-    max-width: 15.5ch;
-  }
-  .hero__h span {
-    display: block;
+    line-height: 0.98;
+    letter-spacing: -0.022em;
     text-wrap: balance;
   }
-  .hero__h .soft {
-    color: var(--soft);
+  .hero__h > span {
+    display: block;
   }
-  .hero__lede {
-    margin-top: clamp(24px, 3.4vw, 40px);
+  /* The closing words carry the four colours, like a line of flags. */
+  .hero__h em {
+    background: linear-gradient(100deg, var(--blue-t) 0%, var(--red-t) 38%, var(--yellow-t) 68%, var(--green-t) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-right: 0.08em;
   }
-  .hero__actions {
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(28px, 4.4vw, 72px);
+    align-items: end;
+    margin-top: clamp(24px, 2.8vw, 40px);
+  }
+  .hero__copy {
+    display: grid;
+    gap: clamp(22px, 2.4vw, 32px);
+    padding-bottom: 4px;
+  }
+  .hero__cta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px 28px;
-    margin-top: clamp(28px, 3.6vw, 44px);
+    gap: 16px 28px;
   }
-  .hero__social {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 14px 24px;
-  }
-  .hero__social .arrow-link {
-    color: var(--fg-2);
-  }
-  .hero__social .arrow-link:hover {
-    color: var(--fg);
-  }
-  .hero__photo img {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    border-radius: clamp(20px, 2.6vw, 32px);
-    background: var(--page-alt);
-  }
-
-  .stats {
+  .hero__stats {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--gutter);
-    margin-top: clamp(56px, 8vw, 112px);
-    border-top: 1px solid var(--rule);
-    padding-top: clamp(20px, 2.4vw, 28px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 28px;
+    padding-top: clamp(20px, 2.2vw, 28px);
+    border-top: 1px solid var(--line);
   }
-  .stats__item {
+  .hero__stat {
     display: flex;
     flex-direction: column-reverse;
-    justify-content: flex-end;
-    gap: 6px;
+    gap: 4px;
   }
-  .stats__value {
-    font-size: clamp(2.5rem, 5.4vw, 4.25rem);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.045em;
+  .hero__stat dd {
+    font-size: clamp(2.5rem, 4.2vw, 3.5rem);
+    color: var(--hue-t);
     font-variant-numeric: tabular-nums;
   }
-  .stats__label {
-    font-size: var(--t-small);
-    color: var(--fg-2);
-    max-width: 24ch;
-    text-wrap: balance;
+  .hero__stat dt {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--ink-3);
+    max-width: 22ch;
   }
 
-  @media (max-width: 720px) {
-    .hero__grid--photo {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .hero__photo {
-      max-width: 440px;
-    }
-    .stats {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0;
-      padding-top: 0;
-    }
-    .stats__item {
-      flex-direction: row-reverse;
-      align-items: baseline;
-      justify-content: flex-end;
-      gap: 16px;
-      padding-block: 16px;
-      border-bottom: 1px solid var(--rule);
-    }
-    .stats__value {
-      flex: none;
-      min-width: 3.1ch;
-    }
-    .stats__label {
-      max-width: none;
+  /* The photo stage */
+  .stage {
+    position: relative;
+    min-width: 0;
+  }
+  .stage__frame {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--page-2);
+    box-shadow: var(--shadow-2);
+    isolation: isolate;
+  }
+  .stage__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1s var(--ease);
+  }
+  .stage__slide[data-active] {
+    opacity: 1;
+    z-index: 1;
+  }
+  .stage__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.07);
+    transition: transform 1.2s var(--ease);
+  }
+  .stage__slide[data-active] img {
+    transform: scale(1);
+    transition: transform 7.5s cubic-bezier(0.2, 0.4, 0.4, 1);
+  }
+  .stage__shade {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(to bottom, rgba(8, 12, 24, 0.34), transparent 22%),
+      linear-gradient(to top, rgba(8, 12, 24, 0.78), rgba(8, 12, 24, 0.2) 34%, transparent 52%);
+    pointer-events: none;
+  }
+  .stage__bars {
+    position: absolute;
+    z-index: 3;
+    inset: 10px 18px auto 18px;
+    display: flex;
+    gap: 6px;
+  }
+  .stage__bars li {
+    flex: 1;
+  }
+  .stage__bars button {
+    display: block;
+    width: 100%;
+    height: 24px;
+    padding: 10px 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .stage__bars span {
+    display: block;
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.42);
+    overflow: hidden;
+  }
+  .stage__bars i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--c);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+  .stage__bars li[data-done] i {
+    transform: scaleX(1);
+  }
+  .stage__bars li[data-active] i {
+    animation: stage-fill 6.5s linear forwards;
+  }
+  .stage[data-paused] .stage__bars li[data-active] i,
+  .stage[data-away] .stage__bars li[data-active] i,
+  .stage__frame:hover .stage__bars li[data-active] i,
+  .stage__frame:focus-within .stage__bars li[data-active] i {
+    animation-play-state: paused;
+  }
+  @keyframes stage-fill {
+    to {
+      transform: scaleX(1);
     }
   }
+  .stage__caps {
+    position: absolute;
+    z-index: 3;
+    inset: auto 150px 20px 24px;
+    display: grid;
+    color: #fff;
+  }
+  .stage__cap {
+    grid-area: 1 / 1;
+    display: grid;
+    gap: 6px;
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    transition: opacity 0.5s var(--ease), transform 0.7s var(--ease-out);
+  }
+  .stage__cap[data-active] {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.25s;
+  }
+  .stage__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .stage__kicker::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--c);
+  }
+  .stage__text {
+    font-size: clamp(1.375rem, 2.3vw, 2rem);
+    line-height: 1.05;
+  }
+  .stage__ctrl {
+    position: absolute;
+    z-index: 3;
+    right: 16px;
+    bottom: 16px;
+    display: flex;
+    gap: 6px;
+  }
+  .stage__ctrl button {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s var(--ease);
+  }
+  .stage__ctrl button:hover {
+    background: rgba(255, 255, 255, 0.34);
+  }
+  .stage__ctrl button:active {
+    transform: scale(0.94);
+  }
+  .stage__ctrl .icon--play,
+  .stage[data-paused] .stage__ctrl .icon--pause,
+  .mq__pause .icon--play,
+  .mq[data-paused] .mq__pause .icon--pause {
+    display: none;
+  }
+  .stage[data-paused] .stage__ctrl .icon--play,
+  .mq[data-paused] .mq__pause .icon--play {
+    display: block;
+  }
 
-  /* One orchestrated moment on load. Pure CSS, so it cannot leave content hidden. */
+  /* Names of organisations, moving slowly. Hover, focus or the button stops it. */
+  .mq {
+    margin-top: clamp(36px, 5vw, 72px);
+    border-block: 1px solid var(--line);
+  }
+  .mq__in {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.4vw, 32px);
+    padding-block: 18px;
+  }
+  .mq__label {
+    flex: none;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-3);
+    max-width: 14ch;
+    line-height: 1.4;
+  }
+  .mq__view {
+    flex: 1;
+    display: flex;
+    min-width: 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+  .mq__track {
+    display: flex;
+    flex: none;
+    animation: mq 60s linear infinite;
+  }
+  .mq[data-paused] .mq__track,
+  .mq__view:hover .mq__track {
+    animation-play-state: paused;
+  }
+  .mq__track li {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 2vw, 28px);
+    padding-right: clamp(18px, 2vw, 28px);
+    font-family: var(--serif);
+    font-size: clamp(1.25rem, 1.9vw, 1.625rem);
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--ink-2);
+  }
+  .mq__track li::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 1.5px;
+    background: var(--c);
+  }
+  @keyframes mq {
+    to {
+      transform: translate3d(-100%, 0, 0);
+    }
+  }
+  .mq__pause {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--card);
+    color: var(--ink-3);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .mq__pause:hover {
+    color: var(--ink);
+    border-color: var(--line-2);
+  }
+
+  /*
+   * The hero is the first thing on screen, so its entrance is plain CSS that starts with the first paint.
+   * It does not wait for the script, which keeps the headline from ever sitting blank.
+   */
   @media (prefers-reduced-motion: no-preference) {
-    [data-load] {
-      animation: rise 0.9s var(--ease) both;
-      animation-delay: calc(var(--i, 0) * 90ms + 60ms);
+    .motion .hero [data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+      animation: hero-rise 0.9s var(--ease-out) both;
+      animation-delay: calc(var(--i, 0) * 80ms + 80ms);
     }
-    @keyframes rise {
-      from {
-        opacity: 0;
-        transform: translate3d(0, 18px, 0);
-      }
-      to {
-        opacity: 1;
-        transform: none;
-      }
+    .motion .hero [data-reveal='line'] {
+      animation: none;
+    }
+    .motion .hero [data-reveal='line'] > span {
+      transform: none;
+      transition: none;
+      animation: hero-line 1.15s var(--ease-out) both;
+      animation-delay: calc(var(--i, 0) * 90ms);
+    }
+  }
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+    }
+  }
+  @keyframes hero-line {
+    from {
+      transform: translate3d(0, 112%, 0);
+    }
+  }
+
+  @media (max-width: 960px) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+    .stage {
+      order: -1;
+    }
+    .stage__frame {
+      aspect-ratio: 4 / 3;
+    }
+  }
+  @media (max-width: 560px) {
+    .stage__frame {
+      aspect-ratio: 1;
+      border-radius: var(--r-md);
+    }
+    .stage__caps {
+      inset: auto 20px 66px 20px;
+    }
+    .mq__label {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mq__view {
+      overflow-x: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .mq__track {
+      animation: none;
+    }
+    .mq__track[aria-hidden] {
+      display: none;
+    }
+    .mq__pause,
+    .stage__ctrl [data-toggle] {
+      display: none;
     }
   }
 </style>

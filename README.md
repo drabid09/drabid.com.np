@@ -10,7 +10,7 @@ Personal site of Drabid Subedi, served by GitHub Pages at https://drabid.com.np.
 
 **Why it exists:** So anyone who meets me, hires me or invites me to speak can see who I am and what I do in one clear place.
 
-**What I'm aiming for:** A clean personal brand, not a CV list, that presents my work across AI adoption, AI education and research, cybersecurity and governance, and training. Every fact on it is one I have confirmed.
+**What I'm aiming for:** A clean personal brand, not a CV list, that presents my experience across AI adoption, AI education and research, cybersecurity and governance, and training. Every fact on it is one I have confirmed.
 
 It is a static site built with [Astro](https://astro.build). One page, no database, no tracking, no JavaScript framework in the browser.
 
@@ -22,15 +22,33 @@ Rule for that file: every number, date, employer and outcome must be one Drabid 
 
 ## Add photos
 
-The design works without images and has three marked slots, all in `src/data/site.ts`:
+Photos are work photos only. The off-the-clock strip near the foot of the page uses small line drawings, not photographs.
+
+Every photo slot is marked `PHOTO SLOT` in `src/data/site.ts`:
 
 | Slot | Field | Where it shows |
 |---|---|---|
-| Portrait | `site.portrait` | Hero, beside the headline |
-| Project screenshots | `image` on each project | Full width above the project |
-| Workshop photos | `teaching.photos` | A row above the session list |
+| Hero photos | `hero.slides` | The stage beside the headline. Five at most, the best one first |
+| Portrait | `letter.photo` | Beside the note in About |
+| Role photos | `photo` on a role in `experience.roles` | Inside that role when it is opened |
+| Graduation | `credentials.photo` | With the credentials list |
+| Session photos | `teaching.photos` | The first four fill the mosaic; every one opens in the full-screen viewer |
+| Featured talk | `featuredTalk.poster` | The last tile of the mosaic |
+| Headshot | `kit.headshot` | The download in the speaker kit (`public/downloads/`) |
 
-Put the files in `public/images/` and fill in `src`, `alt`, `width` and `height`. Each slot stays hidden until it has a photo.
+To add one, make the optimised pair from the original with the script below, then paste the line it prints into `site.ts` and write the alt text. Originals stay wherever they are on your computer; only the optimised files go into the repo.
+
+```
+node scripts/photos.mjs manifest.json
+```
+
+`manifest.json` is a list you write for the occasion, for example:
+
+```json
+[{ "name": "talk-room", "src": "/Users/me/Downloads/IMG_0042.JPG", "aspect": 1.5, "focus": [0.6, 0.4] }]
+```
+
+`aspect` and `focus` are optional: they crop the photo and say which point to keep in view. The header of `scripts/photos.mjs` lists every option.
 
 ## Run it locally
 
@@ -38,7 +56,7 @@ Put the files in `public/images/` and fill in `src`, `alt`, `width` and `height`
 npm install
 npm run dev      # live preview at http://localhost:4321
 npm run build    # writes the site to dist/
-npm run check    # checks the built page (headings, links, meta tags, required files)
+npm run check    # checks the built page (headings, links, photos, meta tags, required files)
 ```
 
 Needs Node 22 or newer.
@@ -47,17 +65,37 @@ Needs Node 22 or newer.
 
 ```
 src/data/site.ts        every word on the site
-src/styles/global.css   colours, type scale and spacing, as tokens
-src/components/         one file per section
-src/layouts/Base.astro  <head>, structured data, and the small script for the theme switch and menu
+src/styles/global.css   colours, type scale, spacing and motion, as tokens
+src/components/         one file per section, in the order of src/pages/index.astro
+src/layouts/Base.astro  <head>, structured data, the photo viewer and the page script
 src/pages/index.astro   the order of the sections
-public/                 files copied as they are (CNAME, icons, sharing image, fallback font)
+public/                 files copied as they are (CNAME, icons, sharing image, fonts, photos, downloads)
+scripts/photos.mjs      makes the optimised photo files
 scripts/check.mjs       checks run after every build
 ```
 
-Colour and theme: sections pick one of three tones (`tone-page`, `tone-alt`, `tone-band`) and components only read local tokens (`--bg`, `--fg`, `--fg-2`, `--rule`, `--hl`). Light and dark values are both defined in `global.css`. The switch in the nav stores the visitor's choice in their browser.
+The page, top to bottom: hero, about, experience (with credentials), expertise, speaking, what people say, work with me (with the speaker kit), off the clock, contact. It is built to be read in about 14 screens on a laptop.
 
-Type: the system font, which is SF Pro on Apple devices. Other devices load Inter from `public/fonts/` (SIL Open Font License, see `public/fonts/INTER-LICENSE.txt`).
+### Colour
+
+Five colours, in the order of the prayer flags strung across Kathmandu: blue, white, red, green, yellow. White is the page. The other four each stand for one kind of work, everywhere on the site:
+
+| Colour | Stands for |
+|---|---|
+| Blue | AI education |
+| Yellow | Research and study |
+| Green | Security and GRC |
+| Red | The stage: speaking, hosting, events |
+
+Give any element `data-hue="blue"` (or `red`, `green`, `yellow`) and everything inside reads the local tokens `--hue` (marks and fills), `--hue-t` (text, passes 4.5:1 on the page), `--hue-bg` (wash) and `--hue-edge` (border). A section with `data-ambient` tints the whole page faintly in its colour while it is being read. Light and dark values are both in `global.css`; the switch in the nav stores the visitor's choice in their browser, and light is the default.
+
+### Type
+
+Instrument Serif for headlines and figures, Instrument Sans for reading, the system monospace for small labels. Both families are served from `public/fonts/` under the SIL Open Font License (licence files alongside).
+
+### Motion
+
+Everything is visible without JavaScript and for visitors who ask for reduced motion. Otherwise sections rise into place as they are scrolled to, photos uncover, figures count up, and the hero photos advance on their own. Anything that moves by itself has a pause button and stops when it is pointed at.
 
 ## Deployment
 

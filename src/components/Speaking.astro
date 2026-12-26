@@ -1,0 +1,473 @@
+---
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import { teaching, featuredTalk, site } from '../data/site';
+import type { Photo as PhotoData } from '../data/site';
+
+const tiles = teaching.photos.slice(0, 4);
+const rest = teaching.photos.slice(4);
+const total = teaching.photos.length + 1;
+const [ai, talks, ...others] = teaching.groups;
+const sessionCount = teaching.groups.reduce((n, g) => n + g.sessions.length, 0);
+
+/** What the full-screen viewer needs to show a photo. */
+const lb = (p: PhotoData) => ({
+  'data-lb': 'talks',
+  'data-srcset': p.srcset,
+  'data-w': p.width,
+  'data-h': p.height,
+  'data-alt': p.alt,
+  'data-caption': p.caption ?? '',
+});
+
+/** The big figure: each digit rolls into place, in blue, red and green. */
+const digitHues = ['blue', 'red', 'green', 'yellow'];
+const digits = teaching.figure.split('');
+---
+
+<section class="section sp" id="speaking" data-ambient="red" data-hue="red">
+  <span class="anchor" id="teaching"></span>
+  <div class="wrap">
+    <div class="sp__head">
+      <p class="eyebrow sp__eyebrow" data-reveal>{teaching.label}</p>
+      <h2 class="sp__h">
+        <span class="sp__fig display" data-reveal aria-hidden="true">
+          {
+            digits.map((d, i) =>
+              /\d/.test(d) ? (
+                <span class="odo" style={`--d:${d};--n:${i};--c:var(--${digitHues[i % 4]}-t)`}>
+                  <span class="odo__strip">
+                    {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
+                      <span>{n}</span>
+                    ))}
+                  </span>
+                </span>
+              ) : (
+                <span>{d}</span>
+              ),
+            )
+          }
+        </span>
+        <span class="visually-hidden">{teaching.figure} </span>
+        <span class="sp__line display h2" data-reveal style="--i:1">{teaching.headline}</span>
+      </h2>
+      <div class="sp__intro" data-reveal style="--i:2">
+        <p class="sp__lede">{teaching.lede}</p>
+        <p class="sp__note">{teaching.note}</p>
+        <a class="btn" href="#book">{site.bookLabel}<span class="btn__dot"><Icon name="right" /></span></a>
+      </div>
+    </div>
+
+    <div class="mosaic">
+      {
+        tiles.map((p, i) => (
+          <a class={`tile plate${i === 0 ? ' tile--lead' : ''}`} href={p.src} {...lb(p)} data-reveal="plate" style={`--i:${i}`}>
+            <Photo photo={p} sizes={i === 0 ? '(max-width: 760px) 100vw, 620px' : '(max-width: 760px) 50vw, 310px'} />
+            {p.caption && <span class="tile__cap">{p.caption}</span>}
+            <span class="tile__open" aria-hidden="true">
+              <Icon name="plus" size={14} />
+            </span>
+          </a>
+        ))
+      }
+      <a class="tile tile--talk plate" href={featuredTalk.poster.src} {...lb(featuredTalk.poster)} data-reveal="plate" style="--i:4">
+        <Photo photo={featuredTalk.poster} sizes="(max-width: 760px) 100vw, 310px" />
+        <span class="tile__talk">
+          <span class="tile__label">{featuredTalk.label}</span>
+          <span class="tile__title display">{featuredTalk.title}</span>
+          <span class="tile__text">{featuredTalk.text}</span>
+        </span>
+      </a>
+    </div>
+    <p class="sp__all" data-reveal>
+      <button class="btn btn--quiet btn--small" type="button" data-lb-open="talks">
+        See all {total} photos<span class="btn__dot"><Icon name="grid" size={14} /></span>
+      </button>
+    </p>
+    <div hidden>
+      {
+        rest.map((p) => (
+          <a href={p.src} {...lb(p)}>
+            {p.caption ?? p.alt}
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="ses">
+      <div class="ses__head" data-reveal>
+        <h3 class="display h3">{teaching.sessionsTitle}</h3>
+        <p class="meta">{sessionCount} in all</p>
+      </div>
+      <div class="ses__grid">
+        {
+          [[ai], [talks], others].map((col, c) => (
+            <div class={`ses__col${c === 1 ? ' ses__col--wide' : ''}`} data-reveal style={`--i:${c}`}>
+              {col.map((g) => (
+                <details class="ses__group" open data-ses data-hue={g.hue}>
+                  <summary>
+                    <h4 class="eyebrow">{g.title}</h4>
+                    <span class="meta">{g.sessions.length}</span>
+                    <Icon name="plus" size={14} />
+                  </summary>
+                  <ul>
+                    {g.sessions.map((s) => (
+                      <li>
+                        <p class="ses__name">{s.name}</p>
+                        <p class="ses__text">{s.text}</p>
+                        <p class="ses__where meta">{s.where}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .sp__head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 0.62fr);
+    column-gap: clamp(24px, 3.4vw, 52px);
+    row-gap: clamp(18px, 2.4vw, 30px);
+    align-items: end;
+    margin-bottom: clamp(32px, 4.4vw, 56px);
+  }
+  .sp__eyebrow {
+    grid-column: 1 / -1;
+  }
+  .sp__h {
+    display: contents;
+    font-weight: 400;
+  }
+  /* 531, the size of a poster. */
+  .sp__fig {
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    font-size: clamp(7.5rem, 19vw, 16.5rem);
+    line-height: 0.78;
+    letter-spacing: -0.045em;
+    margin-left: -0.03em;
+  }
+  .odo {
+    display: inline-block;
+    height: 0.86em;
+    overflow: clip;
+    color: var(--c);
+  }
+  .odo__strip {
+    display: block;
+    transform: translate3d(0, calc(var(--d) * -10%), 0);
+  }
+  .odo__strip span {
+    display: block;
+    height: 0.86em;
+    line-height: 0.86;
+    text-align: center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .motion .sp__fig[data-reveal] {
+      opacity: 1;
+      transform: none;
+    }
+    .motion .sp__fig .odo__strip {
+      transform: translate3d(0, 0, 0);
+      transition: transform 2s var(--ease-out);
+      transition-delay: calc(var(--n) * 140ms);
+    }
+    .motion .sp__fig.is-in .odo__strip {
+      transform: translate3d(0, calc(var(--d) * -10%), 0);
+    }
+  }
+  .sp__line {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    max-width: 12ch;
+    padding-bottom: 0.1em;
+  }
+  .sp__intro {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    column-gap: clamp(24px, 5vw, 80px);
+    row-gap: 14px;
+    align-items: start;
+    padding-top: clamp(18px, 2.2vw, 28px);
+    border-top: 1px solid var(--line-2);
+  }
+  .sp__intro .btn {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .sp__note {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .sp__lede {
+    grid-row: 1 / span 2;
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    line-height: 1.55;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .sp__note {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+
+  /* Photographs: one large, four small, all opening full screen. */
+  .mosaic {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: clamp(150px, 17.2vw, 232px);
+    gap: clamp(8px, 1vw, 14px);
+  }
+  .tile {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    cursor: zoom-in;
+  }
+  .tile--lead {
+    grid-column: span 2;
+    grid-row: span 2;
+    border-radius: var(--r-lg);
+  }
+  .tile img {
+    transition: transform 1.2s var(--ease-out);
+  }
+  .tile::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to top, rgba(8, 12, 24, 0.72), transparent 46%);
+    opacity: 0.85;
+    transition: opacity 0.4s;
+  }
+  .tile__cap {
+    position: absolute;
+    z-index: 2;
+    left: 16px;
+    right: 52px;
+    bottom: 13px;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+  .tile--lead .tile__cap {
+    left: 22px;
+    bottom: 20px;
+    font-size: 0.75rem;
+  }
+  .tile__open {
+    position: absolute;
+    z-index: 2;
+    right: 12px;
+    bottom: 10px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: transform 0.5s var(--ease-out), background-color 0.3s;
+  }
+  @media (hover: hover) {
+    .tile:hover img {
+      transform: scale(1.05);
+    }
+    .tile:hover::before {
+      opacity: 1;
+    }
+    .tile:hover .tile__open {
+      transform: rotate(90deg) scale(1.1);
+      background: rgba(255, 255, 255, 0.36);
+    }
+  }
+  .motion [data-reveal='plate'].tile.is-in img {
+    transition: transform 1.2s var(--ease-out);
+  }
+  .tile--talk::before {
+    background: linear-gradient(to top, rgba(10, 4, 4, 0.94) 8%, rgba(10, 4, 4, 0.5) 52%, rgba(10, 4, 4, 0.1));
+    opacity: 1;
+  }
+  .tile__talk {
+    position: absolute;
+    z-index: 2;
+    inset: auto 16px 14px 16px;
+    display: grid;
+    gap: 4px;
+  }
+  .tile__label {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fca5a5;
+  }
+  .tile__title {
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+  }
+  .tile__text {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .sp__all {
+    margin-top: 16px;
+  }
+
+  /* Every session delivered, in four columns. */
+  .ses {
+    margin-top: clamp(44px, 6vw, 84px);
+  }
+  .ses__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .ses__head .meta {
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-3);
+  }
+  .ses__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 clamp(20px, 2.6vw, 40px);
+  }
+  .ses__col--wide {
+    grid-column: span 2;
+  }
+  .ses__col {
+    display: grid;
+    align-content: start;
+  }
+  .ses__group summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-block: 18px 12px;
+  }
+  .ses__group summary .eyebrow {
+    color: var(--hue-t);
+  }
+  .ses__group summary .meta {
+    color: var(--ink-4);
+  }
+  .ses__group summary svg {
+    margin-left: auto;
+    color: var(--ink-3);
+    transition: transform 0.5s var(--ease-out);
+  }
+  .ses__group[open] summary svg {
+    transform: rotate(45deg);
+  }
+  .ses__col--wide ul {
+    columns: 2;
+    column-gap: clamp(20px, 2.6vw, 40px);
+  }
+  .ses__group li {
+    display: grid;
+    gap: 2px;
+    padding-block: 12px;
+    border-top: 1px solid var(--line);
+    break-inside: avoid;
+  }
+  .ses__name {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .ses__text {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--ink-3);
+    text-wrap: pretty;
+  }
+  .ses__where {
+    margin-top: 3px;
+    color: var(--hue-t);
+    letter-spacing: 0.02em;
+  }
+  @media (min-width: 901px) {
+    .ses__group summary {
+      pointer-events: none;
+    }
+    .ses__group summary svg {
+      display: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .sp__head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sp__fig,
+    .sp__line,
+    .sp__intro {
+      grid-column: 1;
+      grid-row: auto;
+    }
+    .sp__intro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sp__intro > *,
+    .sp__intro .btn {
+      grid-column: 1;
+      grid-row: auto;
+    }
+    .mosaic {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: clamp(130px, 34vw, 240px);
+    }
+    .tile--talk {
+      grid-column: span 2;
+    }
+    .ses__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ses__col--wide {
+      grid-column: auto;
+    }
+    .ses__col--wide ul {
+      columns: 1;
+    }
+    .ses__group {
+      border-bottom: 1px solid var(--line);
+    }
+    .ses__group summary {
+      padding-block: 16px;
+    }
+    .ses__group li:last-child {
+      padding-bottom: 18px;
+    }
+  }
+  @media (max-width: 640px) {
+    .ses__text {
+      display: none;
+    }
+    .ses__group li {
+      padding-block: 10px;
+    }
+    .sp__lede {
+      font-size: 0.9375rem;
+    }
+  }
+</style>

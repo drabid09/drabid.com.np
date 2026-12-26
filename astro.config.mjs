@@ -5,4 +5,5 @@ export default defineConfig({
   site: 'https://drabid.com.np',
   compressHTML: true,
   build: { inlineStylesheets: 'always' },
+  devToolbar: { enabled: false },
 });

@@ -1,0 +1,322 @@
+---
+import Icon from './Icon.astro';
+import { expertise } from '../data/site';
+const { education: edu, research: res, security: sec } = expertise;
+---
+
+<section class="section ex" id="expertise" data-ambient="blue">
+  <span class="anchor" id="research"></span>
+  <span class="anchor" id="security"></span>
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow" data-reveal>{expertise.label}</p>
+      <h2 class="display h2" data-reveal style="--i:1">{expertise.headline}</h2>
+    </header>
+
+    <div class="ex__grid swipe">
+      <!-- AI education -->
+      <article class="ex__card" data-hue={edu.hue} data-reveal>
+        <p class="eyebrow">{edu.label}</p>
+        <h3 class="display h3">{edu.headline}</h3>
+        <p class="ex__lede">{edu.lede}</p>
+        <dl class="ex__totals">
+          {
+            edu.totals.map((t) => (
+              <div>
+                <dt>{t.label}</dt>
+                <dd class="display" data-count>
+                  {t.value}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+        <ul class="ex__courses">
+          {
+            edu.courses.map((c) => (
+              <li>
+                <strong class="display">{c.word}</strong>
+                <p>
+                  <b>{c.topic}.</b> {c.text}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="ex__cycle">
+          <p class="meta">{edu.cycleTitle}</p>
+          <ol>
+            {edu.cycle.map((step) => <li>{step}</li>)}
+          </ol>
+        </div>
+        <details class="ex__more">
+          <summary>{edu.principlesTitle}<Icon name="plus" size={14} /></summary>
+          <ul class="ex__list">
+            {
+              edu.principles.map((p) => (
+                <li>
+                  <b>{p.title}</b> {p.text}
+                </li>
+              ))
+            }
+          </ul>
+        </details>
+      </article>
+
+      <!-- AI adoption research -->
+      <article class="ex__card" data-hue={res.hue} data-reveal style="--i:1">
+        <p class="eyebrow">{res.label}</p>
+        <h3 class="display h3">{res.headline}</h3>
+        <p class="ex__lede">{res.lede}</p>
+        <blockquote class="ex__quote display">
+          <p>{res.premise}</p>
+        </blockquote>
+        <div class="ex__block">
+          <p class="meta">{res.frameworksTitle}</p>
+          <ul class="chips">
+            {res.frameworks.map((f) => <li class="chip">{f}</li>)}
+          </ul>
+        </div>
+        <p class="ex__foot">
+          <a class="link" href={res.link.href} target="_blank" rel="noopener noreferrer"
+            >{res.link.label}<Icon name="up-right" size={14} /></a
+          >
+        </p>
+      </article>
+
+      <!-- Cybersecurity and GRC -->
+      <article class="ex__card" data-hue={sec.hue} data-reveal style="--i:2">
+        <p class="eyebrow">{sec.label}</p>
+        <h3 class="display h3">{sec.headline}</h3>
+        <p class="ex__lede">{sec.lede}</p>
+        <dl class="ex__totals ex__totals--two">
+          {
+            sec.stats.map((t) => (
+              <div>
+                <dt>{t.label}</dt>
+                <dd class="display" data-count>
+                  {t.value}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="ex__block">
+          <p class="meta">{sec.frameworksTitle}</p>
+          <ul class="chips">
+            {sec.frameworks.map((f) => <li class="chip">{f}</li>)}
+          </ul>
+        </div>
+        <details class="ex__more">
+          <summary>{sec.workTitle}<Icon name="plus" size={14} /></summary>
+          <ul class="ex__list">
+            {
+              sec.work.map((w) => (
+                <li>
+                  <b>{w.title}.</b> {w.text}
+                </li>
+              ))
+            }
+          </ul>
+        </details>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .ex .head .h2 {
+    max-width: 16ch;
+  }
+  .ex__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 1.6vw, 22px);
+    align-items: stretch;
+  }
+  /* Each field is a sheet of paper with a band of its colour across the top. */
+  .ex__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: clamp(22px, 2.3vw, 32px);
+    padding-top: clamp(30px, 2.8vw, 40px);
+    border-radius: var(--r-lg);
+    background: linear-gradient(to bottom, var(--hue-bg), var(--card) 190px);
+    box-shadow: inset 0 0 0 1px var(--line), var(--shadow-1);
+    overflow: hidden;
+    transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+  }
+  .ex__card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 6px;
+    background: var(--hue);
+  }
+  @media (hover: hover) {
+    .ex__card:hover {
+      transform: translate3d(0, -6px, 0);
+      box-shadow: inset 0 0 0 1px var(--hue-edge), var(--shadow-2);
+    }
+  }
+  .ex__card .h3 {
+    text-wrap: balance;
+  }
+  .ex__lede {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .ex__totals {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding-block: 16px;
+    border-block: 1px solid var(--line);
+  }
+  .ex__totals--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ex__totals div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 2px;
+  }
+  .ex__totals dd {
+    font-size: clamp(2.25rem, 3.4vw, 3rem);
+    color: var(--hue-t);
+    font-variant-numeric: tabular-nums;
+  }
+  .ex__totals dt {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--ink-3);
+  }
+  .ex__courses {
+    display: grid;
+    gap: 12px;
+  }
+  .ex__courses li {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .ex__courses strong {
+    font-size: 1.375rem;
+    font-style: italic;
+    color: var(--hue-t);
+  }
+  .ex__courses b,
+  .ex__list b {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .ex__cycle,
+  .ex__block {
+    display: grid;
+    gap: 10px;
+  }
+  .ex__cycle .meta,
+  .ex__block .meta {
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-3);
+  }
+  /* Five steps, joined by a line: the order a unit runs in. */
+  .ex__cycle ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 0;
+    counter-reset: step;
+  }
+  .ex__cycle li {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    counter-increment: step;
+  }
+  .ex__cycle li::before {
+    content: counter(step);
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--hue-t);
+    color: var(--on-solid);
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+  }
+  .ex__cycle li:not(:last-child)::after {
+    content: '';
+    width: 14px;
+    height: 1px;
+    margin-inline: 7px;
+    background: var(--line-2);
+  }
+  .ex__quote {
+    padding-left: 18px;
+    border-left: 3px solid var(--hue);
+    font-size: clamp(1.25rem, 1.75vw, 1.5rem);
+    font-style: italic;
+    line-height: 1.18;
+    text-wrap: pretty;
+  }
+  .ex__card .chip {
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    white-space: normal;
+  }
+  .ex__foot {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 0.9375rem;
+  }
+  .ex__more {
+    margin-top: auto;
+    border-top: 1px solid var(--line);
+  }
+  .ex__more summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 16px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--hue-t);
+  }
+  .ex__more summary svg {
+    transition: transform 0.5s var(--ease-out);
+  }
+  .ex__more[open] summary svg {
+    transform: rotate(45deg);
+  }
+  .ex__list {
+    display: grid;
+    gap: 9px;
+    padding-top: 14px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 1040px) {
+    .ex__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ex__card {
+      background: linear-gradient(to bottom, var(--hue-bg), var(--card) 140px);
+    }
+  }
+</style>
